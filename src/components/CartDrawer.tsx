@@ -306,27 +306,56 @@ export default function CartDrawer() {
               </span>
             </div>
 
-            <Link
-              href="/checkout"
-              onClick={closeCart}
-              style={{
-                display: 'block',
-                width: '100%',
-                padding: '1rem 0',
-                backgroundColor: '#171412',
-                color: '#F7F4EF',
-                textAlign: 'center',
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                letterSpacing: '0.15em',
-                textTransform: 'uppercase',
-                border: 'none',
-                cursor: 'pointer',
-                boxSizing: 'border-box',
-              }}
-            >
-              Proceed to Checkout
-            </Link>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+              <a
+                href={`https://wa.me/919834051508?text=${encodeURIComponent(
+                  `Hi THE GONG WORLD! I would like to order items from my bag (Total: ₹${totalAmount.toLocaleString('en-IN')}).`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  width: '100%',
+                  padding: '0.9rem 0',
+                  backgroundColor: '#25D366',
+                  color: '#FFFFFF',
+                  textAlign: 'center',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.15em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  borderRadius: '3px',
+                  boxSizing: 'border-box',
+                }}
+              >
+                <span>💬</span> Quick Order via WhatsApp
+              </a>
+
+              <Link
+                href="/checkout"
+                onClick={closeCart}
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  padding: '0.9rem 0',
+                  backgroundColor: '#171412',
+                  color: '#F7F4EF',
+                  textAlign: 'center',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  letterSpacing: '0.15em',
+                  textTransform: 'uppercase',
+                  textDecoration: 'none',
+                  boxSizing: 'border-box',
+                }}
+              >
+                Checkout &amp; Fill Delivery Details
+              </Link>
+            </div>
           </div>
         )}
       </div>
