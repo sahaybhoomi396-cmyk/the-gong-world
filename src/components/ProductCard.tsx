@@ -1,0 +1,57 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Product } from '@/lib/db';
+import { useCart } from '@/context/CartContext';
+import styles from './ProductCard.module.css';
+
+const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=1000&auto=format&fit=crop';
+
+export default function ProductCard({ product }: { product: Product }) {
+  const { addToCart } = useCart();
+  const [imgSrc, setImgSrc] = useState(product.imageUrl || FALLBACK_IMAGE);
+
+  const isLowStock = product.stock > 0 && product.stock <= 5;
+
+  return (
+    <div className={`${styles.card} fade-in`}>
+      <Link href={`/product/${product.slug}`} style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}>
+        <div className={styles.imageWrapper}>
+          <Image
+            src={imgSrc}
+            alt={product.name}
+            fill
+            className={styles.productImage}
+            onError={() => setImgSrc(FALLBACK_IMAGE)}
+            unoptimized
+          />
+          {product.isNew && <span className={styles.newBadge}>ATELIER EXCLUSIVE</span>}
+          {isLowStock && (
+            <span className={styles.scarcityBadge}>Only {product.stock} remaining in atelier</span>
+          )}
+        </div>
+
+        <div className={styles.info}>
+          <span className={styles.brandCategory}>
+            {product.brand} — {product.category}
+          </span>
+          <div className={styles.namePrice}>
+            <span className={styles.name}>{product.name}</span>
+            <span className={styles.price}>₹{product.price.toLocaleString('en-IN')}</span>
+          </div>
+        </div>
+      </Link>
+
+      <div style={{ padding: '0 1.5rem 1.5rem 1.5rem' }}>
+        <button
+          className={styles.addBtn}
+          onClick={() => addToCart(product)}
+        >
+          Acquire Creation
+        </button>
+      </div>
+    </div>
+  );
+}

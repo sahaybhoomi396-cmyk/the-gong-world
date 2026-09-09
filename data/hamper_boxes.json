@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "slug": "the-petite-trunk",
+    "name": "The Petite Trunk",
+    "description": "Hand-stitched linen-bound keepsake box with custom gold foil monogramming, silk ribbon, and wax-sealed card.",
+    "basePrice": 2500,
+    "maxItems": 3,
+    "imageUrl": "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=1000&auto=format&fit=crop"
+  },
+  {
+    "id": 2,
+    "slug": "the-atelier-chest",
+    "name": "The Atelier Chest",
+    "description": "Rigid velvet-lined presentation chest with dual magnetic brass closures and bespoke floral wrapping.",
+    "basePrice": 4500,
+    "maxItems": 5,
+    "imageUrl": "https://images.unsplash.com/photo-1513885535751-8b9238bd45d1?q=80&w=1000&auto=format&fit=crop"
+  },
+  {
+    "id": 3,
+    "slug": "the-grand-shaadi-trunk",
+    "name": "The Grand Shaadi Trunk",
+    "description": "Grand artisanal leatherette wedding trunk with double-tier velvet tray inserts, bronze lock, and custom calligraphy parchment.",
+    "basePrice": 7500,
+    "maxItems": 8,
+    "imageUrl": "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=1000&auto=format&fit=crop"
+  }
+]
