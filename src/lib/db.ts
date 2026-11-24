@@ -1,3 +1,4 @@
+import { Redis } from '@upstash/redis';
 import fs from 'fs';
 import path from 'path';
 
@@ -37,88 +38,95 @@ const DATA_DIR = path.join(process.cwd(), 'data');
 const PRODUCTS_FILE = path.join(DATA_DIR, 'products.json');
 const HAMPER_BOXES_FILE = path.join(DATA_DIR, 'hamper_boxes.json');
 
-// --- Product File Helper ---
-function ensureProductsFile(): Product[] {
+// --- Storage backend: Upstash Redis in production, JSON files locally ---
+const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const REDIS_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const redis = REDIS_URL && REDIS_TOKEN ? new Redis({ url: REDIS_URL, token: REDIS_TOKEN }) : null;
+
+function readJsonFile<T>(file: string): T | null {
   try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(PRODUCTS_FILE)) {
-      return [];
-    }
-    const raw = fs.readFileSync(PRODUCTS_FILE, 'utf-8');
-    return JSON.parse(raw);
+    if (!fs.existsSync(file)) return null;
+    return JSON.parse(fs.readFileSync(file, 'utf-8')) as T;
   } catch {
-    return [];
+    return null;
   }
 }
 
-function saveProductsToFile(products: Product[]): void {
+function writeJsonFile(file: string, data: unknown): void {
   try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    fs.writeFileSync(PRODUCTS_FILE, JSON.stringify(products, null, 2), 'utf-8');
+    if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(data, null, 2), 'utf-8');
   } catch {
-    // ignore
+    // read-only filesystem (e.g. serverless without a database)
   }
+}
+
+async function loadCollection<T>(key: string, file: string, fallback: T[]): Promise<T[]> {
+  if (redis) {
+    const stored = await redis.get<T[]>(key);
+    if (stored) return stored;
+    // First run: seed Redis from the bundled JSON file
+    const seed = readJsonFile<T[]>(file) ?? fallback;
+    await redis.set(key, seed);
+    return seed;
+  }
+  return readJsonFile<T[]>(file) ?? fallback;
+}
+
+async function saveCollection<T>(key: string, file: string, data: T[]): Promise<void> {
+  if (redis) {
+    await redis.set(key, data);
+    return;
+  }
+  writeJsonFile(file, data);
+}
+
+// --- Product File Helper ---
+async function ensureProductsFile(): Promise<Product[]> {
+  return loadCollection<Product>('products', PRODUCTS_FILE, []);
+}
+
+async function saveProductsToFile(products: Product[]): Promise<void> {
+  await saveCollection('products', PRODUCTS_FILE, products);
 }
 
 // --- Hamper Boxes File Helper ---
-function ensureHamperBoxesFile(): HamperBoxTier[] {
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    if (!fs.existsSync(HAMPER_BOXES_FILE)) {
-      const initial: HamperBoxTier[] = [
-        {
-          id: 1,
-          slug: 'the-petite-trunk',
-          name: 'The Petite Trunk',
-          description: 'Hand-stitched linen-bound keepsake box with custom gold foil monogramming, silk ribbon, and wax-sealed card.',
-          basePrice: 2500,
-          maxItems: 3,
-          imageUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=1000&auto=format&fit=crop',
-        },
-        {
-          id: 2,
-          slug: 'the-atelier-chest',
-          name: 'The Atelier Chest',
-          description: 'Rigid velvet-lined presentation chest with dual magnetic brass closures and bespoke floral wrapping.',
-          basePrice: 4500,
-          maxItems: 5,
-          imageUrl: 'https://images.unsplash.com/photo-1513885535751-8b9238bd45d1?q=80&w=1000&auto=format&fit=crop',
-        },
-        {
-          id: 3,
-          slug: 'the-grand-shaadi-trunk',
-          name: 'The Grand Shaadi Trunk',
-          description: 'Grand artisanal leatherette wedding trunk with double-tier velvet tray inserts, bronze lock, and custom calligraphy parchment.',
-          basePrice: 7500,
-          maxItems: 8,
-          imageUrl: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=1000&auto=format&fit=crop',
-        },
-      ];
-      fs.writeFileSync(HAMPER_BOXES_FILE, JSON.stringify(initial, null, 2), 'utf-8');
-      return initial;
-    }
-    const raw = fs.readFileSync(HAMPER_BOXES_FILE, 'utf-8');
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+const DEFAULT_HAMPER_BOXES: HamperBoxTier[] = [
+  {
+    id: 1,
+    slug: 'the-petite-trunk',
+    name: 'The Petite Trunk',
+    description: 'Hand-stitched linen-bound keepsake box with custom gold foil monogramming, silk ribbon, and wax-sealed card.',
+    basePrice: 2500,
+    maxItems: 3,
+    imageUrl: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=1000&auto=format&fit=crop',
+  },
+  {
+    id: 2,
+    slug: 'the-atelier-chest',
+    name: 'The Atelier Chest',
+    description: 'Rigid velvet-lined presentation chest with dual magnetic brass closures and bespoke floral wrapping.',
+    basePrice: 4500,
+    maxItems: 5,
+    imageUrl: 'https://images.unsplash.com/photo-1513885535751-8b9238bd45d1?q=80&w=1000&auto=format&fit=crop',
+  },
+  {
+    id: 3,
+    slug: 'the-grand-shaadi-trunk',
+    name: 'The Grand Shaadi Trunk',
+    description: 'Grand artisanal leatherette wedding trunk with double-tier velvet tray inserts, bronze lock, and custom calligraphy parchment.',
+    basePrice: 7500,
+    maxItems: 8,
+    imageUrl: 'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?q=80&w=1000&auto=format&fit=crop',
+  },
+];
+
+async function ensureHamperBoxesFile(): Promise<HamperBoxTier[]> {
+  return loadCollection<HamperBoxTier>('hamper_boxes', HAMPER_BOXES_FILE, DEFAULT_HAMPER_BOXES);
 }
 
-function saveHamperBoxesToFile(boxes: HamperBoxTier[]): void {
-  try {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
-    }
-    fs.writeFileSync(HAMPER_BOXES_FILE, JSON.stringify(boxes, null, 2), 'utf-8');
-  } catch {
-    // ignore
-  }
+async function saveHamperBoxesToFile(boxes: HamperBoxTier[]): Promise<void> {
+  await saveCollection('hamper_boxes', HAMPER_BOXES_FILE, boxes);
 }
 
 const adminStore: AdminUser = {
@@ -128,26 +136,26 @@ const adminStore: AdminUser = {
 
 // --- Product CRUD ---
 export const fetchAllProducts = async (): Promise<Product[]> => {
-  return ensureProductsFile();
+  return await ensureProductsFile();
 };
 
 export const fetchProductBySlug = async (slug: string): Promise<Product | null> => {
-  const products = ensureProductsFile();
+  const products = await ensureProductsFile();
   return products.find((p) => p.slug === slug) || null;
 };
 
 export const fetchProductById = async (id: number): Promise<Product | null> => {
-  const products = ensureProductsFile();
+  const products = await ensureProductsFile();
   return products.find((p) => p.id === id) || null;
 };
 
 export const fetchHamperEligibleProducts = async (): Promise<Product[]> => {
-  const products = ensureProductsFile();
+  const products = await ensureProductsFile();
   return products.filter((p) => p.hamperEligible === true || p.category === 'Hampers');
 };
 
 export const createProduct = async (data: Omit<Product, 'id'>): Promise<Product> => {
-  const products = ensureProductsFile();
+  const products = await ensureProductsFile();
   const newId = products.length > 0 ? Math.max(...products.map((p) => p.id)) + 1 : 1;
   const newProduct: Product = {
     id: newId,
@@ -164,12 +172,12 @@ export const createProduct = async (data: Omit<Product, 'id'>): Promise<Product>
   };
 
   products.unshift(newProduct);
-  saveProductsToFile(products);
+  await saveProductsToFile(products);
   return newProduct;
 };
 
 export const updateProduct = async (id: number, data: Partial<Omit<Product, 'id'>>): Promise<Product | null> => {
-  const products = ensureProductsFile();
+  const products = await ensureProductsFile();
   const index = products.findIndex((p) => p.id === id);
   if (index === -1) return null;
 
@@ -181,17 +189,17 @@ export const updateProduct = async (id: number, data: Partial<Omit<Product, 'id'
   };
 
   products[index] = updated;
-  saveProductsToFile(products);
+  await saveProductsToFile(products);
   return updated;
 };
 
 export const deleteProduct = async (id: number): Promise<boolean> => {
-  const products = ensureProductsFile();
+  const products = await ensureProductsFile();
   const initialLength = products.length;
   const filtered = products.filter((p) => p.id !== id);
 
   if (filtered.length < initialLength) {
-    saveProductsToFile(filtered);
+    await saveProductsToFile(filtered);
     return true;
   }
   return false;
@@ -199,16 +207,16 @@ export const deleteProduct = async (id: number): Promise<boolean> => {
 
 // --- Hamper Box CRUD ---
 export const fetchAllHamperBoxes = async (): Promise<HamperBoxTier[]> => {
-  return ensureHamperBoxesFile();
+  return await ensureHamperBoxesFile();
 };
 
 export const fetchHamperBoxById = async (id: number): Promise<HamperBoxTier | null> => {
-  const boxes = ensureHamperBoxesFile();
+  const boxes = await ensureHamperBoxesFile();
   return boxes.find((b) => b.id === id) || null;
 };
 
 export const createHamperBox = async (data: Omit<HamperBoxTier, 'id'>): Promise<HamperBoxTier> => {
-  const boxes = ensureHamperBoxesFile();
+  const boxes = await ensureHamperBoxesFile();
   const newId = boxes.length > 0 ? Math.max(...boxes.map((b) => b.id)) + 1 : 1;
   const newBox: HamperBoxTier = {
     id: newId,
@@ -217,12 +225,12 @@ export const createHamperBox = async (data: Omit<HamperBoxTier, 'id'>): Promise<
   };
 
   boxes.push(newBox);
-  saveHamperBoxesToFile(boxes);
+  await saveHamperBoxesToFile(boxes);
   return newBox;
 };
 
 export const updateHamperBox = async (id: number, data: Partial<Omit<HamperBoxTier, 'id'>>): Promise<HamperBoxTier | null> => {
-  const boxes = ensureHamperBoxesFile();
+  const boxes = await ensureHamperBoxesFile();
   const index = boxes.findIndex((b) => b.id === id);
   if (index === -1) return null;
 
@@ -232,17 +240,17 @@ export const updateHamperBox = async (id: number, data: Partial<Omit<HamperBoxTi
   };
 
   boxes[index] = updated;
-  saveHamperBoxesToFile(boxes);
+  await saveHamperBoxesToFile(boxes);
   return updated;
 };
 
 export const deleteHamperBox = async (id: number): Promise<boolean> => {
-  const boxes = ensureHamperBoxesFile();
+  const boxes = await ensureHamperBoxesFile();
   const initialLength = boxes.length;
   const filtered = boxes.filter((b) => b.id !== id);
 
   if (filtered.length < initialLength) {
-    saveHamperBoxesToFile(filtered);
+    await saveHamperBoxesToFile(filtered);
     return true;
   }
   return false;
