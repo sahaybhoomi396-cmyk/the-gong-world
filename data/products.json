@@ -8,11 +8,14 @@
     "brand": "The Gong World",
     "description": "Artisanal Mysore sandalwood combined with smoked cardamom and rare iris butter. Hand-poured in heavy faceted crystal.",
     "imageUrl": "https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1000&auto=format&fit=crop",
-    "images": ["https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1000&auto=format&fit=crop"],
+    "images": [
+      "https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1000&auto=format&fit=crop"
+    ],
     "stock": 3,
     "isNew": true,
     "hamperEligible": true,
-    "hamperCategory": "Perfume"
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
   },
   {
     "id": 2,
@@ -23,11 +26,14 @@
     "brand": "The Gong World",
     "description": "A deep, resonant scent featuring smoked amber, iris root, and warm sandalwood. Hand-poured in small batches.",
     "imageUrl": "https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=1000&auto=format&fit=crop",
-    "images": ["https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=1000&auto=format&fit=crop"],
+    "images": [
+      "https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=1000&auto=format&fit=crop"
+    ],
     "stock": 12,
     "isNew": true,
     "hamperEligible": true,
-    "hamperCategory": "Perfume"
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
   },
   {
     "id": 3,
@@ -38,11 +44,14 @@
     "brand": "Diptyque",
     "description": "Crisp bergamot layered over wild fig leaf and vetiver essence. Minimalist glass silhouette with engraved brass cap.",
     "imageUrl": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1000&auto=format&fit=crop",
-    "images": ["https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1000&auto=format&fit=crop"],
+    "images": [
+      "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1000&auto=format&fit=crop"
+    ],
     "stock": 4,
     "isNew": true,
     "hamperEligible": true,
-    "hamperCategory": "Perfume"
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
   },
   {
     "id": 4,
@@ -53,11 +62,14 @@
     "brand": "Chanel",
     "description": "Bold dark oud accented with pink pepper and subtle tonka bean notes.",
     "imageUrl": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1000&auto=format&fit=crop",
-    "images": ["https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1000&auto=format&fit=crop"],
+    "images": [
+      "https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1000&auto=format&fit=crop"
+    ],
     "stock": 2,
     "isNew": false,
     "hamperEligible": true,
-    "hamperCategory": "Perfume"
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
   },
   {
     "id": 5,
@@ -68,11 +80,14 @@
     "brand": "The Gong World",
     "description": "Handcrafted 72% Ecuadorian dark chocolate truffles infused with saffron and edible 24k gold leaf.",
     "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?q=80&w=1000&auto=format&fit=crop",
-    "images": ["https://images.unsplash.com/photo-1548907040-4baa42d10919?q=80&w=1000&auto=format&fit=crop"],
+    "images": [
+      "https://images.unsplash.com/photo-1548907040-4baa42d10919?q=80&w=1000&auto=format&fit=crop"
+    ],
     "stock": 20,
     "isNew": true,
     "hamperEligible": true,
-    "hamperCategory": "Chocolate"
+    "hamperCategory": "Chocolate",
+    "giftFor": "Both"
   },
   {
     "id": 6,
@@ -83,11 +98,14 @@
     "brand": "The Gong World",
     "description": "Slow-roasted Piedmont hazelnut praliné coated in single-origin Criollo milk chocolate.",
     "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?q=80&w=1000&auto=format&fit=crop",
-    "images": ["https://images.unsplash.com/photo-1549007994-cb92caebd54b?q=80&w=1000&auto=format&fit=crop"],
+    "images": [
+      "https://images.unsplash.com/photo-1549007994-cb92caebd54b?q=80&w=1000&auto=format&fit=crop"
+    ],
     "stock": 18,
     "isNew": true,
     "hamperEligible": true,
-    "hamperCategory": "Chocolate"
+    "hamperCategory": "Chocolate",
+    "giftFor": "Both"
   },
   {
     "id": 7,
@@ -98,11 +116,14 @@
     "brand": "The Gong World",
     "description": "Hand-poured botanical soy wax in a hand-hammered bronze vessel with cedarwood and incense scent notes.",
     "imageUrl": "https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1000&auto=format&fit=crop",
-    "images": ["https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1000&auto=format&fit=crop"],
+    "images": [
+      "https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1000&auto=format&fit=crop"
+    ],
     "stock": 15,
     "isNew": true,
     "hamperEligible": true,
-    "hamperCategory": "Candle"
+    "hamperCategory": "Candle",
+    "giftFor": "Both"
   },
   {
     "id": 8,
@@ -113,10 +134,13 @@
     "brand": "The Gong World",
     "description": "Organic Damask rose incense cones with a hand-cast solid brass burning dish.",
     "imageUrl": "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?q=80&w=1000&auto=format&fit=crop",
-    "images": ["https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?q=80&w=1000&auto=format&fit=crop"],
+    "images": [
+      "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?q=80&w=1000&auto=format&fit=crop"
+    ],
     "stock": 10,
     "isNew": true,
     "hamperEligible": true,
-    "hamperCategory": "Home/Decor"
+    "hamperCategory": "Home/Decor",
+    "giftFor": "Her"
   }
 ]

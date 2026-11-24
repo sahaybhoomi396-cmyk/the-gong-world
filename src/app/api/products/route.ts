@@ -16,7 +16,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, slug, price, category, description, imageUrl, stock, isNew, brand } = body;
+    const { name, slug, price, category, description, imageUrl, stock, isNew, brand, giftFor, hamperEligible, hamperCategory } = body;
 
     if (!name || !price) {
       return NextResponse.json({ error: 'Name and price are required' }, { status: 400 });
@@ -35,6 +35,9 @@ export async function POST(request: Request) {
       stock: Number(stock) || 10,
       isNew: Boolean(isNew),
       brand: brand || 'The Gong World',
+      giftFor: giftFor || 'Both',
+      hamperEligible,
+      hamperCategory,
     });
 
     return NextResponse.json(newProduct, { status: 201 });

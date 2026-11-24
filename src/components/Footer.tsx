@@ -11,6 +11,33 @@ export default function Footer() {
         marginTop: '6rem',
       }}
     >
+      {/* Service Promises Strip */}
+      <div
+        style={{
+          maxWidth: '1280px',
+          margin: '0 auto 4rem auto',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: '2rem',
+          paddingBottom: '3rem',
+          borderBottom: '1px solid rgba(247, 244, 239, 0.12)',
+        }}
+      >
+        {[
+          { title: 'Private Appointment', text: 'Book a one-to-one fragrance consultation via WhatsApp', href: 'https://wa.me/919834051508?text=Hi!%20I%27d%20like%20to%20book%20a%20private%20appointment.' },
+          { title: 'Signature Packaging', text: 'Every order arrives in our hand-finished presentation box', href: '/gifting-edit' },
+          { title: 'Free Delivery & Returns', text: 'Complimentary insured shipping and returns within 30 days', href: '/returns' },
+        ].map((s) => (
+          <Link key={s.title} href={s.href} style={{ color: '#F7F4EF', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+            <span>
+              <span style={{ display: 'block', fontSize: '0.9rem', marginBottom: '0.3rem' }}>{s.title}</span>
+              <span style={{ display: 'block', fontSize: '0.78rem', color: '#A8A29E', lineHeight: 1.5 }}>{s.text}</span>
+            </span>
+            <span aria-hidden="true">›</span>
+          </Link>
+        ))}
+      </div>
+
       <div
         style={{
           maxWidth: '1280px',
@@ -54,10 +81,11 @@ export default function Footer() {
             Collections
           </h3>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem' }}>
-            <li><Link href="/" style={{ color: '#A8A29E' }}>Fragrance Extraits</Link></li>
-            <li><Link href="/" style={{ color: '#A8A29E' }}>Couture Apparel</Link></li>
-            <li><Link href="/" style={{ color: '#A8A29E' }}>Home &amp; Botanical Objects</Link></li>
-            <li><Link href="/" style={{ color: '#A8A29E' }}>The Atelier Bespoke</Link></li>
+            <li><Link href="/collections/gifts-for-her" style={{ color: '#A8A29E' }}>Gifts for Her</Link></li>
+            <li><Link href="/collections/gifts-for-him" style={{ color: '#A8A29E' }}>Gifts for Him</Link></li>
+            <li><Link href="/collections/fragrances" style={{ color: '#A8A29E' }}>Fragrance Extraits</Link></li>
+            <li><Link href="/collections/apparel" style={{ color: '#A8A29E' }}>Couture Apparel</Link></li>
+            <li><Link href="/gifting-edit" style={{ color: '#A8A29E' }}>The Gifting Edit</Link></li>
           </ul>
         </div>
 
@@ -146,6 +174,11 @@ export default function Footer() {
         }}
       >
         <span>© {new Date().getFullYear()} THE GONG WORLD. ALL RIGHTS RESERVED.</span>
+        <span style={{ display: 'flex', gap: '1.25rem', alignItems: 'center' }}>
+          <span>Follow Us</span>
+          <a href="https://instagram.com/thegongworld" target="_blank" rel="noopener noreferrer" style={{ color: '#F7F4EF' }}>Instagram</a>
+          <a href="https://wa.me/919834051508" target="_blank" rel="noopener noreferrer" style={{ color: '#F7F4EF' }}>WhatsApp</a>
+        </span>
         <span>AETHERLYNX HAUTE PERFUMERY</span>
       </div>
     </footer>

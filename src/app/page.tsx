@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import HeroGrid from '@/components/HeroGrid';
 import ProductCard from '@/components/ProductCard';
 import TornPaper from '@/components/TornPaper';
@@ -24,6 +25,24 @@ export default async function Home() {
           Crafted at the intersection of artisanal perfumery and avant-garde fashion design.
           Each creation is a sanctuary of scent and silhouette.
         </p>
+      </section>
+
+      {/* Gift Bifurcation Tiles */}
+      <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2.5rem', margin: '4rem 0' }}>
+        {[
+          { label: 'Gifts for Her', href: '/collections/gifts-for-her', img: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1000&auto=format&fit=crop' },
+          { label: 'Gifts for Him', href: '/collections/gifts-for-him', img: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1000&auto=format&fit=crop' },
+        ].map((tile) => (
+          <Link key={tile.href} href={tile.href} style={{ textDecoration: 'none', color: 'var(--ink)', textAlign: 'center' }}>
+            <div style={{ position: 'relative', aspectRatio: '4 / 5', backgroundColor: '#E9E4DB', overflow: 'hidden' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={tile.img} alt={tile.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            </div>
+            <span style={{ display: 'inline-block', marginTop: '1.25rem', fontSize: '0.78rem', letterSpacing: '0.2em', textTransform: 'uppercase', borderBottom: '1px solid var(--ink)', paddingBottom: '0.25rem' }}>
+              {tile.label}
+            </span>
+          </Link>
+        ))}
       </section>
 
       {/* Featured Products */}

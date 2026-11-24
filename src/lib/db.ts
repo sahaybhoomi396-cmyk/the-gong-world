@@ -15,6 +15,7 @@ export type Product = {
   isNew: boolean;
   hamperEligible?: boolean;
   hamperCategory?: string; // "Perfume" | "Chocolate" | "Candle" | "Home/Decor" | "Other"
+  giftFor?: 'Him' | 'Her' | 'Both'; // audience for Gifts for Him / Gifts for Her collections
 };
 
 export type HamperBoxTier = {

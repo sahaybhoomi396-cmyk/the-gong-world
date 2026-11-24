@@ -21,6 +21,7 @@ export default function NewProductPage() {
   const [isNew, setIsNew] = useState(true);
   const [hamperEligible, setHamperEligible] = useState(true);
   const [hamperCategory, setHamperCategory] = useState('Perfume');
+  const [giftFor, setGiftFor] = useState('Both');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -53,6 +54,7 @@ export default function NewProductPage() {
           isNew,
           hamperEligible,
           hamperCategory,
+          giftFor,
         }),
       });
 
@@ -189,6 +191,21 @@ export default function NewProductPage() {
               placeholder="10"
               style={{ width: '100%', padding: '0.85rem', border: '1px solid var(--line)', backgroundColor: '#F7F4EF', outline: 'none' }}
             />
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+              Gift Audience
+            </label>
+            <select
+              value={giftFor}
+              onChange={(e) => setGiftFor(e.target.value)}
+              style={{ width: '100%', padding: '0.85rem', border: '1px solid var(--line)', backgroundColor: '#F7F4EF', outline: 'none' }}
+            >
+              <option value="Both">Both (Him &amp; Her)</option>
+              <option value="Her">Gifts for Her</option>
+              <option value="Him">Gifts for Him</option>
+            </select>
           </div>
 
           {/* Hamper Eligibility & Sub-category */}

@@ -22,6 +22,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
   const [isNew, setIsNew] = useState(false);
   const [hamperEligible, setHamperEligible] = useState(true);
   const [hamperCategory, setHamperCategory] = useState('Perfume');
+  const [giftFor, setGiftFor] = useState('Both');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -50,6 +51,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
         setIsNew(Boolean(data.isNew));
         setHamperEligible(data.hamperEligible ?? true);
         setHamperCategory(data.hamperCategory || 'Perfume');
+        setGiftFor(data.giftFor || 'Both');
       } catch (err: unknown) {
         if (err instanceof Error) setError(err.message);
       } finally {
@@ -82,6 +84,7 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
           isNew,
           hamperEligible,
           hamperCategory,
+          giftFor,
         }),
       });
 
@@ -210,6 +213,21 @@ export default function EditProductPage({ params }: { params: Promise<{ id: stri
               onChange={(e) => setStock(e.target.value)}
               style={{ width: '100%', padding: '0.85rem', border: '1px solid var(--line)', backgroundColor: '#F7F4EF', outline: 'none' }}
             />
+          </div>
+
+          <div>
+            <label style={{ display: 'block', fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
+              Gift Audience
+            </label>
+            <select
+              value={giftFor}
+              onChange={(e) => setGiftFor(e.target.value)}
+              style={{ width: '100%', padding: '0.85rem', border: '1px solid var(--line)', backgroundColor: '#F7F4EF', outline: 'none' }}
+            >
+              <option value="Both">Both (Him &amp; Her)</option>
+              <option value="Her">Gifts for Her</option>
+              <option value="Him">Gifts for Him</option>
+            </select>
           </div>
 
           {/* Hamper Eligibility & Sub-category */}

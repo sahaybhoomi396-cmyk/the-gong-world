@@ -50,7 +50,35 @@ export default function Header() {
           }}
         >
           {/* Left: Quiet Taxonomy Links */}
-          <nav style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }}>
+          <nav style={{ display: 'flex', gap: '2.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <Link
+              href="/collections/gifts-for-her"
+              className="nav-link"
+              style={{
+                textDecoration: 'none',
+                color: 'var(--muted)',
+                fontSize: '0.75rem',
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                transition: 'color 0.3s ease',
+              }}
+            >
+              Gifts for Her
+            </Link>
+            <Link
+              href="/collections/gifts-for-him"
+              className="nav-link"
+              style={{
+                textDecoration: 'none',
+                color: 'var(--muted)',
+                fontSize: '0.75rem',
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                transition: 'color 0.3s ease',
+              }}
+            >
+              Gifts for Him
+            </Link>
             <Link
               href="/collections/fragrances"
               className="nav-link"
