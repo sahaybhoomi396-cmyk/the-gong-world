@@ -9,6 +9,7 @@ export default function Header() {
   return (
     <div className="header-wrapper">
       <header
+        className="site-header"
         style={{
           borderBottom: '1px solid var(--line)',
           padding: '3.5rem 0 2.5rem 0',
@@ -22,6 +23,7 @@ export default function Header() {
         {/* Dominant Wordmark Anchor */}
         <Link href="/" style={{ textDecoration: 'none', color: 'var(--ink)' }}>
           <h1
+            className="site-wordmark"
             style={{
               margin: 0,
               fontSize: '3.6rem',
@@ -40,6 +42,7 @@ export default function Header() {
 
         {/* Secondary Subdued Navigation Bar */}
         <div
+          className="header-bar"
           style={{
             width: '100%',
             display: 'flex',
@@ -50,7 +53,7 @@ export default function Header() {
           }}
         >
           {/* Left: Quiet Taxonomy Links */}
-          <nav style={{ display: 'flex', gap: '2.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <nav className="header-nav" style={{ display: 'flex', gap: '2.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <Link
               href="/collections/gifts-for-her"
               className="nav-link"

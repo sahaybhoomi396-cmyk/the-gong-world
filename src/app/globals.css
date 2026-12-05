@@ -186,15 +186,82 @@ a {
 }
 
 /* Mobile Responsiveness */
+html, body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  /* Inline-styled multi-column grids collapse to a single column */
+  [style*="minmax(320px"],
+  [style*="minmax(340px"],
+  [style*="minmax(360px"] {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+}
+
 @media (max-width: 768px) {
-  .header-wrapper header {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    text-align: center;
+  .container {
+    padding: 0 1rem 4rem 1rem;
+  }
+
+  .header-wrapper {
+    padding: 0 1rem;
+  }
+
+  /* Header: smaller wordmark, scrollable nav row */
+  .site-header {
+    padding: 1.75rem 0 1.25rem 0 !important;
+    gap: 1.25rem !important;
+  }
+
+  .site-wordmark {
+    font-size: 1.6rem !important;
+    letter-spacing: 0.16em !important;
+  }
+
+  .header-bar {
+    flex-direction: column-reverse;
+    gap: 1rem;
+    align-items: center !important;
+    padding-top: 1rem !important;
+  }
+
+  .header-nav {
+    justify-content: center;
+    gap: 1rem 1.25rem !important;
+  }
+
+  .header-nav a {
+    font-size: 0.68rem !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .brand-section {
+    padding: 3rem 0.5rem 2.5rem 0.5rem;
   }
 
   .brand-title {
-    font-size: 2rem;
+    font-size: 1.9rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+
+  .product-section {
+    margin-top: 2.5rem;
   }
 
   .product-grid {
@@ -203,10 +270,41 @@ a {
   }
 
   .editorial-banner {
+    margin-top: 3.5rem;
     padding: 2.5rem 1.5rem;
   }
 
   .editorial-title {
-    font-size: 1.75rem;
+    font-size: 1.6rem;
+  }
+
+  /* Collection page title/filter bar */
+  main h1[style*="3.2rem"] {
+    font-size: 2rem !important;
+  }
+
+  main div[style*="gap: 2.5rem"][style*="text-transform: uppercase"] {
+    gap: 1.25rem !important;
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Forms: stack side-by-side fields */
+  [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Footer */
+  footer {
+    padding: 3rem 1rem 2rem 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-wordmark {
+    font-size: 1.3rem !important;
+    letter-spacing: 0.12em !important;
   }
 }
