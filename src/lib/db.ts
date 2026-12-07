@@ -85,20 +85,26 @@ async function saveCollection<T>(key: string, file: string, data: T[]): Promise<
 async function ensureProductsFile(): Promise<Product[]> {
   const products = await loadCollection<Product>('products', PRODUCTS_FILE, []);
   if (redis) {
-    const migrated = await redis.get<boolean>('products_candles_seed_v1');
+    const migrated = await redis.get<boolean>('products_candles_seed_v2');
     if (!migrated) {
       const fileSeed = readJsonFile<Product[]>(PRODUCTS_FILE) ?? [];
       const existingSlugs = new Set(products.map((p) => p.slug));
       const newCandles = fileSeed.filter(
         (p) => p.category === 'Luxury Candles' && !existingSlugs.has(p.slug)
       );
-      if (newCandles.length > 0) {
-        const merged = [...newCandles, ...products];
-        await redis.set('products', merged);
-        await redis.set('products_candles_seed_v1', true);
-        return merged;
-      }
-      await redis.set('products_candles_seed_v1', true);
+      const updatedExisting = products.map((p) =>
+        p.slug === 'amber-palm-scented-candle'
+          ? {
+              ...p,
+              imageUrl: '/candles/gong-world-candle-collection.jpg',
+              images: ['/candles/gong-world-candle-collection.jpg'],
+            }
+          : p
+      );
+      const merged = [...newCandles, ...updatedExisting];
+      await redis.set('products', merged);
+      await redis.set('products_candles_seed_v2', true);
+      return merged;
     }
   }
   return products;

@@ -206,7 +206,7 @@ export function LuxuryCandlesSection({ products }: { products: Product[] }) {
 
   return (
     <section style={{ margin: '6rem 0', padding: '4.5rem 2rem', backgroundColor: '#F2EFEA', border: '1px solid var(--line)' }}>
-      <div style={{ textAlign: 'center', maxWidth: '620px', margin: '0 auto 3.5rem auto' }}>
+      <div style={{ textAlign: 'center', maxWidth: '620px', margin: '0 auto 3rem auto' }}>
         <span style={{ fontSize: '0.75rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--muted)' }}>
           Home Fragrance &amp; Objects
         </span>
@@ -224,6 +224,16 @@ export function LuxuryCandlesSection({ products }: { products: Product[] }) {
         <p style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.75 }}>
           Hand-poured botanical wax candles and sculptural scented vessels designed to linger long after dusk.
         </p>
+      </div>
+
+      {/* Hero Editorial Shot of the 4-Candle Collection */}
+      <div style={{ maxWidth: '1100px', margin: '0 auto 3rem auto', aspectRatio: '16 / 9', overflow: 'hidden', border: '1px solid var(--line)', backgroundColor: '#E9E4DB' }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/candles/gong-world-candle-collection.jpg"
+          alt="The Gong World Luxury Scented Candle Collection"
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
       </div>
 
       {featured.length > 0 && (
