@@ -3,6 +3,7 @@ import HeroGrid from '@/components/HeroGrid';
 import ProductCard from '@/components/ProductCard';
 import TornPaper from '@/components/TornPaper';
 import { NewChapterBanner, LimitedEditions, ProductSpotlight } from '@/components/HomeSections';
+import CorporateGifts from '@/components/CorporateGifts';
 import { fetchAllProducts } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -54,6 +55,9 @@ export default async function Home() {
 
       {/* Large product spotlight */}
       <ProductSpotlight product={products.find((p) => p.category === 'Fragrances') || products[0]} />
+
+      {/* Corporate gifts */}
+      <CorporateGifts />
 
       {/* Featured Products */}
       <section className="product-section">

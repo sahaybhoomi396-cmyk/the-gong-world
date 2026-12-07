@@ -89,26 +89,59 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Col 3: Assistance */}
-        <div>
-          <h3
-            style={{
-              fontSize: '0.75rem',
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              marginBottom: '1.25rem',
-              color: '#D97706',
-            }}
-          >
-            Client Services
-          </h3>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem' }}>
-            <li><Link href="/terms" style={{ color: '#A8A29E' }}>Terms of Service</Link></li>
-            <li><Link href="/privacy" style={{ color: '#A8A29E' }}>Privacy Policy</Link></li>
-            <li><Link href="/returns" style={{ color: '#A8A29E' }}>Returns &amp; Compliments</Link></li>
-            <li><Link href="/admin/login" style={{ color: '#A8A29E' }}>Atelier Staff Portal</Link></li>
-          </ul>
-        </div>
+        {/* Cols 3-5: Practical information, Services, Legal */}
+        {[
+          {
+            title: 'Practical Information',
+            links: [
+              { label: 'Shipping & Delivery', href: '/returns' },
+              { label: 'Return an Item', href: '/returns' },
+              { label: 'Help & Orders on WhatsApp', href: 'https://wa.me/919834051508' },
+            ],
+          },
+          {
+            title: 'Services',
+            links: [
+              { label: 'The Gifting Edit', href: '/gifting-edit' },
+              { label: 'Gifts for Her', href: '/collections/gifts-for-her' },
+              { label: 'Gifts for Him', href: '/collections/gifts-for-him' },
+              { label: 'Corporate Gifts', href: '/corporate-gifts' },
+            ],
+          },
+          {
+            title: 'Legal',
+            links: [
+              { label: 'Terms of Service', href: '/terms' },
+              { label: 'Privacy Policy', href: '/privacy' },
+              { label: 'Atelier Staff Portal', href: '/admin/login' },
+            ],
+          },
+        ].map((col) => (
+          <div key={col.title}>
+            <h3
+              style={{
+                fontSize: '0.75rem',
+                letterSpacing: '0.15em',
+                textTransform: 'uppercase',
+                marginBottom: '1.25rem',
+                color: '#D97706',
+              }}
+            >
+              {col.title}
+            </h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem' }}>
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  {l.href.startsWith('http') ? (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" style={{ color: '#A8A29E' }}>{l.label}</a>
+                  ) : (
+                    <Link href={l.href} style={{ color: '#A8A29E' }}>{l.label}</Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
 
         {/* Col 4: Newsletter */}
         <div>
