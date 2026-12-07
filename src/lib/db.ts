@@ -83,7 +83,25 @@ async function saveCollection<T>(key: string, file: string, data: T[]): Promise<
 
 // --- Product File Helper ---
 async function ensureProductsFile(): Promise<Product[]> {
-  return loadCollection<Product>('products', PRODUCTS_FILE, []);
+  const products = await loadCollection<Product>('products', PRODUCTS_FILE, []);
+  if (redis) {
+    const migrated = await redis.get<boolean>('products_candles_seed_v1');
+    if (!migrated) {
+      const fileSeed = readJsonFile<Product[]>(PRODUCTS_FILE) ?? [];
+      const existingSlugs = new Set(products.map((p) => p.slug));
+      const newCandles = fileSeed.filter(
+        (p) => p.category === 'Luxury Candles' && !existingSlugs.has(p.slug)
+      );
+      if (newCandles.length > 0) {
+        const merged = [...newCandles, ...products];
+        await redis.set('products', merged);
+        await redis.set('products_candles_seed_v1', true);
+        return merged;
+      }
+      await redis.set('products_candles_seed_v1', true);
+    }
+  }
+  return products;
 }
 
 async function saveProductsToFile(products: Product[]): Promise<void> {

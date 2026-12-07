@@ -12,10 +12,11 @@ export default function Header() {
   const navLinkStyle = {
     textDecoration: 'none',
     color: 'var(--muted)',
-    fontSize: '0.72rem',
-    letterSpacing: '0.16em',
+    fontSize: '0.68rem',
+    letterSpacing: '0.13em',
     textTransform: 'uppercase' as const,
     transition: 'color 0.3s ease',
+    whiteSpace: 'nowrap' as const,
   };
 
   return (
@@ -24,11 +25,11 @@ export default function Header() {
         className="site-header"
         style={{
           borderBottom: '1px solid var(--line)',
-          padding: '3.5rem 0 2.5rem 0',
+          padding: '3.75rem 0 2.5rem 0',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '2rem',
+          gap: '2.25rem',
           fontFamily: 'var(--font-display)',
         }}
       >
@@ -38,14 +39,14 @@ export default function Header() {
             className="site-wordmark"
             style={{
               margin: 0,
-              fontSize: '3.6rem',
+              fontSize: 'clamp(2.4rem, 6.2vw, 5.2rem)',
               fontFamily: 'var(--font-display)',
               color: 'var(--ink)',
-              letterSpacing: '0.28em',
-              fontWeight: 400,
+              letterSpacing: '0.26em',
+              fontWeight: 700,
               textAlign: 'center',
               textTransform: 'uppercase',
-              lineHeight: 1.1,
+              lineHeight: 1.05,
             }}
           >
             THE GONG WORLD
@@ -60,13 +61,13 @@ export default function Header() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '1.5rem',
+            gap: '1.25rem',
             paddingTop: '1.25rem',
             borderTop: '1px solid var(--line)',
           }}
         >
           {/* Left: Quiet Taxonomy Links */}
-          <nav className="header-nav" style={{ display: 'flex', gap: '1.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <nav className="header-nav" style={{ display: 'flex', gap: '1.15rem', alignItems: 'center', flexWrap: 'wrap' }}>
             <Link href="/collections/women" className="nav-link" style={navLinkStyle}>
               Women
             </Link>
