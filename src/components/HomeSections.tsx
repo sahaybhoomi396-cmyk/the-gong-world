@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import type { Product } from '@/lib/db';
 
-const CHAPTER_IMAGE =
-  'https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=2400&auto=format&fit=crop';
+const CHAPTER_IMAGE = '/new-chapter.jpg';
 
 const formatPrice = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
@@ -26,7 +25,7 @@ export function NewChapterBanner() {
         alt="A new chapter of The Gong World"
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
       />
-      <div style={{ position: 'absolute', inset: 0, background: 'rgba(23, 20, 18, 0.18)' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'rgba(23, 20, 18, 0.35)' }} />
       <div
         style={{
           position: 'relative',
