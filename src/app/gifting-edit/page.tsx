@@ -24,6 +24,8 @@ export default function GiftingEditPage() {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [recipientName, setRecipientName] = useState('');
   const [giftNote, setGiftNote] = useState('');
+  const [includeAbcdCard, setIncludeAbcdCard] = useState(false);
+  const [abcdCardValue, setAbcdCardValue] = useState<number>(5000);
 
   useEffect(() => {
     async function loadData() {
@@ -39,7 +41,14 @@ export default function GiftingEditPage() {
         setBoxes(boxData);
         // Filter hamper eligible or chocolates/candles/perfumes
         setEligibleProducts(
-          prodData.filter((p) => p.hamperEligible || p.category === 'Hampers' || p.category === 'Fragrances' || p.category === 'Home & Object')
+          prodData.filter(
+            (p) =>
+              p.hamperEligible ||
+              p.category === 'Hampers' ||
+              p.category === 'Fragrances' ||
+              p.category === 'Home & Object' ||
+              p.category === 'Luxury Candles'
+          )
         );
       } catch {
         // error handling
@@ -55,7 +64,8 @@ export default function GiftingEditPage() {
     if (activeCategory === 'All') return true;
     if (activeCategory === 'Perfume') return p.hamperCategory === 'Perfume' || p.category === 'Fragrances';
     if (activeCategory === 'Chocolate') return p.hamperCategory === 'Chocolate' || p.category === 'Hampers';
-    if (activeCategory === 'Candle') return p.hamperCategory === 'Candle' || p.category === 'Home & Object';
+    if (activeCategory === 'Candle')
+      return p.hamperCategory === 'Candle' || p.category === 'Home & Object' || p.category === 'Luxury Candles';
     if (activeCategory === 'Home/Decor') return p.hamperCategory === 'Home/Decor';
     return true;
   });
@@ -78,16 +88,34 @@ export default function GiftingEditPage() {
   const calculateTotal = () => {
     if (!selectedBox) return 0;
     const itemsSum = selectedItems.reduce((sum, item) => sum + item.price, 0);
-    return selectedBox.basePrice + itemsSum;
+    const cardSum = includeAbcdCard ? abcdCardValue : 0;
+    return selectedBox.basePrice + itemsSum + cardSum;
   };
 
   const handleAddToCart = () => {
     if (!selectedBox) return;
 
+    const finalItems: Product[] = [...selectedItems];
+    if (includeAbcdCard) {
+      finalItems.push({
+        id: 900000 + abcdCardValue,
+        slug: 'abcd-aditya-birla-gift-card',
+        name: `ABCD × Aditya Birla Exclusive Gift Card (₹${abcdCardValue.toLocaleString('en-IN')})`,
+        description: 'Official Aditya Birla (ABCD) Exclusive Partnership Gift Card',
+        category: 'Gift Card',
+        brand: 'ABCD × Aditya Birla',
+        price: abcdCardValue,
+        imageUrl: FALLBACK_IMAGE,
+        images: [FALLBACK_IMAGE],
+        stock: 99,
+        isNew: true,
+      });
+    }
+
     addHamperToCart({
       id: `hamper_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
       boxTier: selectedBox,
-      selectedItems,
+      selectedItems: finalItems,
       recipientName,
       giftNote,
       totalPrice: calculateTotal(),
@@ -113,6 +141,24 @@ export default function GiftingEditPage() {
         <p style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: '1.7' }}>
           Curate a bespoke wedding trunk or celebratory gift box. Select an artisanal keepsake trunk, fill it with extraits, chocolates &amp; candles, and personalize a wax-sealed card.
         </p>
+
+        {/* ABCD x Aditya Birla Partnership Banner */}
+        <div
+          style={{
+            marginTop: '2rem',
+            padding: '1.25rem 1.75rem',
+            border: '1px solid var(--ink)',
+            backgroundColor: '#FFFFFF',
+            textAlign: 'center',
+          }}
+        >
+          <span style={{ display: 'block', fontSize: '0.68rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#B5432E', fontWeight: 600 }}>
+            ABCD — Exclusive Partnership with Aditya Birla
+          </span>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', margin: '0.4rem 0 0 0', color: 'var(--ink)' }}>
+            Now include official Aditya Birla Gift Cards inside your custom-curated trunk in Step 3.
+          </p>
+        </div>
       </div>
 
       {/* Step Stepper Navigation */}
@@ -458,6 +504,60 @@ export default function GiftingEditPage() {
                 />
               </div>
 
+              {/* ABCD x Aditya Birla Exclusive Gift Card Partnership */}
+              <div style={{ border: '1px solid var(--ink)', backgroundColor: '#F7F4EF', padding: '1.5rem' }}>
+                <div style={{ fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B5432E', fontWeight: 600 }}>
+                  Exclusive Partnership
+                </div>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', margin: '0.35rem 0 0.5rem 0' }}>
+                  ABCD × Aditya Birla Gift Cards
+                </div>
+                <p style={{ fontSize: '0.85rem', color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
+                  Elevate your custom trunk with an official Aditya Birla gift card through our exclusive ABCD partnership — seamlessly presented inside your wax-sealed envelope.
+                </p>
+
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}>
+                  <input
+                    type="checkbox"
+                    checked={includeAbcdCard}
+                    onChange={(e) => setIncludeAbcdCard(e.target.checked)}
+                    style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                  />
+                  Include an ABCD × Aditya Birla Gift Card in this trunk
+                </label>
+
+                {includeAbcdCard && (
+                  <div style={{ marginTop: '1.25rem' }}>
+                    <span style={{ display: 'block', fontSize: '0.7rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.65rem' }}>
+                      Select Gift Card Value
+                    </span>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))', gap: '0.65rem' }}>
+                      {[2500, 5000, 10000, 25000].map((val) => {
+                        const active = abcdCardValue === val;
+                        return (
+                          <button
+                            key={val}
+                            type="button"
+                            onClick={() => setAbcdCardValue(val)}
+                            style={{
+                              padding: '0.7rem 0.5rem',
+                              backgroundColor: active ? '#171412' : '#FFFFFF',
+                              color: active ? '#F7F4EF' : 'var(--ink)',
+                              border: '1px solid var(--line)',
+                              fontSize: '0.8rem',
+                              fontWeight: active ? 600 : 400,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            ₹{val.toLocaleString('en-IN')}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
                 <button
                   onClick={() => setStep(2)}
@@ -515,7 +615,7 @@ export default function GiftingEditPage() {
             {/* Selected Components */}
             <div style={{ marginBottom: '2.5rem' }}>
               <h4 style={{ fontSize: '0.75rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '1rem' }}>
-                Trunk Components ({selectedItems.length} items)
+                Trunk Components ({selectedItems.length + (includeAbcdCard ? 1 : 0)} items)
               </h4>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -533,6 +633,20 @@ export default function GiftingEditPage() {
                     <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem' }}>₹{item.price.toLocaleString('en-IN')}</div>
                   </div>
                 ))}
+
+                {includeAbcdCard && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--line)', paddingBottom: '0.75rem', backgroundColor: '#F7F4EF', padding: '0.85rem' }}>
+                    <div>
+                      <div style={{ fontSize: '0.65rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#B5432E', fontWeight: 600 }}>
+                        ABCD × Aditya Birla — Exclusive Partnership
+                      </div>
+                      <div style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', marginTop: '0.2rem' }}>
+                        Aditya Birla Exclusive Gift Card
+                      </div>
+                    </div>
+                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem' }}>₹{abcdCardValue.toLocaleString('en-IN')}</div>
+                  </div>
+                )}
               </div>
             </div>
 

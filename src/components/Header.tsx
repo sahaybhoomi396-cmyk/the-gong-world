@@ -1,10 +1,22 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
+import SearchModal from '@/components/SearchModal';
 
 export default function Header() {
   const { openCart, totalItems } = useCart();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  const navLinkStyle = {
+    textDecoration: 'none',
+    color: 'var(--muted)',
+    fontSize: '0.72rem',
+    letterSpacing: '0.16em',
+    textTransform: 'uppercase' as const,
+    transition: 'color 0.3s ease',
+  };
 
   return (
     <div className="header-wrapper">
@@ -48,79 +60,44 @@ export default function Header() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
+            gap: '1.5rem',
             paddingTop: '1.25rem',
             borderTop: '1px solid var(--line)',
           }}
         >
           {/* Left: Quiet Taxonomy Links */}
-          <nav className="header-nav" style={{ display: 'flex', gap: '2.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <Link
-              href="/collections/gifts-for-her"
-              className="nav-link"
-              style={{
-                textDecoration: 'none',
-                color: 'var(--muted)',
-                fontSize: '0.75rem',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                transition: 'color 0.3s ease',
-              }}
-            >
+          <nav className="header-nav" style={{ display: 'flex', gap: '1.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
+            <Link href="/collections/women" className="nav-link" style={navLinkStyle}>
+              Women
+            </Link>
+            <Link href="/collections/men" className="nav-link" style={navLinkStyle}>
+              Men
+            </Link>
+            <Link href="/collections/unisex" className="nav-link" style={navLinkStyle}>
+              Unisex
+            </Link>
+            <Link href="/collections/gifts-for-her" className="nav-link" style={navLinkStyle}>
               Gifts for Her
             </Link>
-            <Link
-              href="/collections/gifts-for-him"
-              className="nav-link"
-              style={{
-                textDecoration: 'none',
-                color: 'var(--muted)',
-                fontSize: '0.75rem',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                transition: 'color 0.3s ease',
-              }}
-            >
+            <Link href="/collections/gifts-for-him" className="nav-link" style={navLinkStyle}>
               Gifts for Him
             </Link>
-            <Link
-              href="/collections/fragrances"
-              className="nav-link"
-              style={{
-                textDecoration: 'none',
-                color: 'var(--muted)',
-                fontSize: '0.75rem',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                transition: 'color 0.3s ease',
-              }}
-            >
+            <Link href="/collections/fragrances" className="nav-link" style={navLinkStyle}>
               Fragrances
             </Link>
-            <Link
-              href="/collections/apparel"
-              className="nav-link"
-              style={{
-                textDecoration: 'none',
-                color: 'var(--muted)',
-                fontSize: '0.75rem',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                transition: 'color 0.3s ease',
-              }}
-            >
+            <Link href="/collections/luxury-candles" className="nav-link" style={navLinkStyle}>
+              Luxury Candles
+            </Link>
+            <Link href="/collections/apparel" className="nav-link" style={navLinkStyle}>
               Apparel
             </Link>
             <Link
               href="/gifting-edit"
               className="nav-link"
               style={{
-                textDecoration: 'none',
+                ...navLinkStyle,
                 color: '#B5432E', /* Accent color for Shaadi Gifting Edit */
-                fontSize: '0.75rem',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
                 fontWeight: 600,
-                transition: 'color 0.3s ease',
               }}
             >
               The Gifting Edit
@@ -129,13 +106,8 @@ export default function Header() {
               href="/admin/login"
               className="nav-link"
               style={{
-                textDecoration: 'none',
-                color: 'var(--muted)',
-                fontSize: '0.72rem',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
+                ...navLinkStyle,
                 opacity: 0.7,
-                transition: 'opacity 0.3s ease',
               }}
             >
               Atelier Portal
@@ -143,8 +115,10 @@ export default function Header() {
           </nav>
 
           {/* Right: Subdued Icons */}
-          <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', flexShrink: 0 }}>
             <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
               aria-label="Search"
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0.2rem', opacity: 0.85 }}
             >
@@ -154,6 +128,7 @@ export default function Header() {
               </svg>
             </button>
             <button
+              type="button"
               aria-label="Wishlist"
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0.2rem', opacity: 0.85 }}
             >
@@ -162,6 +137,7 @@ export default function Header() {
               </svg>
             </button>
             <button
+              type="button"
               onClick={openCart}
               aria-label="Bag"
               style={{
@@ -197,6 +173,9 @@ export default function Header() {
           </div>
         </div>
       </header>
+
+      <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }
+

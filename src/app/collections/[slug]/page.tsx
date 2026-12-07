@@ -11,15 +11,31 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   const decodedSlug = decodeURIComponent(slug).toLowerCase();
   const allProducts = await fetchAllProducts();
 
-  const giftAudience =
-    decodedSlug === 'gifts-for-him' ? 'Him' : decodedSlug === 'gifts-for-her' ? 'Her' : null;
+  const isMen = decodedSlug === 'men' || decodedSlug === 'gifts-for-him';
+  const isWomen = decodedSlug === 'women' || decodedSlug === 'gifts-for-her';
+  const isUnisex = decodedSlug === 'unisex';
+  const isCandles = decodedSlug === 'luxury-candles' || decodedSlug === 'candles';
 
-  // Filter by gift audience, or by matching brand or category
+  // Filter by audience, luxury candles, or matching brand/category
   const filteredProducts = allProducts.filter((p) => {
-    if (giftAudience) {
+    if (isMen) {
       const g = p.giftFor || 'Both';
-      return g === giftAudience || g === 'Both';
+      return g === 'Him' || g === 'Both';
     }
+    if (isWomen) {
+      const g = p.giftFor || 'Both';
+      return g === 'Her' || g === 'Both';
+    }
+    if (isUnisex) {
+      return !p.giftFor || p.giftFor === 'Both';
+    }
+    if (isCandles) {
+      const cat = p.category.toLowerCase();
+      const hCat = (p.hamperCategory || '').toLowerCase();
+      const nm = p.name.toLowerCase();
+      return cat.includes('candle') || hCat === 'candle' || nm.includes('candle') || cat === 'home & object';
+    }
+
     const brandSlug = p.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const categorySlug = p.category.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const brandName = p.brand.toLowerCase();
@@ -33,18 +49,29 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
     );
   });
 
+  const titleMap: Record<string, string> = {
+    men: 'Men',
+    women: 'Women',
+    unisex: 'Unisex',
+    'gifts-for-him': 'Gifts for Him',
+    'gifts-for-her': 'Gifts for Her',
+    'luxury-candles': 'Luxury Candles',
+    candles: 'Luxury Candles',
+  };
+
   const collectionTitle =
-    giftAudience === 'Him'
-      ? 'Gifts for Him'
-      : giftAudience === 'Her'
-      ? 'Gifts for Her'
-      : slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+    titleMap[decodedSlug] ||
+    slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
   const filterTabs = [
     { label: 'All Collections', href: '/' },
+    { label: 'Women', href: '/collections/women', key: 'women' },
+    { label: 'Men', href: '/collections/men', key: 'men' },
+    { label: 'Unisex', href: '/collections/unisex', key: 'unisex' },
     { label: 'Gifts for Her', href: '/collections/gifts-for-her', key: 'gifts-for-her' },
     { label: 'Gifts for Him', href: '/collections/gifts-for-him', key: 'gifts-for-him' },
     { label: 'Fragrances', href: '/collections/fragrances', key: 'fragrances' },
+    { label: 'Luxury Candles', href: '/collections/luxury-candles', key: 'luxury-candles' },
     { label: 'Apparel', href: '/collections/apparel', key: 'apparel' },
     { label: 'Chanel', href: '/collections/chanel', key: 'chanel' },
     { label: 'Diptyque', href: '/collections/diptyque', key: 'diptyque' },

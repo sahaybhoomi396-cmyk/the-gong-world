@@ -81,9 +81,13 @@ export default function Footer() {
             Collections
           </h3>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem' }}>
+            <li><Link href="/collections/women" style={{ color: '#A8A29E' }}>Women</Link></li>
+            <li><Link href="/collections/men" style={{ color: '#A8A29E' }}>Men</Link></li>
+            <li><Link href="/collections/unisex" style={{ color: '#A8A29E' }}>Unisex</Link></li>
             <li><Link href="/collections/gifts-for-her" style={{ color: '#A8A29E' }}>Gifts for Her</Link></li>
             <li><Link href="/collections/gifts-for-him" style={{ color: '#A8A29E' }}>Gifts for Him</Link></li>
             <li><Link href="/collections/fragrances" style={{ color: '#A8A29E' }}>Fragrance Extraits</Link></li>
+            <li><Link href="/collections/luxury-candles" style={{ color: '#A8A29E' }}>Luxury Candles</Link></li>
             <li><Link href="/collections/apparel" style={{ color: '#A8A29E' }}>Couture Apparel</Link></li>
             <li><Link href="/gifting-edit" style={{ color: '#A8A29E' }}>The Gifting Edit</Link></li>
           </ul>

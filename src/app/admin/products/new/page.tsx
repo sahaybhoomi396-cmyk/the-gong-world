@@ -143,6 +143,7 @@ export default function NewProductPage() {
                 style={{ width: '100%', padding: '0.85rem', border: '1px solid var(--line)', backgroundColor: '#F7F4EF', outline: 'none' }}
               >
                 <option value="Fragrances">Fragrances</option>
+                <option value="Luxury Candles">Luxury Candles</option>
                 <option value="Apparel">Apparel</option>
                 <option value="Hampers">Hampers (Chocolates/Gifts)</option>
                 <option value="Home &amp; Object">Home &amp; Object</option>
@@ -195,16 +196,16 @@ export default function NewProductPage() {
 
           <div>
             <label style={{ display: 'block', fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-              Gift Audience
+              Audience (Men / Women / Unisex)
             </label>
             <select
               value={giftFor}
               onChange={(e) => setGiftFor(e.target.value)}
               style={{ width: '100%', padding: '0.85rem', border: '1px solid var(--line)', backgroundColor: '#F7F4EF', outline: 'none' }}
             >
-              <option value="Both">Both (Him &amp; Her)</option>
-              <option value="Her">Gifts for Her</option>
-              <option value="Him">Gifts for Him</option>
+              <option value="Both">Unisex (Men &amp; Women)</option>
+              <option value="Her">Women / Gifts for Her</option>
+              <option value="Him">Men / Gifts for Him</option>
             </select>
           </div>
 
