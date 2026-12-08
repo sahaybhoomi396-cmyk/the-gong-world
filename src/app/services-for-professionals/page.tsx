@@ -221,7 +221,7 @@ export default function ServicesForProfessionalsPage() {
             Bespoke Corporate Gifting &amp; Custom Trunks
           </h2>
           <p style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.8, maxWidth: '600px', margin: '0 auto 2.25rem auto' }}>
-            Express gratitude to your teams, VIP guests, or partners with curated scented candles, fine fragrances, and bespoke leatherette trunks — including our exclusive ABCD × Aditya Birla Gift Cards and wax-sealed personalized cards on quotation.
+            Express gratitude to your teams, VIP guests, or partners with curated scented candles, fine fragrances, and bespoke leatherette trunks — including our exclusive Aetherlynx × Aditya Birla Capital Cards and wax-sealed personalized cards on quotation.
           </p>
 
           <div style={{ display: 'flex', justifyContent: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>

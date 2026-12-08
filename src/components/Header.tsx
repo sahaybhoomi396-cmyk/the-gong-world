@@ -105,7 +105,7 @@ export default function Header() {
         { label: 'Gifts for Her', href: '/collections/gifts-for-her' },
         { label: 'Gifts for Him', href: '/collections/gifts-for-him' },
         { label: 'Unisex Gifts', href: '/collections/unisex' },
-        { label: 'Create Your Own Trunk (ABCD × Aditya Birla)', href: '/gifting-edit', accent: true },
+        { label: 'Create Your Own Trunk (Aetherlynx × Aditya Birla Capital)', href: '/gifting-edit', accent: true },
         { label: 'Corporate Gifts', href: '/corporate-gifts' },
       ],
     },
@@ -118,7 +118,7 @@ export default function Header() {
       children: [
         { label: 'The Gong World Editions', href: '/collections/the-gong-world' },
         { label: 'A New Chapter', href: '/' },
-        { label: 'ABCD × Aditya Birla Partnership', href: '/gifting-edit' },
+        { label: 'Aetherlynx × Aditya Birla Capital Partnership', href: '/gifting-edit' },
       ],
     },
     {
@@ -164,7 +164,7 @@ export default function Header() {
             }}
           >
             <span>
-              Complimentary insured delivery across India · Bespoke Gifting &amp; ABCD × Aditya Birla Gift Cards
+              Complimentary insured delivery across India · Bespoke Gifting &amp; Aetherlynx × Aditya Birla Capital Cards
             </span>
             <button
               type="button"

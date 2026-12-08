@@ -100,11 +100,11 @@ export default function GiftingEditPage() {
     if (includeAbcdCard) {
       finalItems.push({
         id: 900000 + abcdCardValue,
-        slug: 'abcd-aditya-birla-gift-card',
-        name: `ABCD × Aditya Birla Exclusive Gift Card (₹${abcdCardValue.toLocaleString('en-IN')})`,
-        description: 'Official Aditya Birla (ABCD) Exclusive Partnership Gift Card',
+        slug: 'aetherlynx-aditya-birla-capital-card',
+        name: `Aetherlynx × Aditya Birla Capital Card (₹${abcdCardValue.toLocaleString('en-IN')})`,
+        description: 'Official Aetherlynx × Aditya Birla Capital Exclusive Partnership Card',
         category: 'Gift Card',
-        brand: 'ABCD × Aditya Birla',
+        brand: 'Aetherlynx × Aditya Birla Capital',
         price: abcdCardValue,
         imageUrl: FALLBACK_IMAGE,
         images: [FALLBACK_IMAGE],
@@ -143,7 +143,7 @@ export default function GiftingEditPage() {
           Curate a bespoke wedding trunk or celebratory gift box. Select an artisanal keepsake trunk, fill it with extraits, chocolates &amp; candles, and personalize a wax-sealed card.
         </p>
 
-        {/* ABCD x Aditya Birla Partnership Banner */}
+        {/* Aetherlynx x Aditya Birla Capital Partnership Banner */}
         <div
           style={{
             marginTop: '2rem',
@@ -154,10 +154,10 @@ export default function GiftingEditPage() {
           }}
         >
           <span style={{ display: 'block', fontSize: '0.68rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: '#B5432E', fontWeight: 600 }}>
-            ABCD — Exclusive Partnership with Aditya Birla
+            Aetherlynx × Aditya Birla Capital — Exclusive Partnership
           </span>
           <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', margin: '0.4rem 0 0 0', color: 'var(--ink)' }}>
-            Now include official Aditya Birla Gift Cards inside your custom-curated trunk in Step 3.
+            Now include official Aetherlynx × Aditya Birla Capital Cards inside your custom-curated trunk in Step 3.
           </p>
         </div>
       </div>
@@ -505,16 +505,16 @@ export default function GiftingEditPage() {
                 />
               </div>
 
-              {/* ABCD x Aditya Birla Exclusive Gift Card Partnership */}
+              {/* Aetherlynx x Aditya Birla Capital Exclusive Card Partnership */}
               <div style={{ border: '1px solid var(--ink)', backgroundColor: '#F7F4EF', padding: '1.5rem' }}>
                 <div style={{ fontSize: '0.68rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B5432E', fontWeight: 600 }}>
                   Exclusive Partnership
                 </div>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', margin: '0.35rem 0 0.5rem 0' }}>
-                  ABCD × Aditya Birla Gift Cards
+                  Aetherlynx × Aditya Birla Capital Cards
                 </div>
                 <p style={{ fontSize: '0.85rem', color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
-                  Elevate your custom trunk with an official Aditya Birla gift card through our exclusive ABCD partnership — seamlessly presented inside your wax-sealed envelope.
+                  Elevate your custom trunk with an official Aetherlynx × Aditya Birla Capital Card — seamlessly presented inside your wax-sealed envelope.
                 </p>
 
                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 600 }}>
@@ -524,7 +524,7 @@ export default function GiftingEditPage() {
                     onChange={(e) => setIncludeAbcdCard(e.target.checked)}
                     style={{ width: '18px', height: '18px', cursor: 'pointer' }}
                   />
-                  Include an ABCD × Aditya Birla Gift Card in this trunk
+                  Include an Aetherlynx × Aditya Birla Capital Card in this trunk
                 </label>
 
                 {includeAbcdCard && (
@@ -639,10 +639,10 @@ export default function GiftingEditPage() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--line)', paddingBottom: '0.75rem', backgroundColor: '#F7F4EF', padding: '0.85rem' }}>
                     <div>
                       <div style={{ fontSize: '0.65rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#B5432E', fontWeight: 600 }}>
-                        ABCD × Aditya Birla — Exclusive Partnership
+                        Exclusive Partnership
                       </div>
                       <div style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', marginTop: '0.2rem' }}>
-                        Aditya Birla Exclusive Gift Card
+                        Aetherlynx × Aditya Birla Capital Card
                       </div>
                     </div>
                     <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem' }}>₹{abcdCardValue.toLocaleString('en-IN')}</div>
