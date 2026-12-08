@@ -63,6 +63,10 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
     titleMap[decodedSlug] ||
     slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
+  const dynamicBrands = Array.from(new Set(allProducts.map((p) => p.brand).filter(Boolean))).sort((a, b) =>
+    a.localeCompare(b)
+  );
+
   const filterTabs = [
     { label: 'All Collections', href: '/' },
     { label: 'Women', href: '/collections/women', key: 'women' },
@@ -73,11 +77,10 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
     { label: 'Fragrances', href: '/collections/fragrances', key: 'fragrances' },
     { label: 'Luxury Candles', href: '/collections/luxury-candles', key: 'luxury-candles' },
     { label: 'Apparel', href: '/collections/apparel', key: 'apparel' },
-    { label: 'Chanel', href: '/collections/chanel', key: 'chanel' },
-    { label: 'Diptyque', href: '/collections/diptyque', key: 'diptyque' },
-    { label: 'Valentino', href: '/collections/valentino', key: 'valentino' },
-    { label: 'YSL', href: '/collections/ysl', key: 'ysl' },
-    { label: 'The Gong World', href: '/collections/the-gong-world', key: 'the-gong-world' },
+    ...dynamicBrands.map((brand) => {
+      const bSlug = brand.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      return { label: brand, href: `/collections/${bSlug}`, key: bSlug };
+    }),
   ];
 
   return (

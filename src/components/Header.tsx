@@ -4,52 +4,138 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import SearchModal from '@/components/SearchModal';
+import type { Product } from '@/lib/db';
 
-const MENU_SECTIONS = [
-  {
-    heading: 'Shop By',
-    links: [
-      { label: 'Women', href: '/collections/women' },
-      { label: 'Men', href: '/collections/men' },
-      { label: 'Unisex', href: '/collections/unisex' },
-      { label: 'Gifts for Her', href: '/collections/gifts-for-her' },
-      { label: 'Gifts for Him', href: '/collections/gifts-for-him' },
-    ],
-  },
-  {
-    heading: 'Collections',
-    links: [
-      { label: 'Fragrances', href: '/collections/fragrances' },
-      { label: 'Luxury Candles', href: '/collections/luxury-candles' },
-      { label: 'Apparel', href: '/collections/apparel' },
-      { label: 'The Gifting Edit — Create Your Trunk', href: '/gifting-edit', accent: true },
-      { label: 'Corporate Gifts', href: '/corporate-gifts' },
-    ],
-  },
-  {
-    heading: 'The Maison',
-    links: [
-      { label: 'Atelier Portal', href: '/admin/login' },
-      { label: 'Delivery & Returns', href: '/returns' },
-      { label: 'Concierge via WhatsApp', href: 'https://wa.me/919834051508', external: true },
-    ],
-  },
-];
+interface SubLink {
+  label: string;
+  href: string;
+  accent?: boolean;
+  external?: boolean;
+}
+
+interface MenuGroup {
+  id: string;
+  label: string;
+  href?: string;
+  children?: SubLink[];
+}
+
+const DEFAULT_BRANDS = ['The Gong World', 'Chanel', 'Diptyque', 'Valentino', 'YSL'];
 
 export default function Header() {
   const { openCart, totalItems } = useCart();
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
+  const [brands, setBrands] = useState<string[]>(DEFAULT_BRANDS);
   const [showBanner, setShowBanner] = useState(true);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) {
+      setActiveSubmenu(null);
+      return;
+    }
+
+    // Fetch live brands from catalogue so newly added / CSV-imported brands appear automatically
+    fetch('/api/products', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data: Product[]) => {
+        if (!Array.isArray(data) || data.length === 0) return;
+        const unique = Array.from(new Set(data.map((p) => p.brand).filter(Boolean))).sort((a, b) =>
+          a.localeCompare(b)
+        );
+        if (unique.length > 0) setBrands(unique);
+      })
+      .catch(() => {});
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
+
+  const primaryMenu: MenuGroup[] = [
+    {
+      id: 'gifting-edit',
+      label: 'THE GIFTING EDIT',
+      href: '/gifting-edit',
+    },
+    {
+      id: 'brands',
+      label: 'SORT BY BRANDS',
+      children: brands.map((b) => ({
+        label: b,
+        href: `/collections/${b.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      })),
+    },
+    {
+      id: 'candles',
+      label: 'LUXURY CANDLES',
+      children: [
+        { label: 'All Luxury Candles', href: '/collections/luxury-candles' },
+        { label: 'Rose Gold Crest Candle', href: '/product/rose-gold-crest-scented-candle' },
+        { label: 'Amber Palm Candle', href: '/product/amber-palm-scented-candle' },
+        { label: 'Velvet Oud Candle', href: '/product/velvet-oud-scented-candle' },
+      ],
+    },
+    {
+      id: 'perfumes',
+      label: 'PERFUMES & FRAGRANCES',
+      children: [
+        { label: 'All Fragrances', href: '/collections/fragrances' },
+        { label: 'Women', href: '/collections/women' },
+        { label: 'Men', href: '/collections/men' },
+        { label: 'Unisex', href: '/collections/unisex' },
+      ],
+    },
+    {
+      id: 'apparel',
+      label: 'APPAREL',
+      href: '/collections/apparel',
+    },
+    {
+      id: 'gifts',
+      label: 'GIFTS',
+      children: [
+        { label: 'Gifts for Her', href: '/collections/gifts-for-her' },
+        { label: 'Gifts for Him', href: '/collections/gifts-for-him' },
+        { label: 'Unisex Gifts', href: '/collections/unisex' },
+        { label: 'Create Your Own Trunk (ABCD × Aditya Birla)', href: '/gifting-edit', accent: true },
+        { label: 'Corporate Gifts', href: '/corporate-gifts' },
+      ],
+    },
+  ];
+
+  const secondaryMenu: MenuGroup[] = [
+    {
+      id: 'world',
+      label: 'THE WORLD OF GONG',
+      children: [
+        { label: 'The Gong World Editions', href: '/collections/the-gong-world' },
+        { label: 'A New Chapter', href: '/' },
+        { label: 'ABCD × Aditya Birla Partnership', href: '/gifting-edit' },
+      ],
+    },
+    {
+      id: 'services',
+      label: 'SERVICES',
+      children: [
+        { label: 'Bespoke Gift Trunks', href: '/gifting-edit' },
+        { label: 'Corporate Gifting', href: '/corporate-gifts' },
+        { label: 'Delivery & Returns', href: '/returns' },
+        { label: 'Private Consultation on WhatsApp', href: 'https://wa.me/919834051508', external: true },
+      ],
+    },
+  ];
+
+  const allGroups = [...primaryMenu, ...secondaryMenu];
+  const currentSubGroup = allGroups.find((g) => g.id === activeSubmenu);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setActiveSubmenu(null);
+  };
 
   return (
     <>
@@ -273,15 +359,15 @@ export default function Header() {
         </header>
       </div>
 
-      {/* Left Slide-Out Luxury Menu Drawer */}
+      {/* Trudon-style Left Slide-Out Luxury Menu Drawer */}
       {menuOpen && (
         <div
-          onClick={() => setMenuOpen(false)}
+          onClick={closeMenu}
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: 130,
-            backgroundColor: 'rgba(23, 20, 18, 0.4)',
+            backgroundColor: 'rgba(23, 20, 18, 0.35)',
             backdropFilter: 'blur(3px)',
             display: 'flex',
           }}
@@ -290,99 +376,242 @@ export default function Header() {
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
-              maxWidth: '400px',
+              maxWidth: '370px',
               height: '100%',
-              backgroundColor: '#F7F4EF',
+              backgroundColor: '#FFFFFF',
               borderRight: '1px solid var(--line)',
-              padding: '2.25rem 2rem',
+              padding: '2.25rem 2.5rem',
               overflowY: 'auto',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
+              fontFamily: 'var(--font-display)',
             }}
           >
             <div>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  borderBottom: '1px solid var(--line)',
-                  paddingBottom: '1.25rem',
-                  marginBottom: '2rem',
-                }}
-              >
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
-                  THE GONG WORLD
-                </span>
+              {/* Top Close Button (square outline like Trudon) */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2.5rem' }}>
                 <button
                   type="button"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={closeMenu}
                   aria-label="Close menu"
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.25rem', color: 'var(--ink)', padding: '0.25rem' }}
+                  style={{
+                    width: '32px',
+                    height: '32px',
+                    border: '1px solid var(--line)',
+                    backgroundColor: '#FFFFFF',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '1rem',
+                    color: 'var(--ink)',
+                  }}
                 >
                   ✕
                 </button>
+
+                {currentSubGroup && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveSubmenu(null)}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      fontSize: '0.75rem',
+                      letterSpacing: '0.14em',
+                      textTransform: 'uppercase',
+                      color: 'var(--muted)',
+                    }}
+                  >
+                    ← Back
+                  </button>
+                )}
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2.25rem' }}>
-                {MENU_SECTIONS.map((section) => (
-                  <div key={section.heading}>
-                    <div
-                      style={{
-                        fontSize: '0.68rem',
-                        letterSpacing: '0.22em',
-                        textTransform: 'uppercase',
-                        color: 'var(--muted)',
-                        marginBottom: '0.9rem',
-                      }}
-                    >
-                      {section.heading}
-                    </div>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                      {section.links.map((item) => (
-                        <li key={item.label}>
-                          {'external' in item && item.external ? (
-                            <a
-                              href={item.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setMenuOpen(false)}
-                              style={{
-                                fontFamily: 'var(--font-display)',
-                                fontSize: '1.15rem',
-                                color: 'var(--ink)',
-                                textDecoration: 'none',
-                              }}
-                            >
-                              {item.label}
-                            </a>
-                          ) : (
-                            <Link
-                              href={item.href}
-                              onClick={() => setMenuOpen(false)}
-                              style={{
-                                fontFamily: 'var(--font-display)',
-                                fontSize: '1.15rem',
-                                color: 'accent' in item && item.accent ? '#B5432E' : 'var(--ink)',
-                                fontWeight: 'accent' in item && item.accent ? 600 : 400,
-                                textDecoration: 'none',
-                              }}
-                            >
-                              {item.label}
-                            </Link>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
+              {/* Drill-down Submenu View */}
+              {currentSubGroup ? (
+                <div className="fade-in">
+                  <div
+                    style={{
+                      fontSize: '0.95rem',
+                      letterSpacing: '0.1em',
+                      textTransform: 'uppercase',
+                      color: 'var(--ink)',
+                      paddingBottom: '1.25rem',
+                      marginBottom: '1.5rem',
+                      borderBottom: '1px solid var(--line)',
+                    }}
+                  >
+                    {currentSubGroup.label}
                   </div>
-                ))}
-              </div>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                    {currentSubGroup.children?.map((child) => (
+                      <li key={child.label}>
+                        {child.external ? (
+                          <a
+                            href={child.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeMenu}
+                            style={{
+                              fontSize: '1rem',
+                              color: 'var(--ink)',
+                              textDecoration: 'none',
+                            }}
+                          >
+                            {child.label}
+                          </a>
+                        ) : (
+                          <Link
+                            href={child.href}
+                            onClick={closeMenu}
+                            style={{
+                              fontSize: '1rem',
+                              color: child.accent ? '#B5432E' : 'var(--ink)',
+                              fontWeight: child.accent ? 600 : 400,
+                              textDecoration: 'none',
+                            }}
+                          >
+                            {child.label}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                /* Main Top-Level Menu View (Trudon hierarchy) */
+                <div>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                    {primaryMenu.map((item) => (
+                      <li key={item.id}>
+                        {item.href ? (
+                          <Link
+                            href={item.href}
+                            onClick={closeMenu}
+                            style={{
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              fontSize: '0.95rem',
+                              letterSpacing: '0.08em',
+                              textTransform: 'uppercase',
+                              color: item.id === 'gifting-edit' ? '#B5432E' : 'var(--ink)',
+                              textDecoration: 'none',
+                            }}
+                          >
+                            <span>{item.label}</span>
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setActiveSubmenu(item.id)}
+                            style={{
+                              width: '100%',
+                              background: 'none',
+                              border: 'none',
+                              padding: 0,
+                              cursor: 'pointer',
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              fontFamily: 'var(--font-display)',
+                              fontSize: '0.95rem',
+                              letterSpacing: '0.08em',
+                              textTransform: 'uppercase',
+                              color: 'var(--ink)',
+                              textAlign: 'left',
+                            }}
+                          >
+                            <span>{item.label}</span>
+                            <span style={{ fontSize: '1.15rem', opacity: 0.7 }} aria-hidden="true">›</span>
+                          </button>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Divider */}
+                  <div style={{ borderTop: '1px solid var(--line)', margin: '2rem 0' }} />
+
+                  {/* Secondary Maison & Services */}
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                    {secondaryMenu.map((item) => (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          onClick={() => setActiveSubmenu(item.id)}
+                          style={{
+                            width: '100%',
+                            background: 'none',
+                            border: 'none',
+                            padding: 0,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            fontFamily: 'var(--font-display)',
+                            fontSize: '0.95rem',
+                            letterSpacing: '0.08em',
+                            textTransform: 'uppercase',
+                            color: 'var(--ink)',
+                            textAlign: 'left',
+                          }}
+                        >
+                          <span>{item.label}</span>
+                          <span style={{ fontSize: '1.15rem', opacity: 0.7 }} aria-hidden="true">›</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Divider */}
+                  <div style={{ borderTop: '1px solid var(--line)', margin: '2rem 0 0 0' }} />
+                </div>
+              )}
             </div>
 
-            <div style={{ borderTop: '1px solid var(--line)', paddingTop: '1.25rem', marginTop: '2.5rem', fontSize: '0.75rem', color: 'var(--muted)', letterSpacing: '0.1em' }}>
-              IN | ₹ · BESPOKE CONCIERGE +91 98340 51508
-            </div>
+            {/* Bottom Quiet Utility Links (like Trudon's My Account / Find a store / Contact us) */}
+            <ul
+              style={{
+                listStyle: 'none',
+                padding: '2.5rem 0 0 0',
+                margin: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.9rem',
+                fontSize: '0.92rem',
+              }}
+            >
+              <li>
+                <Link href="/admin/login" onClick={closeMenu} style={{ color: 'var(--ink)', textDecoration: 'none' }}>
+                  Atelier Portal
+                </Link>
+              </li>
+              <li>
+                <Link href="/corporate-gifts" onClick={closeMenu} style={{ color: 'var(--ink)', textDecoration: 'none' }}>
+                  Corporate Gifting
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/919834051508"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  style={{ color: 'var(--ink)', textDecoration: 'none' }}
+                >
+                  Contact us
+                </a>
+              </li>
+              <li>
+                <Link href="/returns" onClick={closeMenu} style={{ color: 'var(--ink)', textDecoration: 'none' }}>
+                  Delivery &amp; Returns
+                </Link>
+              </li>
+            </ul>
           </aside>
         </div>
       )}
