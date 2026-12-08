@@ -2,7 +2,7 @@ import Link from 'next/link';
 import HeroGrid from '@/components/HeroGrid';
 import ProductCard from '@/components/ProductCard';
 import TornPaper from '@/components/TornPaper';
-import { NewChapterBanner, LimitedEditions, ProductSpotlight, LuxuryCandlesSection } from '@/components/HomeSections';
+import { NewChapterBanner, LimitedEditions, ProductSpotlight, LuxuryCandlesSection, MaisonPillars } from '@/components/HomeSections';
 import CorporateGifts from '@/components/CorporateGifts';
 import { fetchAllProducts } from '@/lib/db';
 
@@ -30,43 +30,7 @@ export default async function Home() {
       </section>
 
       {/* Men, Women, Unisex & Gift Bifurcation */}
-      <section style={{ margin: '4rem 0' }}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            gap: '2.5rem',
-            flexWrap: 'wrap',
-            paddingBottom: '2.5rem',
-            marginBottom: '2.5rem',
-            borderBottom: '1px solid var(--line)',
-          }}
-        >
-          {[
-            { label: 'Women', href: '/collections/women' },
-            { label: 'Men', href: '/collections/men' },
-            { label: 'Unisex', href: '/collections/unisex' },
-            { label: 'Gifts for Her', href: '/collections/gifts-for-her' },
-            { label: 'Gifts for Him', href: '/collections/gifts-for-him' },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              style={{
-                textDecoration: 'none',
-                color: 'var(--ink)',
-                fontSize: '0.8rem',
-                letterSpacing: '0.22em',
-                textTransform: 'uppercase',
-                borderBottom: '1px solid var(--line)',
-                paddingBottom: '0.35rem',
-              }}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-
+      <section style={{ margin: '3.5rem 0' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
           {[
             { label: 'Women · Gifts for Her', href: '/collections/gifts-for-her', img: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1000&auto=format&fit=crop' },
@@ -97,6 +61,9 @@ export default async function Home() {
 
       {/* Large product spotlight */}
       <ProductSpotlight product={products.find((p) => p.category === 'Fragrances') || products[0]} />
+
+      {/* Trudon-inspired 3-Column Maison Pillars */}
+      <MaisonPillars />
 
       {/* Corporate gifts */}
       <CorporateGifts />

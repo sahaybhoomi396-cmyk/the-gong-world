@@ -285,3 +285,112 @@ export function LuxuryCandlesSection({ products }: { products: Product[] }) {
   );
 }
 
+const MAISON_PILLARS = [
+  {
+    title: 'THE HERITAGE',
+    desc: 'Born at the crossroads of rare Eastern botanicals and European haute parfumerie. Explore the story and philosophy of The Gong World.',
+    img: '/new-chapter.jpg',
+    href: '/collections/the-gong-world',
+  },
+  {
+    title: 'KNOW-HOW',
+    desc: 'From hand-poured botanical wax candles in gold-leaf vessels to small-batch extraits matured in glass.',
+    img: '/candles/gong-world-candle-collection.jpg',
+    href: '/collections/luxury-candles',
+  },
+  {
+    title: 'BESPOKE & CORPORATE',
+    desc: 'Tailored wedding trunks with ABCD × Aditya Birla Gift Cards, private hospitality partnerships, and curated corporate gifting.',
+    img: '/candles/rose-gold-crest.jpg',
+    href: '/corporate-gifts',
+  },
+];
+
+/** Trudon-inspired 3-column editorial pillars: Heritage, Know-How, Bespoke & Corporate */
+export function MaisonPillars() {
+  return (
+    <section style={{ margin: '6rem 0' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: '2.5rem',
+        }}
+      >
+        {MAISON_PILLARS.map((item) => (
+          <div
+            key={item.title}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+            }}
+          >
+            <Link
+              href={item.href}
+              style={{
+                width: '100%',
+                aspectRatio: '1 / 1',
+                overflow: 'hidden',
+                backgroundColor: '#EFECE6',
+                display: 'block',
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.img}
+                alt={item.title}
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            </Link>
+
+            <h3
+              style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.35rem',
+                fontWeight: 400,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                margin: '1.75rem 0 0.75rem 0',
+                color: 'var(--ink)',
+              }}
+            >
+              {item.title}
+            </h3>
+
+            <p
+              style={{
+                fontSize: '0.88rem',
+                color: 'var(--muted)',
+                lineHeight: 1.65,
+                maxWidth: '320px',
+                margin: '0 0 1.75rem 0',
+                flex: 1,
+              }}
+            >
+              {item.desc}
+            </p>
+
+            <Link
+              href={item.href}
+              style={{
+                display: 'inline-block',
+                border: '1px solid var(--ink)',
+                color: 'var(--ink)',
+                textDecoration: 'none',
+                fontSize: '0.72rem',
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                padding: '0.85rem 2.25rem',
+              }}
+            >
+              Discover
+            </Link>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+

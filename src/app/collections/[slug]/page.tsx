@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import { fetchAllProducts } from '@/lib/db';
+import CollectionBrandSelect from './CollectionBrandSelect';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -78,29 +79,18 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   );
 
   const filterTabs = [
-    { label: 'All Collections', href: '/' },
+    { label: 'All', href: '/collections/fragrances', key: 'fragrances' },
     { label: 'Women', href: '/collections/women', key: 'women' },
     { label: 'Men', href: '/collections/men', key: 'men' },
     { label: 'Unisex', href: '/collections/unisex', key: 'unisex' },
-    { label: 'Gifts for Her', href: '/collections/gifts-for-her', key: 'gifts-for-her' },
-    { label: 'Gifts for Him', href: '/collections/gifts-for-him', key: 'gifts-for-him' },
-    { label: 'Fragrances', href: '/collections/fragrances', key: 'fragrances' },
-    { label: 'Designer Perfume', href: '/collections/designer-perfume', key: 'designer-perfume' },
-    { label: 'Niche Perfume', href: '/collections/niche-perfume', key: 'niche-perfume' },
-    { label: 'Luxury Perfume', href: '/collections/luxury-perfume', key: 'luxury-perfume' },
-    { label: 'Middle Eastern', href: '/collections/middle-eastern-perfume', key: 'middle-eastern-perfume' },
     { label: 'Luxury Candles', href: '/collections/luxury-candles', key: 'luxury-candles' },
     { label: 'Apparel', href: '/collections/apparel', key: 'apparel' },
-    ...dynamicBrands.map((brand) => {
-      const bSlug = brand.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      return { label: brand, href: `/collections/${bSlug}`, key: bSlug };
-    }),
   ];
 
   return (
-    <main className="container fade-in" style={{ paddingTop: '4rem' }}>
-      {/* Title block sit alone in generous isolated whitespace */}
-      <div style={{ borderBottom: '1px solid var(--line)', paddingBottom: '3.5rem', marginBottom: '4rem' }}>
+    <main className="container fade-in" style={{ paddingTop: '3.5rem' }}>
+      {/* Title block sits in generous isolated whitespace */}
+      <div style={{ borderBottom: '1px solid var(--line)', paddingBottom: '2.5rem', marginBottom: '2.5rem' }}>
         <Link
           href="/"
           style={{
@@ -110,68 +100,79 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
             color: 'var(--muted)',
             textDecoration: 'none',
             display: 'inline-block',
-            marginBottom: '1.5rem',
+            marginBottom: '1.25rem',
           }}
         >
           ← Main Storefront
         </Link>
 
-        <span style={{ display: 'block', fontSize: '0.75rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+        <span style={{ display: 'block', fontSize: '0.72rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--muted)' }}>
           Curated Collection
         </span>
 
         <h1
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: '3.2rem',
+            fontSize: '3rem',
             fontWeight: 400,
-            margin: '0.75rem 0 0 0',
-            letterSpacing: '0.08em',
+            margin: '0.6rem 0 0 0',
+            letterSpacing: '0.06em',
             lineHeight: 1.15,
           }}
         >
           {collectionTitle}
         </h1>
 
-        <p style={{ color: 'var(--muted)', fontSize: '0.95rem', marginTop: '1rem' }}>
+        <p style={{ color: 'var(--muted)', fontSize: '0.92rem', marginTop: '0.85rem' }}>
           {filteredProducts.length} {filteredProducts.length === 1 ? 'piece' : 'pieces'}. Fully considered.
         </p>
       </div>
 
-      {/* Restrained Editorial Filter Bar */}
+      {/* Clean Single-Row Minimal Filter Bar + Brand Dropdown */}
       <div
         style={{
           display: 'flex',
-          gap: '2.5rem',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '1.5rem',
           flexWrap: 'wrap',
-          marginBottom: '4rem',
+          marginBottom: '3.5rem',
           borderBottom: '1px solid var(--line)',
           paddingBottom: '1.25rem',
-          fontSize: '0.75rem',
-          textTransform: 'uppercase',
-          letterSpacing: '0.18em',
         }}
       >
-        {filterTabs.map((tab) => {
-          const isActive = tab.key === decodedSlug;
-          return (
-            <Link
-              key={tab.label}
-              href={tab.href}
-              style={{
-                color: isActive ? 'var(--ink)' : 'var(--muted)',
-                fontWeight: isActive ? 600 : 400,
-                borderBottom: isActive ? '2px solid var(--ink)' : '2px solid transparent',
-                paddingBottom: '1.25rem',
-                marginBottom: '-1.25rem',
-                textDecoration: 'none',
-                transition: 'color 0.3s ease, border-color 0.3s ease',
-              }}
-            >
-              {tab.label}
-            </Link>
-          );
-        })}
+        <div
+          style={{
+            display: 'flex',
+            gap: '2rem',
+            flexWrap: 'wrap',
+            fontSize: '0.74rem',
+            textTransform: 'uppercase',
+            letterSpacing: '0.16em',
+          }}
+        >
+          {filterTabs.map((tab) => {
+            const isActive = tab.key === decodedSlug;
+            return (
+              <Link
+                key={tab.label}
+                href={tab.href}
+                style={{
+                  color: isActive ? 'var(--ink)' : 'var(--muted)',
+                  fontWeight: isActive ? 600 : 400,
+                  borderBottom: isActive ? '1.5px solid var(--ink)' : '1.5px solid transparent',
+                  paddingBottom: '0.35rem',
+                  textDecoration: 'none',
+                  transition: 'color 0.25s ease, border-color 0.25s ease',
+                }}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
+        </div>
+
+        <CollectionBrandSelect brands={dynamicBrands} currentSlug={decodedSlug} />
       </div>
 
       {/* Grid */}
