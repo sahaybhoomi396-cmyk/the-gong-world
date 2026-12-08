@@ -33,8 +33,8 @@ export default async function Home() {
       <section style={{ margin: '3.5rem 0' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
           {[
-            { label: 'Women · Gifts for Her', href: '/collections/gifts-for-her', img: 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1000&auto=format&fit=crop' },
-            { label: 'Men · Gifts for Him', href: '/collections/gifts-for-him', img: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1000&auto=format&fit=crop' },
+            { label: 'Women · Gifts for Her', href: '/collections/gifts-for-her', img: '/collections/gifts-for-her.jpg' },
+            { label: 'Men · Gifts for Him', href: '/collections/gifts-for-him', img: '/collections/gifts-for-him.jpg' },
             { label: 'Unisex · Shared Extraits', href: '/collections/unisex', img: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1000&auto=format&fit=crop' },
           ].map((tile) => (
             <Link key={tile.href} href={tile.href} style={{ textDecoration: 'none', color: 'var(--ink)', textAlign: 'center' }}>
