@@ -1,8 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fetchProductBySlug } from '@/lib/db';
 import ProductDetailClient from './ProductDetailClient';
+import ProductImageGallery from './ProductImageGallery';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -14,8 +14,6 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   if (!product) {
     notFound();
   }
-
-  const isLowStock = product.stock > 0 && product.stock <= 5;
 
   return (
     <main className="container fade-in" style={{ paddingTop: '3.5rem' }}>
@@ -42,62 +40,14 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           alignItems: 'start',
         }}
       >
-        {/* Left: Product Image */}
-        <div
-          style={{
-            position: 'relative',
-            width: '100%',
-            aspectRatio: '3 / 4',
-            backgroundColor: '#FFFFFF',
-            border: '1px solid var(--line)',
-            overflow: 'hidden',
-          }}
-        >
-          <Image
-            src={product.imageUrl}
-            alt={product.name}
-            fill
-            style={{ objectFit: 'cover' }}
-            priority
-            unoptimized
-          />
-          {product.isNew && (
-            <span
-              style={{
-                position: 'absolute',
-                top: '16px',
-                left: '16px',
-                backgroundColor: '#171412',
-                color: '#F7F4EF',
-                fontSize: '0.62rem',
-                fontWeight: 500,
-                letterSpacing: '0.2em',
-                padding: '5px 12px',
-                textTransform: 'uppercase',
-              }}
-            >
-              ATELIER EXCLUSIVE
-            </span>
-          )}
-          {isLowStock && (
-            <span
-              style={{
-                position: 'absolute',
-                bottom: '16px',
-                left: '16px',
-                backgroundColor: 'rgba(23, 20, 18, 0.85)',
-                color: '#D97706',
-                fontSize: '0.62rem',
-                letterSpacing: '0.15em',
-                padding: '4px 10px',
-                textTransform: 'uppercase',
-                backdropFilter: 'blur(4px)',
-              }}
-            >
-              Only {product.stock} remaining in atelier
-            </span>
-          )}
-        </div>
+        {/* Left: Interactive Multi-Image Gallery */}
+        <ProductImageGallery
+          name={product.name}
+          imageUrl={product.imageUrl}
+          images={product.images}
+          isNew={product.isNew}
+          stock={product.stock}
+        />
 
         {/* Right: Product Info & Purchase Actions */}
         <div>
