@@ -35,7 +35,7 @@ export default async function Home() {
           {[
             { label: 'Women · Gifts for Her', href: '/collections/gifts-for-her', img: '/collections/gifts-for-her.jpg' },
             { label: 'Men · Gifts for Him', href: '/collections/gifts-for-him', img: '/collections/gifts-for-him.jpg' },
-            { label: 'Unisex · Shared Extraits', href: '/collections/unisex', img: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1000&auto=format&fit=crop' },
+            { label: 'Unisex · Shared Extraits', href: '/collections/unisex', img: '/collections/unisex.png' },
           ].map((tile) => (
             <Link key={tile.href} href={tile.href} style={{ textDecoration: 'none', color: 'var(--ink)', textAlign: 'center' }}>
               <div style={{ position: 'relative', aspectRatio: '4 / 5', backgroundColor: '#E9E4DB', overflow: 'hidden' }}>
