@@ -9,10 +9,10 @@ export default function HeroGrid() {
         <div className={styles.imageContainer}>
           <Image
             src="/hero/hero-left.png"
-            alt="Organic Forms Fragrance"
+            alt="Guerlain L'Heure Dorée — Organic Forms"
             fill
             className={styles.heroImage}
-            style={{ objectPosition: 'center center' }}
+            style={{ objectPosition: 'center 42%' }}
             priority
             unoptimized
           />
@@ -30,10 +30,10 @@ export default function HeroGrid() {
         <div className={styles.imageContainer}>
           <Image
             src="/hero/hero-right.png"
-            alt="Modern Essence Fragrance Collection"
+            alt="Chanel Chance Eau Splendide — Modern Essence"
             fill
             className={styles.heroImage}
-            style={{ objectPosition: 'center 42%' }}
+            style={{ objectPosition: 'center 28%' }}
             priority
             unoptimized
           />

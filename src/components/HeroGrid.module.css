@@ -1,6 +1,6 @@
 .heroGrid {
   display: grid;
-  grid-template-columns: 1fr 1.55fr;
+  grid-template-columns: 1fr 1.25fr;
   gap: 2rem;
   margin: 5rem 0 6rem 0; /* Doubled vertical space below header */
 }
@@ -15,7 +15,7 @@
 .imageContainer {
   position: relative;
   width: 100%;
-  height: 600px;
+  height: 620px;
   overflow: hidden;
 }
 
