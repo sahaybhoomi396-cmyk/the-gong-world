@@ -30,8 +30,8 @@ export default async function Home() {
       </section>
 
       {/* Men, Women, Unisex & Gift Bifurcation */}
-      <section style={{ margin: '3.5rem 0' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
+      <section style={{ margin: '1.25rem 0 3.5rem 0' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.75rem' }}>
           {[
             { label: 'Women · Gifts for Her', href: '/collections/gifts-for-her', img: '/collections/gifts-for-her.jpg' },
             { label: 'Men · Gifts for Him', href: '/collections/gifts-for-him', img: '/collections/gifts-for-him.jpg' },

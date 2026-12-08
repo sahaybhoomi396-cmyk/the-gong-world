@@ -64,7 +64,7 @@ a {
 /* Brand Statement */
 .brand-section {
   text-align: center;
-  padding: 5rem 1rem 4rem 1rem;
+  padding: 2.25rem 1rem 2.5rem 1rem;
   max-width: 720px;
   margin: 0 auto;
 }
@@ -235,11 +235,11 @@ img {
   }
 
   .brand-section {
-    padding: 3rem 0.5rem 2.5rem 0.5rem;
+    padding: 1.5rem 0.5rem 1.75rem 0.5rem;
   }
 
   .brand-title {
-    font-size: 1.9rem;
+    font-size: 1.85rem;
   }
 
   .section-header {
