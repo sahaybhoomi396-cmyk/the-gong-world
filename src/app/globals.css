@@ -213,33 +213,25 @@ img {
     padding: 0 1rem;
   }
 
-  /* Header: smaller wordmark, scrollable nav row */
-  .site-header {
-    padding: 1.75rem 0 1.25rem 0 !important;
-    gap: 1.25rem !important;
-  }
-
-  .site-wordmark {
-    font-size: 2rem !important;
-    letter-spacing: 0.18em !important;
-    font-weight: 700 !important;
-  }
-
-  .header-bar {
-    flex-direction: column-reverse;
-    gap: 1rem;
-    align-items: center !important;
-    padding-top: 1rem !important;
-  }
-
-  .header-nav {
-    justify-content: center;
-    gap: 1rem 1.25rem !important;
-  }
-
-  .header-nav a {
+  /* Trudon-style Header mobile adjustments */
+  .announcement-bar {
+    padding: 0.55rem 2.25rem 0.55rem 1rem !important;
     font-size: 0.68rem !important;
-    letter-spacing: 0.12em !important;
+  }
+
+  .trudon-header {
+    padding: 1rem 1rem !important;
+  }
+
+  .trudon-wordmark {
+    font-size: 1.05rem !important;
+    letter-spacing: 0.14em !important;
+  }
+
+  .header-menu-label,
+  .header-desktop-icon,
+  .header-locale {
+    display: none !important;
   }
 
   .brand-section {
