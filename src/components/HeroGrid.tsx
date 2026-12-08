@@ -8,10 +8,11 @@ export default function HeroGrid() {
       <div className={styles.panel}>
         <div className={styles.imageContainer}>
           <Image
-            src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1000&auto=format&fit=crop"
+            src="/hero/hero-left.png"
             alt="Organic Forms Fragrance"
             fill
             className={styles.heroImage}
+            style={{ objectPosition: 'center center' }}
             priority
             unoptimized
           />
@@ -28,10 +29,11 @@ export default function HeroGrid() {
       <div className={styles.panel}>
         <div className={styles.imageContainer}>
           <Image
-            src="https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=1200&auto=format&fit=crop"
+            src="/hero/hero-right.png"
             alt="Modern Essence Fragrance Collection"
             fill
             className={styles.heroImage}
+            style={{ objectPosition: 'center 42%' }}
             priority
             unoptimized
           />

@@ -1,6 +1,6 @@
 .heroGrid {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 1fr 1.55fr;
   gap: 2rem;
   margin: 5rem 0 6rem 0; /* Doubled vertical space below header */
 }
