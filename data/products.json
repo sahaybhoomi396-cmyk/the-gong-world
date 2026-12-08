@@ -196,5 +196,2077 @@
     "hamperEligible": true,
     "hamperCategory": "Home/Decor",
     "giftFor": "Her"
+  },
+  {
+    "id": 12,
+    "slug": "dior-sauvage-eau-de-parfum",
+    "name": "Sauvage Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 14900,
+    "brand": "Dior",
+    "description": "Fresh bergamot, spicy aromatics and a warm woody-amber base.",
+    "imageUrl": "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/1_Product_209882-Dior-Sauvage-Eau-De-Parfum-200ml_ab47580b613eb4c255a08e0d39c078781c29b9ed_1555309411.png",
+    "images": [
+      "https://image-optimizer-reg.production.sephora-asia.net/images/product_images/1_Product_209882-Dior-Sauvage-Eau-De-Parfum-200ml_ab47580b613eb4c255a08e0d39c078781c29b9ed_1555309411.png",
+      "https://www.esserbellaprofumerie.it/html/img_prodotti/esserbella/xbig/30011628003_4.jpg"
+    ],
+    "stock": 5,
+    "isNew": true,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 13,
+    "slug": "chanel-bleu-de-chanel-eau-de-parfum",
+    "name": "Bleu de Chanel Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 16000,
+    "brand": "Chanel",
+    "description": "A refined aromatic-woody fragrance with citrus, incense and smooth woods.",
+    "imageUrl": "https://perfumes.ec/cdn/shop/files/ChanelBleuDeChanelEauDeParfum100ml.png?v=1700321293",
+    "images": [
+      "https://perfumes.ec/cdn/shop/files/ChanelBleuDeChanelEauDeParfum100ml.png?v=1700321293",
+      "https://cdn.prod.website-files.com/67434f39b39a3123f573054a/69f8733741d300047ed34ada_bleu%20de%20chanel%20800%20px.png",
+      "https://miniscent.ca/cdn/shop/files/40.jpg?v=1728258831"
+    ],
+    "stock": 5,
+    "isNew": true,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 14,
+    "slug": "chanel-coco-mademoiselle-eau-de-parfum",
+    "name": "Coco Mademoiselle Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 15500,
+    "brand": "Chanel",
+    "description": "Sparkling orange, elegant rose and jasmine over patchouli and vetiver.",
+    "imageUrl": "https://www.chanel.com/images/t_one/w_0.51,h_0.51,c_crop/q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1240/coco-mademoiselle-eau-de-parfum-spray-3-4fl-oz--packshot-default-116520-9564892495902.jpg",
+    "images": [
+      "https://www.chanel.com/images/t_one/w_0.51,h_0.51,c_crop/q_auto:good,f_auto,fl_lossy,dpr_1.1/w_1240/coco-mademoiselle-eau-de-parfum-spray-3-4fl-oz--packshot-default-116520-9564892495902.jpg",
+      "https://product.hstatic.net/200000488869/product/thiet-ke-nuoc-hoa-coco-mademoiselle-chanel_07e009434f3340308646dc935473f09c_1024x1024.jpg",
+      "https://cdn.shopify.com/s/files/1/0593/2603/8096/files/IMG_1335.png?v=1784405985&width=1500"
+    ],
+    "stock": 5,
+    "isNew": true,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 15,
+    "slug": "chanel-n-5-eau-de-parfum",
+    "name": "N°5 Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 16750,
+    "brand": "Chanel",
+    "description": "An iconic aldehydic floral bouquet with rose, jasmine and warm vanilla.",
+    "imageUrl": "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1920/n-5-eau-de-parfum-spray-3-4fl-oz--packshot-default-125530-9564912943134.jpg",
+    "images": [
+      "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1920/n-5-eau-de-parfum-spray-3-4fl-oz--packshot-default-125530-9564912943134.jpg",
+      "https://fimgs.net/himg/o.97897.jpg",
+      "https://i.ebayimg.com/images/g/vVkAAeSwWENpxE81/s-l1600.png"
+    ],
+    "stock": 5,
+    "isNew": true,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 16,
+    "slug": "chanel-chance-eau-tendre-eau-de-parfum",
+    "name": "Chance Eau Tendre Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 14500,
+    "brand": "Chanel",
+    "description": "A soft fruity-floral composition with quince, jasmine and white musk.",
+    "imageUrl": "https://www.chanel.com/images/t_one/w_0.51,h_0.51,c_crop/q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1240/chance-eau-tendre-eau-de-parfum-spray-3-4fl-oz--packshot-default-126260-9564866838558.jpg",
+    "images": [
+      "https://www.chanel.com/images/t_one/w_0.51,h_0.51,c_crop/q_auto:good,f_autoplus,fl_lossy,dpr_1.1/w_1240/chance-eau-tendre-eau-de-parfum-spray-3-4fl-oz--packshot-default-126260-9564866838558.jpg"
+    ],
+    "stock": 5,
+    "isNew": true,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 17,
+    "slug": "chanel-allure-homme-sport-eau-extreme",
+    "name": "Allure Homme Sport Eau Extrême",
+    "category": "Designer Perfume",
+    "price": 14500,
+    "brand": "Chanel",
+    "description": "Fresh mandarin and mint meet tonka bean, musk and creamy woods.",
+    "imageUrl": "https://www.olfatica.com/images/perfumes/chanel/allure-homme-sport-eau-extreme.webp",
+    "images": [
+      "https://www.olfatica.com/images/perfumes/chanel/allure-homme-sport-eau-extreme.webp",
+      "https://perfumes.mv/cdn/shop/files/20.CHANELALLUREHOMMESPORTEAU.jpg?v=1767713027&width=1100"
+    ],
+    "stock": 5,
+    "isNew": true,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 18,
+    "slug": "yves-saint-laurent-libre-eau-de-parfum",
+    "name": "Libre Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12500,
+    "brand": "Yves Saint Laurent",
+    "description": "Lavender and orange blossom create a bold floral signature with vanilla warmth.",
+    "imageUrl": "https://www.yslbeauty.com.au/dw/image/v2/BFZM_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dw9078db30/images/fragrance-free/WW-50424YSL/WW-50424YSL-3614272648425-90ml-IMAGE1.jpg?q=85&sfrm=png&sh=1440&sm=cut&sw=1440",
+    "images": [
+      "https://www.yslbeauty.com.au/dw/image/v2/BFZM_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dw9078db30/images/fragrance-free/WW-50424YSL/WW-50424YSL-3614272648425-90ml-IMAGE1.jpg?q=85&sfrm=png&sh=1440&sm=cut&sw=1440",
+      "https://static.thcdn.com/productimg/original/12803831-1035330282098776.jpg",
+      "https://www.yslbeauty.com/dw/image/v2/BDCR_PRD/on/demandware.static/-/Sites-ysl-master-catalog/en/dwe04f7af9/Fragrance/Libre_EDP/3614272648432_libre_eau_de_parfum_10ml.png"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 19,
+    "slug": "yves-saint-laurent-libre-intense-eau-de-parfum",
+    "name": "Libre Intense Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 13800,
+    "brand": "Yves Saint Laurent",
+    "description": "A richer Libre interpretation with orange blossom, lavender, vanilla and amber.",
+    "imageUrl": "https://www.yslbeauty.ca/dw/image/v2/AATL_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dw2d160251/square/Fragrance/Libre_EDP_Intense/3614273069557_ysl_women-fragrance_libre-edp-intense-20_90ml.webp?sw=1440&sh=1440&sm=cut&sfrm=png&q=85",
+    "images": [
+      "https://www.yslbeauty.ca/dw/image/v2/AATL_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dw2d160251/square/Fragrance/Libre_EDP_Intense/3614273069557_ysl_women-fragrance_libre-edp-intense-20_90ml.webp?sw=1440&sh=1440&sm=cut&sfrm=png&q=85",
+      "https://bogart-april-storage.omn.proximis.com/Imagestorage/imagesSynchro/600/600/db4525fb2e3620fafc12d391cec09011fbe99695_8d22c0ea-a665-4118-9de9-front.jpeg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 20,
+    "slug": "yves-saint-laurent-black-opium-eau-de-parfum",
+    "name": "Black Opium Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12000,
+    "brand": "Yves Saint Laurent",
+    "description": "Coffee, white flowers and vanilla create a sweet, sensual gourmand profile.",
+    "imageUrl": "https://images-magento.shoppersstop.com/pub/media/catalog/product/S17YSL0787919OR_base/S17YSL0787919OR_NoColour/S17YSL0787919OR_NoColour.jpg_2000Wx3000H",
+    "images": [
+      "https://images-magento.shoppersstop.com/pub/media/catalog/product/S17YSL0787919OR_base/S17YSL0787919OR_NoColour/S17YSL0787919OR_NoColour.jpg_2000Wx3000H",
+      "https://i.ebayimg.com/images/g/QUIAAeSwQCRppJSy/s-l1200.webp"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 21,
+    "slug": "yves-saint-laurent-myslf-eau-de-parfum",
+    "name": "MYSLF Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 13700,
+    "brand": "Yves Saint Laurent",
+    "description": "Fresh bergamot and orange blossom over a clean, textured woody accord.",
+    "imageUrl": "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494432168/wkWDb1YfP-000000000494432168_1.jpg",
+    "images": [
+      "https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/000000000494432168/wkWDb1YfP-000000000494432168_1.jpg",
+      "https://cdn11.bigcommerce.com/s-ldjp3gsdj3/images/stencil/1280x1280/products/39014/399440/b4ad37cc-069e-4a71-8dbb-e2be7650f272__81840.1778252182.jpg?c=1"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 22,
+    "slug": "yves-saint-laurent-y-eau-de-parfum",
+    "name": "Y Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 13400,
+    "brand": "Yves Saint Laurent",
+    "description": "A fresh aromatic opening with sage, geranium and a warm woody base.",
+    "imageUrl": "https://www.yslbeauty.com.my/dw/image/v2/BFZM_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dwae1102ff/Fragrance/Y_EDP/3614272050358.png",
+    "images": [
+      "https://www.yslbeauty.com.my/dw/image/v2/BFZM_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dwae1102ff/Fragrance/Y_EDP/3614272050358.png"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 23,
+    "slug": "lancome-la-vie-est-belle-eau-de-parfum",
+    "name": "La Vie Est Belle Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 11500,
+    "brand": "Lancôme",
+    "description": "Iris, praline and vanilla form a sweet, elegant gourmand-floral scent.",
+    "imageUrl": "https://www.lancome.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-lac-master-catalog/en/dw1469a3f1/images/PACKSHOTS/FRAGRANCE/LA_VIE_EST_BELLE/313013_La_Vie_Est_Belle_Eau_De_Parfum/50ml.jpg",
+    "images": [
+      "https://www.lancome.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-lac-master-catalog/en/dw1469a3f1/images/PACKSHOTS/FRAGRANCE/LA_VIE_EST_BELLE/313013_La_Vie_Est_Belle_Eau_De_Parfum/50ml.jpg",
+      "https://www.lancome.com.au/dw/image/v2/BFZM_PRD/on/demandware.static/-/Sites-lancome-ng-master-catalog/default/dw4f5cd976/images/Root_Perfume/00027-LAC/La-Vie-Est-Belle-edp-50ML-3605532612768.jpg",
+      "https://www.lancome.ca/dw/image/v2/AATL_PRD/on/demandware.static/-/Sites-lancome-master-catalog/default/dw7b3b1cc4/2023/PACKSHOTS/313013-LAC/lan_dmi_frag_lveb-edp-50ml_3605532612768_packshot-front-with-shadow_1.1_vi.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 24,
+    "slug": "lancome-idole-eau-de-parfum",
+    "name": "Idôle Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 10500,
+    "brand": "Lancôme",
+    "description": "A luminous rose and jasmine fragrance with a clean chypre-musk finish.",
+    "imageUrl": "https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:1080/vJtCm8HbnU-1114620_1.jpg",
+    "images": [
+      "https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:1080/vJtCm8HbnU-1114620_1.jpg",
+      "https://www.lancome.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-lac-master-catalog/en/dw853b917c/images/PACKSHOTS/FRAGRANCE/IDOLE/3614273069175-Idole-100ml-v2.jpg",
+      "https://www.lancome-usa.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-lancome-us-master-catalog/default/dw38e23076/pdp/LAN387/ALT0-3614273549745-PACKSHOT.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 25,
+    "slug": "lancome-idole-nectar-eau-de-parfum",
+    "name": "Idôle Nectar Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 11000,
+    "brand": "Lancôme",
+    "description": "A sweet rose gourmand with popcorn accord, vanilla and warm woods.",
+    "imageUrl": "https://dikl249ktecee.cloudfront.net/_img_productos/perfume-lancome-idole-nectar-foto-100ml1.jpg",
+    "images": [
+      "https://dikl249ktecee.cloudfront.net/_img_productos/perfume-lancome-idole-nectar-foto-100ml1.jpg",
+      "https://dikl249ktecee.cloudfront.net/_img_productos/perfume-lancome-idole-nectar-foto-50ml1.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 26,
+    "slug": "carolina-herrera-good-girl-eau-de-parfum",
+    "name": "Good Girl Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 11000,
+    "brand": "Carolina Herrera",
+    "description": "Tuberose and jasmine contrast with roasted tonka and cocoa-like warmth.",
+    "imageUrl": "https://cdn11.bigcommerce.com/s-d75m9rit2s/images/stencil/640x640/products/10534/4353535/15366493896734.jpg_response-content-disposition_inline_filename_PUIG-8411061026250-0__37838.1771304624.jpg?c=1",
+    "images": [
+      "https://cdn11.bigcommerce.com/s-d75m9rit2s/images/stencil/640x640/products/10534/4353535/15366493896734.jpg_response-content-disposition_inline_filename_PUIG-8411061026250-0__37838.1771304624.jpg?c=1",
+      "https://slimages.macysassets.com/is/image/MCY/products/6/optimized/41064336_fpx.tif?$filterlrg$&wid=327"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 27,
+    "slug": "carolina-herrera-very-good-girl-eau-de-parfum",
+    "name": "Very Good Girl Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12200,
+    "brand": "Carolina Herrera",
+    "description": "A bright red-fruit and rose composition with vanilla and vetiver.",
+    "imageUrl": "https://guldeko.com.tr/wp-content/uploads/2025/04/carolina-herrera-very-good-girl-80-ml-edp-9158.jpg",
+    "images": [
+      "https://guldeko.com.tr/wp-content/uploads/2025/04/carolina-herrera-very-good-girl-80-ml-edp-9158.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 28,
+    "slug": "carolina-herrera-good-girl-blush-eau-de-parfum",
+    "name": "Good Girl Blush Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12000,
+    "brand": "Carolina Herrera",
+    "description": "A soft floral gourmand with peony, ylang-ylang, vanilla and tonka.",
+    "imageUrl": "https://i.makeup.cy/j/jz/jzoxaopmaifc.jpg",
+    "images": [
+      "https://i.makeup.cy/j/jz/jzoxaopmaifc.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 29,
+    "slug": "carolina-herrera-212-vip-rose-eau-de-parfum",
+    "name": "212 VIP Rosé Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 9500,
+    "brand": "Carolina Herrera",
+    "description": "A sparkling champagne-inspired fruity floral with peach blossom and musk.",
+    "imageUrl": "https://medias.carolinaherrera.com/medias/sys_master/images/h9f/h21/10969209896990/10969209831454/10969209831454.jpg",
+    "images": [
+      "https://medias.carolinaherrera.com/medias/sys_master/images/h9f/h21/10969209896990/10969209831454/10969209831454.jpg",
+      "https://medias.carolinaherrera.com/medias/sys_master/images/hf3/h01/10992893657118/10992893591582/10992893591582.jpg",
+      "https://slimages.macysassets.com/is/image/MCY/products/3/optimized/9064543_fpx.tif?$filterlrg$&wid=327"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 30,
+    "slug": "carolina-herrera-bad-boy-cobalt-eau-de-parfum",
+    "name": "Bad Boy Cobalt Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 10500,
+    "brand": "Carolina Herrera",
+    "description": "A lively aromatic blend with pink pepper, lavender, plum and woody notes.",
+    "imageUrl": "https://resources.sanborns.com.mx/imagenes-sanborns-ii/1200/8411061099759_2.jpg?qlty=75&scale=500",
+    "images": [
+      "https://resources.sanborns.com.mx/imagenes-sanborns-ii/1200/8411061099759_2.jpg?qlty=75&scale=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 31,
+    "slug": "valentino-born-in-roma-donna-eau-de-parfum",
+    "name": "Born in Roma Donna Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12500,
+    "brand": "Valentino",
+    "description": "Blackcurrant and jasmine meet bourbon vanilla for a modern floral warmth.",
+    "imageUrl": "https://www.valentino-beauty.us/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-valentino-master-catalog/default/dwd9c1eb7d/images/pdp/MPL00468/3614272761445.jpg",
+    "images": [
+      "https://www.valentino-beauty.us/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-valentino-master-catalog/default/dwd9c1eb7d/images/pdp/MPL00468/3614272761445.jpg",
+      "https://static.thcdn.com/productimg/original/12737209-1575335464191604.jpg",
+      "https://media.ulta.com/i/ulta/2568845?w=500&h=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 32,
+    "slug": "valentino-born-in-roma-uomo-eau-de-toilette",
+    "name": "Born in Roma Uomo Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 11500,
+    "brand": "Valentino",
+    "description": "Aromatic violet leaf and sage blend with mineral salt and woody vetiver.",
+    "imageUrl": "https://www.valentino-beauty.com/dw/image/v2/BDCR_PRD/on/demandware.static/-/Sites-valentino-master-catalog/default/dwfa72752e/images/pdp/MPL00475/MATRICE%20HARMONISATION%20PACKSHOTS%20VALENTINO%202000x2000_0008s_0002_150ML%20BIR%20UOMO.jpg",
+    "images": [
+      "https://www.valentino-beauty.com/dw/image/v2/BDCR_PRD/on/demandware.static/-/Sites-valentino-master-catalog/default/dwfa72752e/images/pdp/MPL00475/MATRICE%20HARMONISATION%20PACKSHOTS%20VALENTINO%202000x2000_0008s_0002_150ML%20BIR%20UOMO.jpg",
+      "https://escentual.com/cdn/shop/files/uomo_born_in_roma_eau_de_toilette_spray_50ml.png?v=1729190621",
+      "https://images.bloomingdalesassets.com/is/image/BLM/products/1/optimized/10887081_fpx.tif?$filterlrg$&wid=327"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 33,
+    "slug": "valentino-donna-born-in-roma-intense",
+    "name": "Donna Born in Roma Intense",
+    "category": "Designer Perfume",
+    "price": 13500,
+    "brand": "Valentino",
+    "description": "A rich vanilla-forward floral with jasmine and warm benzoin.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2607781?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2607781?w=500&h=500",
+      "https://escentual.com/cdn/shop/files/valentino_donna_born_in_roma_intense_eau_de_parfum_spray_30ml.png?v=1729190624",
+      "https://mynextfragrance.com/cdn/shop/files/valentino-donna-born-in-roma-intense-eau-de-parfum-8ml-travel-spray-8115063.png?v=1781977339"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 34,
+    "slug": "versace-bright-crystal-eau-de-toilette",
+    "name": "Bright Crystal Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 10920,
+    "brand": "Versace",
+    "description": "A fresh, delicate floral with yuzu, peony, magnolia and musk.",
+    "imageUrl": "https://media.sephora.eu/content/dam/digital/pim/published/V/VERSACE/147353/27550-media_swatch-1.jpg?scaleHeight=undefined&scaleMode=undefined&scaleWidth=undefined",
+    "images": [
+      "https://media.sephora.eu/content/dam/digital/pim/published/V/VERSACE/147353/27550-media_swatch-1.jpg?scaleHeight=undefined&scaleMode=undefined&scaleWidth=undefined"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 35,
+    "slug": "versace-dylan-blue-pour-femme-eau-de-parfum",
+    "name": "Dylan Blue Pour Femme Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 9800,
+    "brand": "Versace",
+    "description": "Blackcurrant, apple and floral notes settle into patchouli and musk.",
+    "imageUrl": "https://www.aarfragrances.com/public/uploads/all/TO8QVaSpflEQf1k4x21tLfYIkHMBEfts4mIV6Uwp.jpg",
+    "images": [
+      "https://www.aarfragrances.com/public/uploads/all/TO8QVaSpflEQf1k4x21tLfYIkHMBEfts4mIV6Uwp.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 36,
+    "slug": "versace-eros-eau-de-toilette",
+    "name": "Eros Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 11000,
+    "brand": "Versace",
+    "description": "Mint, green apple and lemon over tonka, vanilla and woods.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2265447?fmt=auto&h=1080&w=1080",
+    "images": [
+      "https://media.ulta.com/i/ulta/2265447?fmt=auto&h=1080&w=1080"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 37,
+    "slug": "versace-dylan-blue-pour-homme-eau-de-toilette",
+    "name": "Dylan Blue Pour Homme Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 9000,
+    "brand": "Versace",
+    "description": "A versatile aromatic aquatic with citrus, incense, ambrox and musk.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/73732M_82a5b5d1-3bc6-4fde-976b-ad910049723e.jpg?v=1745030226",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/73732M_82a5b5d1-3bc6-4fde-976b-ad910049723e.jpg?v=1745030226",
+      "https://slimages.macysassets.com/is/image/MCY/products/8/optimized/39122718_fpx.tif?$filterlrg$&wid=327",
+      "https://media.ulta.com/i/ulta/2529618?w=500&h=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 38,
+    "slug": "versace-crystal-noir-eau-de-toilette",
+    "name": "Crystal Noir Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 10500,
+    "brand": "Versace",
+    "description": "A creamy, mysterious floral with pepper, gardenia, coconut and amber.",
+    "imageUrl": "https://escentual.com/cdn/shop/files/Versace_Crystal_Noir_Eau_de_Toilette_Spray_30ml.png?v=1792157960",
+    "images": [
+      "https://escentual.com/cdn/shop/files/Versace_Crystal_Noir_Eau_de_Toilette_Spray_30ml.png?v=1792157960",
+      "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/V/VERSACE/135834/37183-media_swatch-1.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
+      "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/V/VERSACE/135835/37184-media_swatch-1.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 39,
+    "slug": "gucci-flora-gorgeous-gardenia-eau-de-parfum",
+    "name": "Flora Gorgeous Gardenia Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12500,
+    "brand": "Gucci",
+    "description": "A cheerful white-floral gourmand with gardenia, pear blossom and brown sugar.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2586738?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2586738?w=500&h=500",
+      "https://web.archive.org/web/20260516115819im_/https://media.gucci.com/style/DarkGray_Center_0_0_600x314/1614617112/667343_99999_0099_001_100_0000_Light-gucci-flora-gorgeous-gardenia-100ml-eau-de-parfum.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 40,
+    "slug": "gucci-bloom-eau-de-parfum",
+    "name": "Bloom Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 10500,
+    "brand": "Gucci",
+    "description": "A rich naturalistic white floral centred on jasmine, tuberose and Rangoon creeper.",
+    "imageUrl": "https://slimages.macysassets.com/is/image/MCY/products/7/optimized/40957507_fpx.tif?$filterlrg$&wid=327",
+    "images": [
+      "https://slimages.macysassets.com/is/image/MCY/products/7/optimized/40957507_fpx.tif?$filterlrg$&wid=327",
+      "https://media.ulta.com/i/ulta/2636319?w=500&h=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 41,
+    "slug": "gucci-guilty-pour-femme-eau-de-parfum",
+    "name": "Guilty Pour Femme Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12000,
+    "brand": "Gucci",
+    "description": "A modern floral with mandora, lilac, patchouli and amber warmth.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2541073?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2541073?w=500&h=500",
+      "https://slimages.macysassets.com/is/image/MCY/products/5/optimized/11430225_fpx.tif?$filterlrg$&wid=327"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 42,
+    "slug": "gucci-guilty-pour-homme-eau-de-parfum",
+    "name": "Guilty Pour Homme Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 11500,
+    "brand": "Gucci",
+    "description": "Aromatic lavender and citrus blend with orange flower and patchouli.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2566631?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2566631?w=500&h=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 43,
+    "slug": "maison-francis-kurkdjian-baccarat-rouge-540-eau-de-parfum",
+    "name": "Baccarat Rouge 540 Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 27000,
+    "brand": "Maison Francis Kurkdjian",
+    "description": "An airy amber-woody signature with saffron, jasmine, ambergris accord and cedar.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/75363W_c3354f0a-d523-4f6b-b099-6ad6f144b9dd.jpg?v=1745030491",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/75363W_c3354f0a-d523-4f6b-b099-6ad6f144b9dd.jpg?v=1745030491",
+      "https://www.perfumeplusoutlet.com/cdn/shop/files/WhatsApp_Image_2025-03-04_at_11.28.19_PM_1_1200x1200.jpg?v=1741123169",
+      "https://www.agoratopia.com/api/files/BR540_EDP_3X11ML-1.png"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 44,
+    "slug": "maison-francis-kurkdjian-gentle-fluidity-gold-eau-de-parfum",
+    "name": "Gentle Fluidity Gold Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 24500,
+    "brand": "Maison Francis Kurkdjian",
+    "description": "A warm, enveloping blend of vanilla, amber woods, juniper and musk.",
+    "imageUrl": "https://parfumcentral.com/cdn/shop/files/Maison_Francis_Kurkdjian_Mfk_Gentle_Fluidity_Gold_EDP_70ml_processed_e8b57ca6-71d2-4d58-b962-4c30d32ef19a.webp?v=1776803776&width=1200",
+    "images": [
+      "https://parfumcentral.com/cdn/shop/files/Maison_Francis_Kurkdjian_Mfk_Gentle_Fluidity_Gold_EDP_70ml_processed_e8b57ca6-71d2-4d58-b962-4c30d32ef19a.webp?v=1776803776&width=1200",
+      "https://scentroom.com.au/cdn/shop/files/gentle-fluidity-gold-100ml.jpg?v=1787788952"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 45,
+    "slug": "maison-francis-kurkdjian-a-la-rose-eau-de-parfum",
+    "name": "À la rose Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 25000,
+    "brand": "Maison Francis Kurkdjian",
+    "description": "A luminous rose fragrance with fresh citrus, violet and soft musks.",
+    "imageUrl": "https://media.neimanmarcus.com/f_auto,q_auto:low,ar_4:5,c_fill,dpr_2.0,w_456/01/nm_5891295_100000_m",
+    "images": [
+      "https://media.neimanmarcus.com/f_auto,q_auto:low,ar_4:5,c_fill,dpr_2.0,w_456/01/nm_5891295_100000_m",
+      "https://static.thcdn.com/productimg/original/17691995-6245308546434012.jpg",
+      "https://images.vetirapp.com/vetirapp-images/products/6ac741fb6f18890d4b0e5e98/card-v3-9904011f.webp"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 46,
+    "slug": "maison-francis-kurkdjian-oud-satin-mood-eau-de-parfum",
+    "name": "Oud Satin Mood Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 28500,
+    "brand": "Maison Francis Kurkdjian",
+    "description": "A plush rose and violet composition wrapped in oud, benzoin and vanilla.",
+    "imageUrl": "https://www.smallflower.com/cdn/shop/products/96_1_c235e01f-300e-4841-89d4-9d2c2c3720c6.png?v=1762271810",
+    "images": [
+      "https://www.smallflower.com/cdn/shop/products/96_1_c235e01f-300e-4841-89d4-9d2c2c3720c6.png?v=1762271810",
+      "https://media.neimanmarcus.com/f_auto,q_auto:low,ar_4:5,c_fill,dpr_2.0,w_456/01/nm_5773361_100000_m",
+      "https://microperfumes.com/cdn/shop/files/mp-6904-35ml.jpg?v=1794600065"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 47,
+    "slug": "parfums-de-marly-delina-eau-de-parfum",
+    "name": "Delina Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 28500,
+    "brand": "Parfums de Marly",
+    "description": "A vivid Turkish rose and lychee fragrance with rhubarb, vanilla and musk.",
+    "imageUrl": "https://us.parfums-de-marly.com/cdn/shop/files/DELINA_75ml_2_9100e5ba-e1d7-4657-a1fc-ef264df82058.png?v=1741176359&width=1445",
+    "images": [
+      "https://us.parfums-de-marly.com/cdn/shop/files/DELINA_75ml_2_9100e5ba-e1d7-4657-a1fc-ef264df82058.png?v=1741176359&width=1445"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 48,
+    "slug": "parfums-de-marly-delina-exclusif-eau-de-parfum",
+    "name": "Delina Exclusif Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 32000,
+    "brand": "Parfums de Marly",
+    "description": "A deeper, creamier rose with pear, incense, vanilla and woody notes.",
+    "imageUrl": "https://parfums-de-marly.com/cdn/shop/files/DELINA_EXCLUSIF-PERFUME-30-PACK1-1X1_CENTERED_d6c8af4f-b480-416b-81f3-058e2eb59c99.png?v=1759501404",
+    "images": [
+      "https://parfums-de-marly.com/cdn/shop/files/DELINA_EXCLUSIF-PERFUME-30-PACK1-1X1_CENTERED_d6c8af4f-b480-416b-81f3-058e2eb59c99.png?v=1759501404",
+      "https://us.parfums-de-marly.com/cdn/shop/files/ALL_MARIE-CLAIRE_DELINA_E-RETAIL_S_EXCLUSIF-PERFUME-75_1080x1080_NOBACKGROUND.png?v=1781763983",
+      "https://slimages.macysassets.com/is/image/MCY/products/5/optimized/36665215_fpx.tif?$filterlrg$&wid=327"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 49,
+    "slug": "parfums-de-marly-valaya-eau-de-parfum",
+    "name": "Valaya Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 31000,
+    "brand": "Parfums de Marly",
+    "description": "A clean, airy floral-musk with white peach, orange blossom and soft woods.",
+    "imageUrl": "https://parfums-de-marly.com/cdn/shop/files/VALAYA-PERFUME-75-PACK1-1X1_CENTERED_1_9aa255c2-4dcf-4cab-bfa7-9e47af2760f0.png?v=1759501408",
+    "images": [
+      "https://parfums-de-marly.com/cdn/shop/files/VALAYA-PERFUME-75-PACK1-1X1_CENTERED_1_9aa255c2-4dcf-4cab-bfa7-9e47af2760f0.png?v=1759501408",
+      "https://escentual.com/cdn/shop/files/parfums_de_marly_valaya_eau_de_parfum_30ml.png?v=1729190464",
+      "https://us.parfums-de-marly.com/cdn/shop/files/VALAYA-PERFUME-30-PACK1-1X1_CENTERED_5.png?v=1758898359"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 50,
+    "slug": "parfums-de-marly-layton-eau-de-parfum",
+    "name": "Layton Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 27000,
+    "brand": "Parfums de Marly",
+    "description": "Apple and lavender lead into vanilla, pepper, cardamom and woods.",
+    "imageUrl": "https://parfums-de-marly.com/cdn/shop/files/LAYTON-PERFUME-125-PACK1-1X1_CENTERED_3_ff589b84-1e01-491c-a2da-2b46bad5df52.png?v=1759501471",
+    "images": [
+      "https://parfums-de-marly.com/cdn/shop/files/LAYTON-PERFUME-125-PACK1-1X1_CENTERED_3_ff589b84-1e01-491c-a2da-2b46bad5df52.png?v=1759501471",
+      "https://escentual.com/cdn/shop/files/parfum_de_marly_layton_eau_de_parfum_spray.png?v=1729190465",
+      "https://slimages.macysassets.com/is/image/MCY/products/2/optimized/36635162_fpx.tif?$filterlrg$&wid=327"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 51,
+    "slug": "parfums-de-marly-herod-eau-de-parfum",
+    "name": "Herod Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 28500,
+    "brand": "Parfums de Marly",
+    "description": "A rich tobacco and vanilla fragrance with cinnamon, incense and woods.",
+    "imageUrl": "https://parfums-de-marly.com/cdn/shop/files/HEROD-PERFUME-125-PACK1-1X1_CENTERED_3e70cfc5-b970-4b93-b7dc-9142dd852943.png?v=1759501471",
+    "images": [
+      "https://parfums-de-marly.com/cdn/shop/files/HEROD-PERFUME-125-PACK1-1X1_CENTERED_3e70cfc5-b970-4b93-b7dc-9142dd852943.png?v=1759501471",
+      "https://us.parfums-de-marly.com/cdn/shop/files/HEROD-PERFUME-125-PACK1-1X1_CENTERED_3e70cfc5-b970-4b93-b7dc-9142dd852943.png?v=1758885289"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 52,
+    "slug": "parfums-de-marly-althair-eau-de-parfum",
+    "name": "Althaïr Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 29500,
+    "brand": "Parfums de Marly",
+    "description": "A polished vanilla amber with cinnamon, orange blossom and praline facets.",
+    "imageUrl": "https://parfums-de-marly.com/cdn/shop/files/ALTHAIR-PERFUME-125-PACK1-1X1_CENTERED_1_bcd238cb-aba9-49a0-b846-7282708cf0ad.png?v=1759501405",
+    "images": [
+      "https://parfums-de-marly.com/cdn/shop/files/ALTHAIR-PERFUME-125-PACK1-1X1_CENTERED_1_bcd238cb-aba9-49a0-b846-7282708cf0ad.png?v=1759501405",
+      "https://allbeauty.com/cdn/shop/files/1323048.jpg?v=1788339863",
+      "https://us.parfums-de-marly.com/cdn/shop/files/ALTHAIR-PERFUME-125-PACK1-1X1_CENTERED_1_04b177cf-0bde-4900-8332-7f56ec21ad6f.png?v=1758873962"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 53,
+    "slug": "initio-parfums-prives-oud-for-greatness-eau-de-parfum",
+    "name": "Oud for Greatness Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 30000,
+    "brand": "Initio Parfums Privés",
+    "description": "A powerful oud accord with saffron, nutmeg, lavender and patchouli.",
+    "imageUrl": "https://www.olfastory.com/api/media/file/initio-parfums-prives-oud-for-greatness-1.jpg",
+    "images": [
+      "https://www.olfastory.com/api/media/file/initio-parfums-prives-oud-for-greatness-1.jpg",
+      "https://escentual.com/cdn/shop/files/initio-oud_for_greatness_eau_de_parfum_spray_90ml.png?v=1729190319"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 54,
+    "slug": "initio-parfums-prives-side-effect-eau-de-parfum",
+    "name": "Side Effect Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 29500,
+    "brand": "Initio Parfums Privés",
+    "description": "A bold warm blend of rum, tobacco, vanilla and cinnamon.",
+    "imageUrl": "https://escentual.com/cdn/shop/files/initio-side-effect-eau-de-parfum-spray-90ml.png?v=1729190309",
+    "images": [
+      "https://escentual.com/cdn/shop/files/initio-side-effect-eau-de-parfum-spray-90ml.png?v=1729190309",
+      "https://www.olfastory.com/api/media/file/initio-parfums-prives-side-effect-1.jpg",
+      "https://microperfumes.com/cdn/shop/files/mp-5119-1500px.jpg?v=1782349215"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 55,
+    "slug": "initio-parfums-prives-rehab-eau-de-parfum",
+    "name": "Rehab Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 28000,
+    "brand": "Initio Parfums Privés",
+    "description": "A smooth aromatic woody scent with lavender, bergamot, sandalwood and musk.",
+    "imageUrl": "https://us.initioparfums.com/cdn/shop/files/REHAB_MasterProductPackshot_077032ad-052d-4f8a-aeba-bc213bf5bedd.png?v=1761284648",
+    "images": [
+      "https://us.initioparfums.com/cdn/shop/files/REHAB_MasterProductPackshot_077032ad-052d-4f8a-aeba-bc213bf5bedd.png?v=1761284648",
+      "https://www.olfastory.com/api/media/file/initio-parfums-prives-rehab-1.jpg",
+      "https://microperfumes.com/cdn/shop/files/mp-5116-1000px_3576823a-9ee3-4fda-9314-e20f0efb36d9.jpg?v=1771543113"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 56,
+    "slug": "initio-parfums-prives-atomic-rose-eau-de-parfum",
+    "name": "Atomic Rose Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 30000,
+    "brand": "Initio Parfums Privés",
+    "description": "A dramatic rose with pink pepper, jasmine, vanilla and amber.",
+    "imageUrl": "https://us.initioparfums.com/cdn/shop/files/ATOMICROSE_MasterProductPackshot_0_a9874dd8-6459-4d30-b525-44839e2c9ad6.png?v=1763734440",
+    "images": [
+      "https://us.initioparfums.com/cdn/shop/files/ATOMICROSE_MasterProductPackshot_0_a9874dd8-6459-4d30-b525-44839e2c9ad6.png?v=1763734440",
+      "https://escentual.com/cdn/shop/files/initio-atomic-rose-eau-de-parfum-spray-90ml.png?v=1729190320",
+      "https://hausofdubai.com/cdn/shop/products/ATOMIC-ROSE_b6ff7340-4a6c-4f83-a74a-2f7289087991.png?v=1695932196"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 57,
+    "slug": "amouage-guidance-eau-de-parfum",
+    "name": "Guidance Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 36000,
+    "brand": "Amouage",
+    "description": "A textured floral-fruity amber with pear, hazelnut, frankincense and sandalwood.",
+    "imageUrl": "https://fragrancerevolutionboutique.co.uk/cdn/shop/files/69FB28EE-1689-4E36-8A4C-11C2CE710E06.jpg?v=1706380203",
+    "images": [
+      "https://fragrancerevolutionboutique.co.uk/cdn/shop/files/69FB28EE-1689-4E36-8A4C-11C2CE710E06.jpg?v=1706380203",
+      "https://cremedelacreme.shop/images/galleries/product_items/1751961254_701666410454-4.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 58,
+    "slug": "amouage-guidance-46-extrait",
+    "name": "Guidance 46 Extrait",
+    "category": "Niche Perfume",
+    "price": 52000,
+    "brand": "Amouage",
+    "description": "An intense, concentrated interpretation with opulent florals, woods and amber.",
+    "imageUrl": "https://amouage.com/cdn/shop/files/Amouage_CS_Photo_Bottle_Guidance46.jpg?v=1770722238",
+    "images": [
+      "https://amouage.com/cdn/shop/files/Amouage_CS_Photo_Bottle_Guidance46.jpg?v=1770722238",
+      "https://cdn.shopify.com/s/files/1/0318/9922/2149/files/8_c529acfe-66fa-4346-b6af-114275284e02.png?v=1787238174&format=webp"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 59,
+    "slug": "amouage-honour-43-woman-exceptional-extrait",
+    "name": "Honour 43 Woman Exceptional Extrait",
+    "category": "Niche Perfume",
+    "price": 52000,
+    "brand": "Amouage",
+    "description": "A luminous white-floral fragrance with jasmine, tuberose, incense and amber.",
+    "imageUrl": "https://amouage.com/cdn/shop/files/HONOUR_43_100_ML.jpg?v=1758887652",
+    "images": [
+      "https://amouage.com/cdn/shop/files/HONOUR_43_100_ML.jpg?v=1758887652",
+      "https://www.olfastory.com/api/media/file/amouage-honour-43-woman-2.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 60,
+    "slug": "amouage-overture-woman-eau-de-parfum",
+    "name": "Overture Woman Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 42000,
+    "brand": "Amouage",
+    "description": "A dramatic oriental floral with cognac, spices, rose and rich woods.",
+    "imageUrl": "https://amouage.com/cdn/shop/files/OVERTUREWOMAN100ML_26ea6bf5-3fc0-4501-be6a-ed8f691a9a7a.jpg?v=1758802502",
+    "images": [
+      "https://amouage.com/cdn/shop/files/OVERTUREWOMAN100ML_26ea6bf5-3fc0-4501-be6a-ed8f691a9a7a.jpg?v=1758802502",
+      "https://is4.revolveassets.com/images/p4/n/c/AUAG-WU14_V1.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 61,
+    "slug": "amouage-reflection-man-eau-de-parfum",
+    "name": "Reflection Man Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 36000,
+    "brand": "Amouage",
+    "description": "A polished white-floral woody scent with rosemary, neroli, jasmine and sandalwood.",
+    "imageUrl": "https://amouage.com/cdn/shop/files/REFLECTION_100_ML.jpg?v=1758803038",
+    "images": [
+      "https://amouage.com/cdn/shop/files/REFLECTION_100_ML.jpg?v=1758803038",
+      "https://escentual.com/cdn/shop/files/Amouage_Reflection_Man_Eau_de_Parfum_Spray.png?v=1744371464"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 62,
+    "slug": "amouage-interlude-black-iris-eau-de-parfum",
+    "name": "Interlude Black Iris Eau de Parfum",
+    "category": "Niche Perfume",
+    "price": 39000,
+    "brand": "Amouage",
+    "description": "A smoky incense composition softened by iris, vanilla, leather and woods.",
+    "imageUrl": "https://amouage.com/cdn/shop/files/INTERLUDE_BLACK_IRIS_100_ML.jpg?v=1758794365",
+    "images": [
+      "https://amouage.com/cdn/shop/files/INTERLUDE_BLACK_IRIS_100_ML.jpg?v=1758794365",
+      "https://allbeauty.com/cdn/shop/files/1236301.jpg?v=1792620132"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 63,
+    "slug": "guerlain-shalimar-eau-de-parfum",
+    "name": "Shalimar Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 14500,
+    "brand": "Guerlain",
+    "description": "A classic amber oriental with bergamot, iris, vanilla and smoky balsamic depth.",
+    "imageUrl": "https://us.europacosmetica.com/cdn/shop/files/11700080706_FULL.jpg?v=1775052342",
+    "images": [
+      "https://us.europacosmetica.com/cdn/shop/files/11700080706_FULL.jpg?v=1775052342",
+      "https://www.chaosfragrances.com/cdn/shop/files/shalimar-edp.jpg?v=1784253975&width=600"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 64,
+    "slug": "guerlain-mon-guerlain-eau-de-parfum",
+    "name": "Mon Guerlain Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 12500,
+    "brand": "Guerlain",
+    "description": "Lavender and jasmine are softened by vanilla, sandalwood and tonka.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2520076?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2520076?w=500&h=500",
+      "https://www.cologne.com/cdn/shop/files/74630W.jpg?v=1745030409"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 65,
+    "slug": "guerlain-rose-amira-eau-de-parfum",
+    "name": "Rose Amira Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 18000,
+    "brand": "Guerlain",
+    "description": "A refined rose-led fragrance with warm amber and musky undertones.",
+    "imageUrl": "https://static.thcdn.com/productimg/original/15384064-1085321304622185.jpg",
+    "images": [
+      "https://static.thcdn.com/productimg/original/15384064-1085321304622185.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 66,
+    "slug": "guerlain-aqua-allegoria-forte-rosa-rossa",
+    "name": "Aqua Allegoria Forte Rosa Rossa",
+    "category": "Luxury Perfume",
+    "price": 12500,
+    "brand": "Guerlain",
+    "description": "A radiant rose fragrance with fruity notes and a warm woody base.",
+    "imageUrl": "https://static.thcdn.com/productimg/original/13924892-1755321322351054.jpg",
+    "images": [
+      "https://static.thcdn.com/productimg/original/13924892-1755321322351054.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 67,
+    "slug": "hermes-terre-d-hermes-eau-de-toilette",
+    "name": "Terre d'Hermès Eau de Toilette",
+    "category": "Luxury Perfume",
+    "price": 11500,
+    "brand": "Hermès",
+    "description": "A distinctive mineral-woody scent with orange, flint, vetiver and cedar.",
+    "imageUrl": "https://assets.hermes.com/is/image/hermesproduct/107748V0_front_wm_102?wid=750&hei=1000&fit=fit&$product_default_bg$",
+    "images": [
+      "https://assets.hermes.com/is/image/hermesproduct/107748V0_front_wm_102?wid=750&hei=1000&fit=fit&$product_default_bg$",
+      "https://assets.hermes.com/is/image/hermesproduct/107200V0_front_wm_101?wid=750&hei=1000&fit=fit&$product_default_bg$"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 68,
+    "slug": "hermes-twilly-d-hermes-eau-de-parfum",
+    "name": "Twilly d'Hermès Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 11080,
+    "brand": "Hermès",
+    "description": "A playful ginger, tuberose and sandalwood fragrance.",
+    "imageUrl": "https://assets.hermes.com/is/image/hermesproduct/107263V0_front_wm_102?wid=750&hei=1000&fit=fit&$product_default_bg$",
+    "images": [
+      "https://assets.hermes.com/is/image/hermesproduct/107263V0_front_wm_102?wid=750&hei=1000&fit=fit&$product_default_bg$",
+      "https://assets.hermes.com/is/image/hermesproduct/107265V0_front_wm_102?wid=750&hei=1000&fit=fit&$product_default_bg$"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 69,
+    "slug": "hermes-un-jardin-sur-le-nil-eau-de-toilette",
+    "name": "Un Jardin sur le Nil Eau de Toilette",
+    "category": "Luxury Perfume",
+    "price": 10500,
+    "brand": "Hermès",
+    "description": "A fresh green garden scent with mango, lotus, citrus and sycamore wood.",
+    "imageUrl": "https://assets.hermes.com/is/image/hermesproduct/26993_front_wm_102?wid=750&hei=1000&fit=fit&$product_default_bg$",
+    "images": [
+      "https://assets.hermes.com/is/image/hermesproduct/26993_front_wm_102?wid=750&hei=1000&fit=fit&$product_default_bg$"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 70,
+    "slug": "hermes-h24-eau-de-parfum",
+    "name": "H24 Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 12500,
+    "brand": "Hermès",
+    "description": "An aromatic green-woody fragrance with herbal freshness and warm woods.",
+    "imageUrl": "https://assets.hermes.com/is/image/hermesproduct/108422V0_front_wm_102?wid=750&hei=1000&fit=fit&$product_default_bg$",
+    "images": [
+      "https://assets.hermes.com/is/image/hermesproduct/108422V0_front_wm_102?wid=750&hei=1000&fit=fit&$product_default_bg$"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 71,
+    "slug": "bvlgari-omnia-crystalline-eau-de-toilette",
+    "name": "Omnia Crystalline Eau de Toilette",
+    "category": "Luxury Perfume",
+    "price": 9500,
+    "brand": "Bvlgari",
+    "description": "A sheer, clean floral with bamboo, pear, lotus and soft woods.",
+    "imageUrl": "https://static.thcdn.com/productimg/original/14853480-7155369163798096.jpg",
+    "images": [
+      "https://static.thcdn.com/productimg/original/14853480-7155369163798096.jpg",
+      "https://escentual.com/cdn/shop/files/BVLGARI_Omnia_Crystalline_Eau_de_Toilette_Spray_100ml_78b12aa9-83e6-4cef-923d-21c94d6a0402.png?v=1788965053"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 72,
+    "slug": "bvlgari-rose-goldea-blossom-delight-eau-de-parfum",
+    "name": "Rose Goldea Blossom Delight Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 8050,
+    "brand": "Bvlgari",
+    "description": "A fresh rose and peony fragrance with musk and green papaya.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/78972W_aca9b345-5288-4e1c-bd66-2203a25688c5.jpg?v=1739823459",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/78972W_aca9b345-5288-4e1c-bd66-2203a25688c5.jpg?v=1739823459"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 73,
+    "slug": "bvlgari-man-in-black-eau-de-parfum",
+    "name": "Man in Black Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 12500,
+    "brand": "Bvlgari",
+    "description": "A warm spicy amber with rum, leather, tobacco and benzoin.",
+    "imageUrl": "https://static.thcdn.com/productimg/original/17001583-1745322777109113.jpg",
+    "images": [
+      "https://static.thcdn.com/productimg/original/17001583-1745322777109113.jpg",
+      "https://mynextfragrance.com/cdn/shop/files/bvlgari-man-in-black-eau-de-parfum-8ml-travel-spray-2905965.png?v=1781977573"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 74,
+    "slug": "bvlgari-aqva-pour-homme-eau-de-toilette",
+    "name": "Aqva Pour Homme Eau de Toilette",
+    "category": "Luxury Perfume",
+    "price": 8500,
+    "brand": "Bvlgari",
+    "description": "A marine aromatic fragrance with citrus, seaweed and woody notes.",
+    "imageUrl": "https://media.cdn.kaufland.de/product-images/original/393abad8b5623785ec9086a7c47db350.jpg",
+    "images": [
+      "https://media.cdn.kaufland.de/product-images/original/393abad8b5623785ec9086a7c47db350.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 75,
+    "slug": "giorgio-armani-giorgio-armani-si-eau-de-parfum",
+    "name": "Giorgio Armani Sì Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 11700,
+    "brand": "Giorgio Armani",
+    "description": "Blackcurrant nectar, rose and vanilla create a modern chypre-floral scent.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2277385?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2277385?w=500&h=500",
+      "https://static.thcdn.com/productimg/original/11210489-2015318197673067.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 76,
+    "slug": "giorgio-armani-my-way-eau-de-parfum",
+    "name": "My Way Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 11500,
+    "brand": "Giorgio Armani",
+    "description": "A luminous floral with orange blossom, tuberose, vanilla and cedar.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2569498?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2569498?w=500&h=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 77,
+    "slug": "giorgio-armani-acqua-di-gio-eau-de-toilette",
+    "name": "Acqua di Giò Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 8700,
+    "brand": "Giorgio Armani",
+    "description": "A classic aquatic citrus fragrance with marine notes, rosemary and woods.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2023509?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2023509?w=500&h=500",
+      "https://www.armanibeauty.co.uk/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-gac-master-catalog/default/dw99cfda15/products/ww-00843-arm/3614273955560/3614273955560_acqua-di-gio-eau-de-toilette_30ml_main_v2.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 78,
+    "slug": "emporio-armani-stronger-with-you-intensely-eau-de-parfum",
+    "name": "Stronger With You Intensely Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 10500,
+    "brand": "Emporio Armani",
+    "description": "A warm gourmand with pink pepper, cinnamon, vanilla and amber woods.",
+    "imageUrl": "https://escentual.com/cdn/shop/files/grvazo_o.png?v=1729190166",
+    "images": [
+      "https://escentual.com/cdn/shop/files/grvazo_o.png?v=1729190166",
+      "https://media.ulta.com/i/ulta/2656029?w=500&h=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 79,
+    "slug": "prada-prada-paradoxe-eau-de-parfum",
+    "name": "Prada Paradoxe Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 13800,
+    "brand": "Prada",
+    "description": "A contemporary floral amber with neroli, jasmine, amber and musk.",
+    "imageUrl": "https://www.prada-beauty.com/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-prada-master-catalog/default/dw27cf9312/images/pdp/Womens%20-%20Packshots%20-2027/Paradoxe/MPL01610%20-%20Paradoxe%20EDP/Paradoxe_EDP_Packshot_90ml.jpg",
+    "images": [
+      "https://www.prada-beauty.com/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-prada-master-catalog/default/dw27cf9312/images/pdp/Womens%20-%20Packshots%20-2027/Paradoxe/MPL01610%20-%20Paradoxe%20EDP/Paradoxe_EDP_Packshot_90ml.jpg",
+      "https://media.ulta.com/i/ulta/2599790?w=500&h=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 80,
+    "slug": "prada-paradoxe-intense-eau-de-parfum",
+    "name": "Paradoxe Intense Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 14300,
+    "brand": "Prada",
+    "description": "A richer amber-floral with jasmine, moss and deep vanilla warmth.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2615496?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2615496?w=500&h=500",
+      "https://www.prada-beauty.com/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-prada-master-catalog/default/dwcd9e37eb/images/pdp/Womens%20-%20Packshots%20-2027/Paradoxe/MPL01658%20-%20Intense/Paradoxe_Intense_Packshot_90ml.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 81,
+    "slug": "prada-luna-rossa-carbon-eau-de-toilette",
+    "name": "Luna Rossa Carbon Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 9500,
+    "brand": "Prada",
+    "description": "A clean mineral aromatic with lavender, pepper and ambroxan.",
+    "imageUrl": "https://www.prada-beauty.com/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-prada-master-catalog/default/dwdd686e29/images/pdp/Mens%20-%20Packshots%20-%202027/Luna%20Rossa/MPL01367%20-%20Luna%20Rossa%20Carbon%20Eau%20de%20Toilette/Prada_LR-CARBON_EDT_Packshot_150ml.jpg",
+    "images": [
+      "https://www.prada-beauty.com/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-prada-master-catalog/default/dwdd686e29/images/pdp/Mens%20-%20Packshots%20-%202027/Luna%20Rossa/MPL01367%20-%20Luna%20Rossa%20Carbon%20Eau%20de%20Toilette/Prada_LR-CARBON_EDT_Packshot_150ml.jpg",
+      "https://media.ulta.com/i/ulta/2506278?w=500&h=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 82,
+    "slug": "tom-ford-ombre-leather-eau-de-parfum",
+    "name": "Ombré Leather Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 16500,
+    "brand": "Tom Ford",
+    "description": "A smooth leather fragrance with cardamom, jasmine sambac, amber and moss.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2554097?fmt=auto&h=600&w=600",
+    "images": [
+      "https://media.ulta.com/i/ulta/2554097?fmt=auto&h=600&w=600"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 83,
+    "slug": "tom-ford-tobacco-vanille-eau-de-parfum",
+    "name": "Tobacco Vanille Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 26000,
+    "brand": "Tom Ford",
+    "description": "A rich tobacco and vanilla blend with cacao, dried fruit and warm spices.",
+    "imageUrl": "https://www.tomfordbeauty.com/cdn/shop/files/tf_sku_T01K01_2000x2000_0.png?v=1774079790&width=1200",
+    "images": [
+      "https://www.tomfordbeauty.com/cdn/shop/files/tf_sku_T01K01_2000x2000_0.png?v=1774079790&width=1200"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 84,
+    "slug": "tom-ford-lost-cherry-eau-de-parfum",
+    "name": "Lost Cherry Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 28500,
+    "brand": "Tom Ford",
+    "description": "A decadent black cherry fragrance with almond, rose, tonka and balsamic woods.",
+    "imageUrl": "https://www.tomfordbeauty.com/cdn/shop/files/tf_sku_T6LN01_2000x2000_0_63948111-1fd9-452a-a37f-06e7f66b8920.png?v=1782757095&width=1200",
+    "images": [
+      "https://www.tomfordbeauty.com/cdn/shop/files/tf_sku_T6LN01_2000x2000_0_63948111-1fd9-452a-a37f-06e7f66b8920.png?v=1782757095&width=1200",
+      "https://premierparfums.gr/cdn/shop/files/tom-ford-lost-cherry-edp-50-ml.png?v=1742129232"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 85,
+    "slug": "tom-ford-black-orchid-eau-de-parfum",
+    "name": "Black Orchid Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 16000,
+    "brand": "Tom Ford",
+    "description": "A dark floral amber with black truffle, orchid, patchouli and chocolate facets.",
+    "imageUrl": "https://sdcdn.io/tf/tfb_sku_T00501_2000x2000_0.png",
+    "images": [
+      "https://sdcdn.io/tf/tfb_sku_T00501_2000x2000_0.png",
+      "https://www.cologne.com/cdn/shop/files/61185W_0f52e5fe-68c3-49fc-ba4b-3bcb49c2c641.jpg?v=1745028852"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 86,
+    "slug": "tom-ford-soleil-blanc-eau-de-parfum",
+    "name": "Soleil Blanc Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 23000,
+    "brand": "Tom Ford",
+    "description": "A sunlit white floral with pistachio, coconut, ylang-ylang and amber.",
+    "imageUrl": "https://sdcdn.io/tf/tf_sku_T44T01_2000x2000_0.png",
+    "images": [
+      "https://sdcdn.io/tf/tf_sku_T44T01_2000x2000_0.png"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 87,
+    "slug": "tom-ford-oud-wood-eau-de-parfum",
+    "name": "Oud Wood Eau de Parfum",
+    "category": "Luxury Perfume",
+    "price": 26000,
+    "brand": "Tom Ford",
+    "description": "A smooth, understated oud with cardamom, sandalwood, vetiver and amber.",
+    "imageUrl": "https://ss701.liverpool.com.mx/lg/1055301677.jpg",
+    "images": [
+      "https://ss701.liverpool.com.mx/lg/1055301677.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 88,
+    "slug": "burberry-goddess-eau-de-parfum",
+    "name": "Goddess Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12500,
+    "brand": "Burberry",
+    "description": "A vanilla-forward aromatic gourmand with lavender and a trio of vanillas.",
+    "imageUrl": "https://media.ulta.com/i/ulta/2612789?w=500&h=500",
+    "images": [
+      "https://media.ulta.com/i/ulta/2612789?w=500&h=500",
+      "https://assets.burberry.com/is/image/Burberryltd/BC60393F-0929-4C10-9EFD-3946124EBAA3"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 89,
+    "slug": "burberry-her-eau-de-parfum",
+    "name": "Her Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12500,
+    "brand": "Burberry",
+    "description": "A juicy berry opening over jasmine, violet and a soft musky base.",
+    "imageUrl": "https://cdn.mart.ps/243206-thickbox_default/%D8%B9%D8%B7%D8%B1-%D8%A8%D9%8A%D8%B1%D8%A8%D8%B1%D9%8A-%D9%87%D9%8A%D8%B1-%D9%85%D9%86-%D8%A8%D9%8A%D8%B1%D8%A8%D8%B1%D9%8A-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%B3%D8%B9%D8%A9-100-%D9%85%D9%84-burberry-her-edp-by-burberry-for-women100ml.jpg",
+    "images": [
+      "https://cdn.mart.ps/243206-thickbox_default/%D8%B9%D8%B7%D8%B1-%D8%A8%D9%8A%D8%B1%D8%A8%D8%B1%D9%8A-%D9%87%D9%8A%D8%B1-%D9%85%D9%86-%D8%A8%D9%8A%D8%B1%D8%A8%D8%B1%D9%8A-%D9%84%D9%84%D9%86%D8%B3%D8%A7%D8%A1-%D8%B3%D8%B9%D8%A9-100-%D9%85%D9%84-burberry-her-edp-by-burberry-for-women100ml.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 90,
+    "slug": "burberry-my-burberry-blush-eau-de-parfum",
+    "name": "My Burberry Blush Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 10500,
+    "brand": "Burberry",
+    "description": "A bright fruity floral with pomegranate, rose petals and crisp apple.",
+    "imageUrl": "https://assets.burberry.com/is/image/Burberryltd/86E1A918-1AF8-4E19-969C-30A63CBB6C23",
+    "images": [
+      "https://assets.burberry.com/is/image/Burberryltd/86E1A918-1AF8-4E19-969C-30A63CBB6C23",
+      "https://www.ecscottgroup.com/media/catalog/product/3/6/3614229829037.jpg?width=265&height=265&store=default&image-type=image"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 91,
+    "slug": "burberry-hero-eau-de-parfum",
+    "name": "Hero Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 12000,
+    "brand": "Burberry",
+    "description": "A warm woody fragrance with cedarwood, pine and benzoin.",
+    "imageUrl": "https://www.sephora.com.tr/on/demandware.static/-/Sites-masterCatalog_Sephora/default/dwf092ce70/images/hi-res/alternates/PID_alternate5/PID_alternate5_1726/P10033934_5.jpeg",
+    "images": [
+      "https://www.sephora.com.tr/on/demandware.static/-/Sites-masterCatalog_Sephora/default/dwf092ce70/images/hi-res/alternates/PID_alternate5/PID_alternate5_1726/P10033934_5.jpeg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 92,
+    "slug": "dolce-gabbana-the-one-eau-de-parfum",
+    "name": "The One Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 10500,
+    "brand": "Dolce & Gabbana",
+    "description": "A warm amber floral with peach, Madonna lily, vanilla and musk.",
+    "imageUrl": "https://microperfumes.com/cdn/shop/files/mp-2611-1500px.jpg?v=1777597393",
+    "images": [
+      "https://microperfumes.com/cdn/shop/files/mp-2611-1500px.jpg?v=1777597393",
+      "https://mynextfragrance.com/cdn/shop/files/dolcegabbana-the-one-eau-de-parfum-8ml-travel-spray-9570136.png?v=1781977510"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 93,
+    "slug": "dolce-gabbana-light-blue-eau-de-toilette",
+    "name": "Light Blue Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 8500,
+    "brand": "Dolce & Gabbana",
+    "description": "A fresh Mediterranean citrus scent with Sicilian lemon, apple and cedar.",
+    "imageUrl": "https://www.sephora.com/productimages/sku/s2863264-main-zoom.jpg",
+    "images": [
+      "https://www.sephora.com/productimages/sku/s2863264-main-zoom.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 94,
+    "slug": "dolce-gabbana-light-blue-pour-homme-eau-de-toilette",
+    "name": "Light Blue Pour Homme Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 8500,
+    "brand": "Dolce & Gabbana",
+    "description": "A crisp Mediterranean aromatic with citrus, juniper and musk.",
+    "imageUrl": "https://escentual.com/cdn/shop/files/8057971188109_50ml.png?v=1748766105",
+    "images": [
+      "https://escentual.com/cdn/shop/files/8057971188109_50ml.png?v=1748766105"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 95,
+    "slug": "dolce-gabbana-k-eau-de-parfum",
+    "name": "K Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 10500,
+    "brand": "Dolce & Gabbana",
+    "description": "A woody aromatic with citrus, fig, clary sage and cedar.",
+    "imageUrl": "https://media.douglas.de/medias/HHqZUU687622-0-global.jpg?context=bWFzdGVyfGltYWdlc3wxMTcxMjV8aW1hZ2UvanBlZ3xhR0psTDJneU9TODJNelUxTWpFek56TTJNelE0Tmk5SVNIRmFWVlUyT0RjMk1mMDNuYkc5aVlXd3VhbkJufDAwNmFiZjNjZDMwMmJhZGFjNTJlYzJkNWEwMjRmNGJjN2JlODUyMzdlNWM3NThlNzIxZGIzYzliZWRmNzBkMTI",
+    "images": [
+      "https://media.douglas.de/medias/HHqZUU687622-0-global.jpg?context=bWFzdGVyfGltYWdlc3wxMTcxMjV8aW1hZ2UvanBlZ3xhR0psTDJneU9TODJNelUxTWpFek56TTJNelE0Tmk5SVNIRmFWVlUyT0RjMk1mMDNuYkc5aVlXd3VhbkJufDAwNmFiZjNjZDMwMmJhZGFjNTJlYzJkNWEwMjRmNGJjN2JlODUyMzdlNWM3NThlNzIxZGIzYzliZWRmNzBkMTI"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 96,
+    "slug": "davidoff-cool-water-eau-de-toilette",
+    "name": "Cool Water Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 6700,
+    "brand": "Davidoff",
+    "description": "A fresh aquatic classic with mint, lavender, seawater and musk.",
+    "imageUrl": "https://scale.coolshop-cdn.com/product-media.coolshop-cdn.com/AC9TG4/5dc7ec741a334d23af1047e475f9b56a.jpg/f/davidoff-cool-water-man-75-ml-edt.jpg",
+    "images": [
+      "https://scale.coolshop-cdn.com/product-media.coolshop-cdn.com/AC9TG4/5dc7ec741a334d23af1047e475f9b56a.jpg/f/davidoff-cool-water-man-75-ml-edt.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 97,
+    "slug": "calvin-klein-eternity-eau-de-parfum",
+    "name": "Eternity Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 6500,
+    "brand": "Calvin Klein",
+    "description": "A romantic floral bouquet with freesia, sage, white flowers and musk.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/352W_67ad67bd-1b4a-4db3-a3d3-055717bc40fe.jpg?v=1745028168",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/352W_67ad67bd-1b4a-4db3-a3d3-055717bc40fe.jpg?v=1745028168"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 98,
+    "slug": "calvin-klein-ck-one-eau-de-toilette",
+    "name": "CK One Eau de Toilette",
+    "category": "Designer Perfume",
+    "price": 4995,
+    "brand": "Calvin Klein",
+    "description": "A clean citrus-green fragrance with pineapple, tea, jasmine and musk.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/104W_9fe475d3-46bd-4a44-8a25-6c3607fb6831.jpg?v=1745027641",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/104W_9fe475d3-46bd-4a44-8a25-6c3607fb6831.jpg?v=1745027641",
+      "https://microperfumes.com/cdn/shop/files/mp-8761-2048px.jpg?v=1795136822"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 99,
+    "slug": "calvin-klein-euphoria-eau-de-parfum",
+    "name": "Euphoria Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 7500,
+    "brand": "Calvin Klein",
+    "description": "A sensual fruity floral with pomegranate, orchid, amber and mahogany.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/60582W_83db3b4f-e909-43cc-9b0d-f4e4fadef500.jpg?v=1745028396",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/60582W_83db3b4f-e909-43cc-9b0d-f4e4fadef500.jpg?v=1745028396"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 100,
+    "slug": "jean-paul-gaultier-le-male-elixir-parfum",
+    "name": "Le Male Elixir Parfum",
+    "category": "Designer Perfume",
+    "price": 8550,
+    "brand": "Jean Paul Gaultier",
+    "description": "A rich honeyed amber with lavender, tonka and tobacco-like warmth.",
+    "imageUrl": "https://marionnaud.ma/cdn/shop/files/Captured_ecran2023-10-13a16.13.04_800x.png?v=1719567900",
+    "images": [
+      "https://marionnaud.ma/cdn/shop/files/Captured_ecran2023-10-13a16.13.04_800x.png?v=1719567900"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 101,
+    "slug": "jean-paul-gaultier-le-beau-le-parfum",
+    "name": "Le Beau Le Parfum",
+    "category": "Designer Perfume",
+    "price": 10500,
+    "brand": "Jean Paul Gaultier",
+    "description": "A tropical woody gourmand with pineapple, iris, coconut and tonka.",
+    "imageUrl": "https://escentual.com/cdn/shop/files/jean_paul_gaultier_le_beau_le_parfum_eau_de_parfum_spray_75ml.png?v=1729190347",
+    "images": [
+      "https://escentual.com/cdn/shop/files/jean_paul_gaultier_le_beau_le_parfum_eau_de_parfum_spray_75ml.png?v=1729190347",
+      "https://media.ulta.com/i/ulta/2646384?w=500&h=500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 102,
+    "slug": "jean-paul-gaultier-scandal-pour-homme-le-parfum",
+    "name": "Scandal Pour Homme Le Parfum",
+    "category": "Designer Perfume",
+    "price": 9500,
+    "brand": "Jean Paul Gaultier",
+    "description": "A bold amber gourmand with geranium, tonka bean and sandalwood.",
+    "imageUrl": "https://cdn.flaconi.net/media/catalog/product/8/4/8435415065207_c.jpg?c=de&q=80&r=1UxXyR&w=768",
+    "images": [
+      "https://cdn.flaconi.net/media/catalog/product/8/4/8435415065207_c.jpg?c=de&q=80&r=1UxXyR&w=768"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 103,
+    "slug": "rabanne-fame-eau-de-parfum",
+    "name": "Fame Eau de Parfum",
+    "category": "Designer Perfume",
+    "price": 11000,
+    "brand": "Rabanne",
+    "description": "A modern fruity floral with mango, jasmine and creamy incense.",
+    "imageUrl": "https://en.excaliburshop.com/uploads/item/14172/template/108/images/0-paco-rabanne-fame-edp-50ml-403036.jpg",
+    "images": [
+      "https://en.excaliburshop.com/uploads/item/14172/template/108/images/0-paco-rabanne-fame-edp-50ml-403036.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 104,
+    "slug": "rabanne-1-million-elixir-parfum-intense",
+    "name": "1 Million Elixir Parfum Intense",
+    "category": "Designer Perfume",
+    "price": 11500,
+    "brand": "Rabanne",
+    "description": "A sweet woody amber with apple, rose, tonka and vanilla.",
+    "imageUrl": "https://images-static.nykaa.com/media/catalog/product/3/e/3e8e4a0PACOR00000073_7.jpg?tr=w-500",
+    "images": [
+      "https://images-static.nykaa.com/media/catalog/product/3/e/3e8e4a0PACOR00000073_7.jpg?tr=w-500"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 105,
+    "slug": "rabanne-invictus-victory-elixir",
+    "name": "Invictus Victory Elixir",
+    "category": "Designer Perfume",
+    "price": 11500,
+    "brand": "Rabanne",
+    "description": "A powerful amber gourmand with vanilla, tonka and spicy freshness.",
+    "imageUrl": "https://medias.rabanne.com/cdn-cgi/image/width%3D700%2Cquality%3D90%2Cformat%3Dauto/https%3A/medias.rabanne.com/medias/sys_master/images/h13/hb1/10972044099614/10972044034078/10972044034078.jpg",
+    "images": [
+      "https://medias.rabanne.com/cdn-cgi/image/width%3D700%2Cquality%3D90%2Cformat%3Dauto/https%3A/medias.rabanne.com/medias/sys_master/images/h13/hb1/10972044099614/10972044034078/10972044034078.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 106,
+    "slug": "rasasi-hawas-ice-eau-de-parfum",
+    "name": "Hawas Ice Eau de Parfum",
+    "category": "Middle Eastern Perfume",
+    "price": 3199,
+    "brand": "Rasasi",
+    "description": "An icy fruity aromatic with apple, citrus, plum and amber.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/82593M.jpg?v=1739823929",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/82593M.jpg?v=1739823929",
+      "https://www.black-elixir.com/cdn/shop/files/p15512284889463-ki.png?v=1793912609"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 107,
+    "slug": "rasasi-la-yuqawam-pour-homme",
+    "name": "La Yuqawam Pour Homme",
+    "category": "Middle Eastern Perfume",
+    "price": 6500,
+    "brand": "Rasasi",
+    "description": "A rich leather-raspberry composition with saffron, suede and woods.",
+    "imageUrl": "https://www.zeuskicks.com/cdn/shop/files/LaYuqawam_PourHomme_1.jpg?v=1790246254",
+    "images": [
+      "https://www.zeuskicks.com/cdn/shop/files/LaYuqawam_PourHomme_1.jpg?v=1790246254"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 108,
+    "slug": "lattafa-khamrah-qahwa-eau-de-parfum",
+    "name": "Khamrah Qahwa Eau de Parfum",
+    "category": "Middle Eastern Perfume",
+    "price": 3549,
+    "brand": "Lattafa",
+    "description": "A warm coffee gourmand with cinnamon, cardamom, praline and vanilla.",
+    "imageUrl": "https://dubaiperfumes.rs/image/cache/cache/1-1000/101/main/cbe8-KhamrahQahwa1-0-2-1000x1000.jpg",
+    "images": [
+      "https://dubaiperfumes.rs/image/cache/cache/1-1000/101/main/cbe8-KhamrahQahwa1-0-2-1000x1000.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 109,
+    "slug": "lattafa-khamrah-eau-de-parfum",
+    "name": "Khamrah Eau de Parfum",
+    "category": "Middle Eastern Perfume",
+    "price": 3200,
+    "brand": "Lattafa",
+    "description": "A sweet spiced gourmand with dates, cinnamon, praline and vanilla.",
+    "imageUrl": "https://sekretpiekna.pl/hpeciai/be70c2b690712da86ae4c2e733fb5add/pol_pl_Lattafa-Khamrah-100-ml-EDP-184755_4.webp",
+    "images": [
+      "https://sekretpiekna.pl/hpeciai/be70c2b690712da86ae4c2e733fb5add/pol_pl_Lattafa-Khamrah-100-ml-EDP-184755_4.webp",
+      "https://eliteperfumes.com.au/cdn/shop/files/Gemini_Generated_Image_3dmfj3dmfj3dmfj3_1200x.webp?v=1781693557"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 110,
+    "slug": "lattafa-angham-eau-de-parfum",
+    "name": "Angham Eau de Parfum",
+    "category": "Middle Eastern Perfume",
+    "price": 4800,
+    "brand": "Lattafa",
+    "description": "A soft sweet floral gourmand with lavender, jasmine, vanilla and musk.",
+    "imageUrl": "https://emiratesoud.co.uk/cdn/shop/files/Angham-Perfume-100ml-EDP-Lattafa-154570748.jpg?v=1734543582",
+    "images": [
+      "https://emiratesoud.co.uk/cdn/shop/files/Angham-Perfume-100ml-EDP-Lattafa-154570748.jpg?v=1734543582",
+      "https://www.opulensi.com/cdn/shop/files/Angham_Unisex_Eau_de_Parfum_By_Lattafa_Parfumes_100ml_box_and_bottle.jpg?v=1767169769"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 111,
+    "slug": "lattafa-yara-eau-de-parfum",
+    "name": "Yara Eau de Parfum",
+    "category": "Middle Eastern Perfume",
+    "price": 2200,
+    "brand": "Lattafa",
+    "description": "A creamy fruity floral with tropical notes, vanilla and soft musk.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/81737W.jpg?v=1739822980",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/81737W.jpg?v=1739822980",
+      "https://www.black-elixir.com/cdn/shop/files/Screenshot_2026-03-20_121139_Flat_lay.jpg?v=1789515081"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 112,
+    "slug": "lattafa-asad-eau-de-parfum",
+    "name": "Asad Eau de Parfum",
+    "category": "Middle Eastern Perfume",
+    "price": 2200,
+    "brand": "Lattafa",
+    "description": "A spicy amber fragrance with black pepper, pineapple, tobacco and vanilla.",
+    "imageUrl": "https://aromatick.com/cdn/shop/files/LatL9K.jpg?v=1795386424&width=2048",
+    "images": [
+      "https://aromatick.com/cdn/shop/files/LatL9K.jpg?v=1795386424&width=2048",
+      "https://www.pausedrape.com/cdn/shop/files/image_01e267cf-af14-4d97-99bb-449590462e7c.png?v=1783871008"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 113,
+    "slug": "lattafa-nebras-eau-de-parfum",
+    "name": "Nebras Eau de Parfum",
+    "category": "Middle Eastern Perfume",
+    "price": 3500,
+    "brand": "Lattafa",
+    "description": "A sweet cocoa-vanilla gourmand with red berries, musk and amber.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/83168M.jpg?v=1739823951",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/83168M.jpg?v=1739823951",
+      "https://emiratesoud.co.uk/cdn/shop/files/Nebras-Perfume-100ml-EDP-Lattafa-Pride-177439691.jpg?v=1759028614"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 114,
+    "slug": "afnan-supremacy-not-only-intense",
+    "name": "Supremacy Not Only Intense",
+    "category": "Middle Eastern Perfume",
+    "price": 5200,
+    "brand": "Afnan",
+    "description": "A bold fruity chypre with pineapple, blackcurrant, oakmoss and amber.",
+    "imageUrl": "https://afnan.com/cdn/shop/files/SupremacyIntense-Product-01.jpg?v=1727708391&width=2048",
+    "images": [
+      "https://afnan.com/cdn/shop/files/SupremacyIntense-Product-01.jpg?v=1727708391&width=2048",
+      "https://us.afnan.com/cdn/shop/files/SupremacyIntenseFront_915b8ec0-5095-4040-8544-18547c50ed2a.png?v=1775219315&width=2048"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 115,
+    "slug": "afnan-9pm-eau-de-parfum",
+    "name": "9PM Eau de Parfum",
+    "category": "Middle Eastern Perfume",
+    "price": 3500,
+    "brand": "Afnan",
+    "description": "A sweet evening fragrance with apple, cinnamon, vanilla and amber.",
+    "imageUrl": "https://emiratesoud.co.uk/cdn/shop/files/9pm-Perfume-100ml-EDP-Afnan-196772989.jpg?v=1789001610",
+    "images": [
+      "https://emiratesoud.co.uk/cdn/shop/files/9pm-Perfume-100ml-EDP-Afnan-196772989.jpg?v=1789001610",
+      "https://nacosofficial.com/cdn/shop/files/9pm.jpg?v=1720426655"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 116,
+    "slug": "afnan-theoreme-pour-homme",
+    "name": "Theoreme Pour Homme",
+    "category": "Middle Eastern Perfume",
+    "price": 1899,
+    "brand": "Afnan",
+    "description": "A fresh citrus-spice fragrance with woods, patchouli and musk.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/85481M.jpg?v=1790314093",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/85481M.jpg?v=1790314093"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 117,
+    "slug": "armaf-club-de-nuit-intense-man",
+    "name": "Club de Nuit Intense Man",
+    "category": "Middle Eastern Perfume",
+    "price": 4500,
+    "brand": "Armaf",
+    "description": "A bold smoky fruity-woody scent with citrus, birch and musk.",
+    "imageUrl": "https://armaf.com/cdn/shop/files/CDN12.png?v=1781552801&width=2048",
+    "images": [
+      "https://armaf.com/cdn/shop/files/CDN12.png?v=1781552801&width=2048",
+      "https://emiratesoud.co.uk/cdn/shop/files/Club-De-Nuit-Intense-Man-Perfume-100ml-EDP-Armaf-134694784.jpg?v=1719182132"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 118,
+    "slug": "armaf-club-de-nuit-woman",
+    "name": "Club de Nuit Woman",
+    "category": "Middle Eastern Perfume",
+    "price": 3500,
+    "brand": "Armaf",
+    "description": "A fruity floral with citrus, peach, rose, jasmine and patchouli.",
+    "imageUrl": "https://armaf.com/cdn/shop/files/CDN1.png?v=1774468835&width=2048",
+    "images": [
+      "https://armaf.com/cdn/shop/files/CDN1.png?v=1774468835&width=2048"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Her"
+  },
+  {
+    "id": 119,
+    "slug": "ahmed-al-maghribi-blue-by-ahmed",
+    "name": "Blue by Ahmed",
+    "category": "Middle Eastern Perfume",
+    "price": 2499,
+    "brand": "Ahmed Al Maghribi",
+    "description": "A fresh aromatic blend with grapefruit, mint, ginger, sandalwood and incense.",
+    "imageUrl": "https://www.ahmedalmaghribi.us/cdn/shop/files/Screenshot_2025-04-01_150546.png?v=1784693233",
+    "images": [
+      "https://www.ahmedalmaghribi.us/cdn/shop/files/Screenshot_2025-04-01_150546.png?v=1784693233"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
+  },
+  {
+    "id": 120,
+    "slug": "lattafa-oud-for-glory-bade-e-al-oud",
+    "name": "Oud for Glory Bade'e Al Oud",
+    "category": "Middle Eastern Perfume",
+    "price": 3200,
+    "brand": "Lattafa",
+    "description": "A dense oud-amber scent with saffron, nutmeg, patchouli and musk.",
+    "imageUrl": "https://www.cologne.com/cdn/shop/files/80889W.jpg?v=1739823729",
+    "images": [
+      "https://www.cologne.com/cdn/shop/files/80889W.jpg?v=1739823729",
+      "https://www.lattafa-usa.com/cdn/shop/files/1_5a4baf04-76ee-43c9-9751-4ac43d7aba74.png?v=1747556003"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Both"
+  },
+  {
+    "id": 121,
+    "slug": "afnan-supremacy-collector-s-edition",
+    "name": "Supremacy Collector's Edition",
+    "category": "Middle Eastern Perfume",
+    "price": 4549,
+    "brand": "Afnan",
+    "description": "A fruity woody fragrance with pineapple, apple, birch and ambergris accord.",
+    "imageUrl": "https://www.olfastory.com/api/media/file/afnan-supremacy-collector-s-edition-1.jpg",
+    "images": [
+      "https://www.olfastory.com/api/media/file/afnan-supremacy-collector-s-edition-1.jpg"
+    ],
+    "stock": 5,
+    "isNew": false,
+    "hamperEligible": true,
+    "hamperCategory": "Perfume",
+    "giftFor": "Him"
   }
 ]

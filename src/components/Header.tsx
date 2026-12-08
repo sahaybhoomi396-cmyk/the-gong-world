@@ -84,6 +84,10 @@ export default function Header() {
       label: 'PERFUMES & FRAGRANCES',
       children: [
         { label: 'All Fragrances', href: '/collections/fragrances' },
+        { label: 'Designer Perfumes', href: '/collections/designer-perfume' },
+        { label: 'Niche Perfumes', href: '/collections/niche-perfume' },
+        { label: 'Luxury Perfumes', href: '/collections/luxury-perfume' },
+        { label: 'Middle Eastern Perfumes', href: '/collections/middle-eastern-perfume' },
         { label: 'Women', href: '/collections/women' },
         { label: 'Men', href: '/collections/men' },
         { label: 'Unisex', href: '/collections/unisex' },

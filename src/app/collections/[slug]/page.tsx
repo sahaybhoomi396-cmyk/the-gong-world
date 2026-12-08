@@ -15,8 +15,9 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   const isWomen = decodedSlug === 'women' || decodedSlug === 'gifts-for-her';
   const isUnisex = decodedSlug === 'unisex';
   const isCandles = decodedSlug === 'luxury-candles' || decodedSlug === 'candles';
+  const isFragrances = decodedSlug === 'fragrances' || decodedSlug === 'perfumes';
 
-  // Filter by audience, luxury candles, or matching brand/category
+  // Filter by audience, fragrances, luxury candles, or matching brand/category
   const filteredProducts = allProducts.filter((p) => {
     if (isMen) {
       const g = p.giftFor || 'Both';
@@ -34,6 +35,10 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
       const hCat = (p.hamperCategory || '').toLowerCase();
       const nm = p.name.toLowerCase();
       return cat.includes('candle') || hCat === 'candle' || nm.includes('candle') || cat === 'home & object';
+    }
+    if (isFragrances) {
+      const cat = p.category.toLowerCase();
+      return cat.includes('fragrance') || cat.includes('perfume') || (p.hamperCategory || '').toLowerCase() === 'perfume';
     }
 
     const brandSlug = p.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -57,6 +62,11 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
     'gifts-for-her': 'Gifts for Her',
     'luxury-candles': 'Luxury Candles',
     candles: 'Luxury Candles',
+    fragrances: 'Fragrances',
+    'designer-perfume': 'Designer Perfumes',
+    'niche-perfume': 'Niche Perfumes',
+    'luxury-perfume': 'Luxury Perfumes',
+    'middle-eastern-perfume': 'Middle Eastern Perfumes',
   };
 
   const collectionTitle =
@@ -75,6 +85,10 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
     { label: 'Gifts for Her', href: '/collections/gifts-for-her', key: 'gifts-for-her' },
     { label: 'Gifts for Him', href: '/collections/gifts-for-him', key: 'gifts-for-him' },
     { label: 'Fragrances', href: '/collections/fragrances', key: 'fragrances' },
+    { label: 'Designer Perfume', href: '/collections/designer-perfume', key: 'designer-perfume' },
+    { label: 'Niche Perfume', href: '/collections/niche-perfume', key: 'niche-perfume' },
+    { label: 'Luxury Perfume', href: '/collections/luxury-perfume', key: 'luxury-perfume' },
+    { label: 'Middle Eastern', href: '/collections/middle-eastern-perfume', key: 'middle-eastern-perfume' },
     { label: 'Luxury Candles', href: '/collections/luxury-candles', key: 'luxury-candles' },
     { label: 'Apparel', href: '/collections/apparel', key: 'apparel' },
     ...dynamicBrands.map((brand) => {

@@ -85,13 +85,11 @@ async function saveCollection<T>(key: string, file: string, data: T[]): Promise<
 async function ensureProductsFile(): Promise<Product[]> {
   const products = await loadCollection<Product>('products', PRODUCTS_FILE, []);
   if (redis) {
-    const migrated = await redis.get<boolean>('products_candles_seed_v2');
+    const migrated = await redis.get<boolean>('products_csv_catalog_v1');
     if (!migrated) {
       const fileSeed = readJsonFile<Product[]>(PRODUCTS_FILE) ?? [];
       const existingSlugs = new Set(products.map((p) => p.slug));
-      const newCandles = fileSeed.filter(
-        (p) => p.category === 'Luxury Candles' && !existingSlugs.has(p.slug)
-      );
+      const newFromSeed = fileSeed.filter((p) => !existingSlugs.has(p.slug));
       const updatedExisting = products.map((p) =>
         p.slug === 'amber-palm-scented-candle'
           ? {
@@ -101,9 +99,9 @@ async function ensureProductsFile(): Promise<Product[]> {
             }
           : p
       );
-      const merged = [...newCandles, ...updatedExisting];
+      const merged = [...updatedExisting, ...newFromSeed];
       await redis.set('products', merged);
-      await redis.set('products_candles_seed_v2', true);
+      await redis.set('products_csv_catalog_v1', true);
       return merged;
     }
   }

@@ -62,7 +62,8 @@ export default function GiftingEditPage() {
   // Filtered products for Step 2
   const filteredProducts = eligibleProducts.filter((p) => {
     if (activeCategory === 'All') return true;
-    if (activeCategory === 'Perfume') return p.hamperCategory === 'Perfume' || p.category === 'Fragrances';
+    if (activeCategory === 'Perfume')
+      return p.hamperCategory === 'Perfume' || p.category === 'Fragrances' || p.category.toLowerCase().includes('perfume');
     if (activeCategory === 'Chocolate') return p.hamperCategory === 'Chocolate' || p.category === 'Hampers';
     if (activeCategory === 'Candle')
       return p.hamperCategory === 'Candle' || p.category === 'Home & Object' || p.category === 'Luxury Candles';

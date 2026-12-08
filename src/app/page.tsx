@@ -114,10 +114,30 @@ export default async function Home() {
         </div>
 
         <div className="product-grid">
-          {products.map((product) => (
+          {products.slice(0, 12).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
+
+        {products.length > 12 && (
+          <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
+            <Link
+              href="/collections/fragrances"
+              style={{
+                display: 'inline-block',
+                backgroundColor: '#171412',
+                color: '#F7F4EF',
+                textDecoration: 'none',
+                fontSize: '0.75rem',
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                padding: '1.05rem 2.75rem',
+              }}
+            >
+              Explore All {products.length} Creations
+            </Link>
+          </div>
+        )}
       </section>
 
       {/* Editorial Banner */}
