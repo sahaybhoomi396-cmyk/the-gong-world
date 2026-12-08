@@ -106,6 +106,7 @@ export default function Footer() {
           {
             title: 'Services',
             links: [
+              { label: 'Services for Professionals', href: '/services-for-professionals' },
               { label: 'The Gifting Edit', href: '/gifting-edit' },
               { label: 'Gifts for Her', href: '/collections/gifts-for-her' },
               { label: 'Gifts for Him', href: '/collections/gifts-for-him' },

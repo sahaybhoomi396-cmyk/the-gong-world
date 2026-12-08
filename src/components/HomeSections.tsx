@@ -299,10 +299,10 @@ const MAISON_PILLARS = [
     href: '/collections/luxury-candles',
   },
   {
-    title: 'BESPOKE & CORPORATE',
-    desc: 'Tailored wedding trunks with ABCD × Aditya Birla Gift Cards, private hospitality partnerships, and curated corporate gifting.',
-    img: '/candles/rose-gold-crest.jpg',
-    href: '/corporate-gifts',
+    title: 'SERVICES FOR PROFESSIONALS',
+    desc: 'The Gong World partners with prestigious hotels, gourmet restaurants, wellness spaces, and corporate houses to craft unforgettable scent identities.',
+    img: '/professionals/hero-baroque.jpg',
+    href: '/services-for-professionals',
   },
 ];
 

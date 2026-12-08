@@ -125,6 +125,7 @@ export default function Header() {
       id: 'services',
       label: 'SERVICES',
       children: [
+        { label: 'Services for Professionals (Hotels & Restaurants)', href: '/services-for-professionals' },
         { label: 'Bespoke Gift Trunks', href: '/gifting-edit' },
         { label: 'Corporate Gifting', href: '/corporate-gifts' },
         { label: 'Delivery & Returns', href: '/returns' },
