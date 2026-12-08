@@ -49,9 +49,9 @@ const SPACES = [
   {
     eyebrow: 'In Wellness Spaces',
     title: 'Sanctuaries for Every Sensescape',
-    body: 'There is a scent and vessel suited for even the most tranquil spa, conservatory, or private members atelier — calibrated for subtle stillness and restorative calm.',
-    image: 'https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?q=80&w=1000&auto=format&fit=crop',
-    alt: 'Botanical wellness incense and ceramic spa vessels',
+    body: 'There is a scent and vessel suited for even the most tranquil spa, indoor pool, or private members atelier — calibrated for subtle stillness and restorative calm.',
+    image: '/professionals/spa-wellness.jpg',
+    alt: 'The Gong World candles glowing beside a luxury architectural spa pool',
   },
 ];
 

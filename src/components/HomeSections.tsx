@@ -227,12 +227,12 @@ export function LuxuryCandlesSection({ products }: { products: Product[] }) {
       </div>
 
       {/* Hero Editorial Shot of the 4-Candle Collection */}
-      <div style={{ maxWidth: '1100px', margin: '0 auto 3rem auto', aspectRatio: '16 / 9', overflow: 'hidden', border: '1px solid var(--line)', backgroundColor: '#E9E4DB' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto 3rem auto', aspectRatio: '4 / 3', maxHeight: '640px', overflow: 'hidden', border: '1px solid var(--line)', backgroundColor: '#E9E4DB' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/candles/gong-world-candle-collection.jpg"
           alt="The Gong World Luxury Scented Candle Collection"
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center' }}
         />
       </div>
 

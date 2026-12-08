@@ -25,9 +25,9 @@
     "price": 3450,
     "brand": "The Gong World",
     "description": "Warm golden amber, smoked fig leaf, and spiced cardamom hand-poured into a heavy collector glass vessel. Presented in our signature cream-and-gold gift box.",
-    "imageUrl": "/candles/gong-world-candle-collection.jpg",
+    "imageUrl": "/candles/amber-palm-crest.jpg",
     "images": [
-      "/candles/gong-world-candle-collection.jpg"
+      "/candles/amber-palm-crest.jpg"
     ],
     "stock": 12,
     "isNew": true,
@@ -43,9 +43,9 @@
     "price": 3450,
     "brand": "The Gong World",
     "description": "Resonant dark oud wood softened with vanilla bean, roasted tonka, and incense smoke. Long-burning artisanal wax crafted for intimate evening ambiance.",
-    "imageUrl": "https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1000&auto=format&fit=crop",
+    "imageUrl": "/candles/velvet-oud-crest.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1000&auto=format&fit=crop"
+      "/candles/velvet-oud-crest.jpg"
     ],
     "stock": 10,
     "isNew": true,
@@ -169,9 +169,9 @@
     "price": 9500,
     "brand": "The Gong World",
     "description": "Hand-poured botanical soy wax in a hand-hammered bronze vessel with cedarwood and incense scent notes.",
-    "imageUrl": "https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1000&auto=format&fit=crop",
+    "imageUrl": "/candles/velvet-oud-crest.jpg",
     "images": [
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1000&auto=format&fit=crop"
+      "/candles/velvet-oud-crest.jpg"
     ],
     "stock": 15,
     "isNew": true,
