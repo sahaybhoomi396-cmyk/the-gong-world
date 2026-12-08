@@ -85,23 +85,33 @@ async function saveCollection<T>(key: string, file: string, data: T[]): Promise<
 async function ensureProductsFile(): Promise<Product[]> {
   const products = await loadCollection<Product>('products', PRODUCTS_FILE, []);
   if (redis) {
-    const migrated = await redis.get<boolean>('products_csv_catalog_v2');
+    const migrated = await redis.get<boolean>('products_csv_catalog_v3');
     if (!migrated) {
       const fileSeed = readJsonFile<Product[]>(PRODUCTS_FILE) ?? [];
+      const seedBySlug = new Map(fileSeed.map((p) => [p.slug, p]));
       const existingSlugs = new Set(products.map((p) => p.slug));
       const newFromSeed = fileSeed.filter((p) => !existingSlugs.has(p.slug));
-      const updatedExisting = products.map((p) =>
-        p.slug === 'amber-palm-scented-candle'
-          ? {
-              ...p,
-              imageUrl: '/candles/gong-world-candle-collection.jpg',
-              images: ['/candles/gong-world-candle-collection.jpg'],
-            }
-          : p
-      );
+      const updatedExisting = products.map((p) => {
+        if (p.slug === 'amber-palm-scented-candle') {
+          return {
+            ...p,
+            imageUrl: '/candles/gong-world-candle-collection.jpg',
+            images: ['/candles/gong-world-candle-collection.jpg'],
+          };
+        }
+        const seedItem = seedBySlug.get(p.slug);
+        if (seedItem && seedItem.imageUrl && JSON.stringify(seedItem.images) !== JSON.stringify(p.images)) {
+          return {
+            ...p,
+            imageUrl: seedItem.imageUrl,
+            images: seedItem.images,
+          };
+        }
+        return p;
+      });
       const merged = [...updatedExisting, ...newFromSeed];
       await redis.set('products', merged);
-      await redis.set('products_csv_catalog_v2', true);
+      await redis.set('products_csv_catalog_v3', true);
       return merged;
     }
   }
