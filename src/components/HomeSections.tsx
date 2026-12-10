@@ -76,9 +76,17 @@ export function NewChapterBanner() {
   );
 }
 
+export function isCandleProduct(p: Product): boolean {
+  const cat = p.category.toLowerCase();
+  const hCat = (p.hamperCategory || '').toLowerCase();
+  const nm = p.name.toLowerCase();
+  return cat.includes('candle') || hCat === 'candle' || nm.includes('candle') || cat === 'home & object';
+}
+
 /** "The limited editions" – three large tiles */
 export function LimitedEditions({ products }: { products: Product[] }) {
-  const picks = [...products.filter((p) => p.isNew), ...products.filter((p) => !p.isNew)].slice(0, 3);
+  const nonCandleProducts = products.filter((p) => !isCandleProduct(p));
+  const picks = [...nonCandleProducts.filter((p) => p.isNew), ...nonCandleProducts.filter((p) => !p.isNew)].slice(0, 3);
   if (picks.length === 0) return null;
 
   return (
@@ -193,98 +201,6 @@ export function ProductSpotlight({ product }: { product?: Product }) {
   );
 }
 
-/** Editorial Luxury Candles showcase section */
-export function LuxuryCandlesSection({ products }: { products: Product[] }) {
-  const candleProducts = products.filter((p) => {
-    const cat = p.category.toLowerCase();
-    const hCat = (p.hamperCategory || '').toLowerCase();
-    const nm = p.name.toLowerCase();
-    return cat.includes('candle') || hCat === 'candle' || nm.includes('candle') || cat === 'home & object';
-  });
-
-  const featured = candleProducts.slice(0, 3);
-
-  return (
-    <section style={{ margin: '6rem 0', padding: '4.5rem 2rem', backgroundColor: '#F2EFEA', border: '1px solid var(--line)' }}>
-      <div style={{ textAlign: 'center', maxWidth: '620px', margin: '0 auto 3rem auto' }}>
-        <span style={{ fontSize: '0.75rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--muted)' }}>
-          Home Fragrance &amp; Objects
-        </span>
-        <h2
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontWeight: 400,
-            fontSize: 'clamp(2rem, 4vw, 3rem)',
-            letterSpacing: '0.05em',
-            margin: '0.75rem 0 1rem',
-          }}
-        >
-          Luxury Candles
-        </h2>
-        <p style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.75 }}>
-          Hand-poured botanical wax candles and sculptural scented vessels designed to linger long after dusk.
-        </p>
-      </div>
-
-      {/* Hero Editorial Shot of the 4-Candle Collection */}
-      <div style={{ maxWidth: '1100px', margin: '0 auto 3rem auto', aspectRatio: '4 / 3', maxHeight: '640px', overflow: 'hidden', border: '1px solid var(--line)', backgroundColor: '#E9E4DB' }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/candles/gong-world-candle-collection.jpg"
-          alt="The Gong World Luxury Scented Candle Collection"
-          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center' }}
-        />
-      </div>
-
-      {featured.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem', maxWidth: '1100px', margin: '0 auto' }}>
-          {featured.map((p) => (
-            <Link
-              key={p.id}
-              href={`/product/${p.slug}`}
-              style={{ textDecoration: 'none', color: 'var(--ink)', backgroundColor: '#FFFFFF', border: '1px solid var(--line)' }}
-            >
-              <div style={{ aspectRatio: '4 / 5', backgroundColor: '#EFECE6', overflow: 'hidden' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.imageUrl} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-              </div>
-              <div style={{ padding: '1.25rem', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.68rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--muted)' }}>
-                  {p.brand}
-                </div>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', marginTop: '0.35rem' }}>
-                  {p.name}
-                </div>
-                <div style={{ fontSize: '0.85rem', color: 'var(--muted)', marginTop: '0.35rem' }}>
-                  {formatPrice(p.price)}
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      )}
-
-      <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-        <Link
-          href="/collections/luxury-candles"
-          style={{
-            display: 'inline-block',
-            backgroundColor: '#171412',
-            color: '#F7F4EF',
-            textDecoration: 'none',
-            fontSize: '0.75rem',
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            padding: '1rem 2.5rem',
-          }}
-        >
-          Explore Luxury Candles
-        </Link>
-      </div>
-    </section>
-  );
-}
-
 const MAISON_PILLARS = [
   {
     title: 'THE HERITAGE',
@@ -294,14 +210,14 @@ const MAISON_PILLARS = [
   },
   {
     title: 'KNOW-HOW',
-    desc: 'From hand-poured botanical wax candles in gold-leaf vessels to small-batch extraits matured in glass.',
-    img: '/candles/gong-world-candle-collection.jpg',
-    href: '/collections/luxury-candles',
+    desc: 'Small-batch botanical extraits macerated in apothecary glass and finished with archival gold-stamped seals.',
+    img: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1000&auto=format&fit=crop',
+    href: '/collections/fragrances',
   },
   {
     title: 'SERVICES FOR PROFESSIONALS',
     desc: 'The Gong World partners with prestigious hotels, gourmet restaurants, wellness spaces, and corporate houses to craft unforgettable scent identities.',
-    img: '/professionals/hero-baroque.jpg',
+    img: '/professionals/hospitality-atelier.jpg',
     href: '/services-for-professionals',
   },
 ];

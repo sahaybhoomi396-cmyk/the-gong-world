@@ -2,7 +2,7 @@ import Link from 'next/link';
 import HeroGrid from '@/components/HeroGrid';
 import ProductCard from '@/components/ProductCard';
 import TornPaper from '@/components/TornPaper';
-import { NewChapterBanner, LimitedEditions, ProductSpotlight, LuxuryCandlesSection, MaisonPillars } from '@/components/HomeSections';
+import { NewChapterBanner, LimitedEditions, ProductSpotlight, MaisonPillars, isCandleProduct } from '@/components/HomeSections';
 import CorporateGifts from '@/components/CorporateGifts';
 import { fetchAllProducts } from '@/lib/db';
 
@@ -11,6 +11,7 @@ export const revalidate = 0;
 
 export default async function Home() {
   const products = await fetchAllProducts();
+  const homepageProducts = products.filter((p) => !isCandleProduct(p));
 
   return (
     <main className="container">
@@ -56,9 +57,6 @@ export default async function Home() {
       {/* The limited editions */}
       <LimitedEditions products={products} />
 
-      {/* Luxury Candles */}
-      <LuxuryCandlesSection products={products} />
-
       {/* Large product spotlight */}
       <ProductSpotlight product={products.find((p) => p.category === 'Fragrances') || products[0]} />
 
@@ -76,17 +74,17 @@ export default async function Home() {
             <p className="section-subtitle">Limited extraits, garments &amp; botanical objects</p>
           </div>
           <span className="product-count">
-            {products.length} {products.length === 1 ? 'piece' : 'pieces'}. Fully considered.
+            {homepageProducts.length} {homepageProducts.length === 1 ? 'piece' : 'pieces'}. Fully considered.
           </span>
         </div>
 
         <div className="product-grid">
-          {products.slice(0, 12).map((product) => (
+          {homepageProducts.slice(0, 12).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
 
-        {products.length > 12 && (
+        {homepageProducts.length > 12 && (
           <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
             <Link
               href="/collections/fragrances"
