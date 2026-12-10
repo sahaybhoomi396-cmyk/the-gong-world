@@ -10,10 +10,11 @@ import styles from './ProductCard.module.css';
 const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=1000&auto=format&fit=crop';
 
 export default function ProductCard({ product }: { product: Product }) {
-  const { addToCart } = useCart();
+  const { addToCart, toggleTrunkItem, isInTrunk } = useCart();
   const [imgSrc, setImgSrc] = useState(product.imageUrl || FALLBACK_IMAGE);
 
   const isLowStock = product.stock > 0 && product.stock <= 5;
+  const inTrunk = isInTrunk(product.id);
 
   return (
     <div className={`${styles.card} fade-in`}>
@@ -36,6 +37,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <div className={styles.info}>
           <span className={styles.brandCategory}>
             {product.brand} — {product.category}
+            {product.volume ? ` · ${product.volume}` : ''}
           </span>
           <div className={styles.namePrice}>
             <span className={styles.name}>{product.name}</span>
@@ -44,12 +46,26 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
       </Link>
 
-      <div style={{ padding: '0 1.5rem 1.5rem 1.5rem' }}>
+      <div style={{ padding: '0 1.5rem 1.5rem 1.5rem', display: 'flex', gap: '0.5rem' }}>
         <button
           className={styles.addBtn}
+          style={{ flex: 2 }}
           onClick={() => addToCart(product)}
         >
           Acquire Creation
+        </button>
+        <button
+          type="button"
+          className={styles.addBtn}
+          style={{
+            flex: 1,
+            backgroundColor: inTrunk ? '#171412' : 'transparent',
+            color: inTrunk ? '#F7F4EF' : 'var(--ink)',
+            border: '1px solid var(--ink)',
+          }}
+          onClick={() => toggleTrunkItem(product)}
+        >
+          {inTrunk ? '✓ Trunk' : '+ Trunk'}
         </button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -11,12 +11,13 @@ const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1549465220-1a8b9238cd4
 
 export default function GiftingEditPage() {
   const router = useRouter();
-  const { addHamperToCart } = useCart();
+  const { addHamperToCart, trunkItems, selectedTrunkSlug, toggleTrunkItem, clearTrunkDraft } = useCart();
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [boxes, setBoxes] = useState<HamperBoxTier[]>([]);
   const [eligibleProducts, setEligibleProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const draftHydratedRef = useRef(false);
 
   // Selected State
   const [selectedBox, setSelectedBox] = useState<HamperBoxTier | null>(null);
@@ -35,17 +36,18 @@ export default function GiftingEditPage() {
           fetch('/api/products', { cache: 'no-store' }),
         ]);
 
-        const boxData = await boxRes.json();
+        const boxData: HamperBoxTier[] = await boxRes.json();
         const prodData: Product[] = await prodRes.json();
 
         setBoxes(boxData);
-        // Filter hamper eligible or chocolates/candles/perfumes
         setEligibleProducts(
           prodData.filter(
             (p) =>
               p.hamperEligible ||
               p.category === 'Hampers' ||
               p.category === 'Fragrances' ||
+              p.category === 'Swarovski Jewellery' ||
+              p.category === "Victoria's Secret Lingerie" ||
               p.category === 'Home & Object' ||
               p.category === 'Luxury Candles'
           )
@@ -59,11 +61,29 @@ export default function GiftingEditPage() {
     loadData();
   }, []);
 
+  useEffect(() => {
+    if (draftHydratedRef.current || boxes.length === 0) return;
+    if (trunkItems.length > 0) {
+      draftHydratedRef.current = true;
+      const matchedTier =
+        boxes.find((b) => b.slug === selectedTrunkSlug) ||
+        boxes.find((b) => b.maxItems >= trunkItems.length) ||
+        boxes[boxes.length - 1];
+      setSelectedBox(matchedTier);
+      setSelectedItems(trunkItems.slice(0, matchedTier.maxItems));
+      setStep(2);
+    }
+  }, [boxes, trunkItems, selectedTrunkSlug]);
+
   // Filtered products for Step 2
   const filteredProducts = eligibleProducts.filter((p) => {
     if (activeCategory === 'All') return true;
     if (activeCategory === 'Perfume')
       return p.hamperCategory === 'Perfume' || p.category === 'Fragrances' || p.category.toLowerCase().includes('perfume');
+    if (activeCategory === 'Jewellery')
+      return p.hamperCategory === 'Jewellery' || p.category.toLowerCase().includes('swarovski') || p.brand.toLowerCase().includes('swarovski');
+    if (activeCategory === 'Lingerie')
+      return p.hamperCategory === 'Lingerie' || p.category.toLowerCase().includes('lingerie') || p.brand.toLowerCase().includes('victoria');
     if (activeCategory === 'Chocolate') return p.hamperCategory === 'Chocolate' || p.category === 'Hampers';
     if (activeCategory === 'Candle')
       return p.hamperCategory === 'Candle' || p.category === 'Home & Object' || p.category === 'Luxury Candles';
@@ -77,12 +97,14 @@ export default function GiftingEditPage() {
     const exists = selectedItems.some((item) => item.id === product.id);
     if (exists) {
       setSelectedItems((prev) => prev.filter((item) => item.id !== product.id));
+      toggleTrunkItem(product);
     } else {
       if (selectedItems.length >= selectedBox.maxItems) {
         alert(`Your ${selectedBox.name} holds a maximum of ${selectedBox.maxItems} items. Please remove an item first or upgrade your box size.`);
         return;
       }
       setSelectedItems((prev) => [...prev, product]);
+      toggleTrunkItem(product);
     }
   };
 
@@ -122,6 +144,7 @@ export default function GiftingEditPage() {
       totalPrice: calculateTotal(),
     });
 
+    clearTrunkDraft();
     router.push('/checkout');
   };
 
@@ -389,8 +412,8 @@ export default function GiftingEditPage() {
           </div>
 
           {/* Category Tabs */}
-          <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', marginBottom: '3rem', borderBottom: '1px solid var(--line)', paddingBottom: '1rem', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
-            {['All', 'Perfume', 'Chocolate', 'Candle', 'Home/Decor'].map((cat) => (
+          <div style={{ display: 'flex', gap: '1.75rem', flexWrap: 'wrap', marginBottom: '3rem', borderBottom: '1px solid var(--line)', paddingBottom: '1rem', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
+            {['All', 'Perfume', 'Jewellery', 'Lingerie', 'Chocolate', 'Candle', 'Home/Decor'].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
@@ -405,7 +428,19 @@ export default function GiftingEditPage() {
                   cursor: 'pointer',
                 }}
               >
-                {cat === 'All' ? 'All Components' : cat === 'Perfume' ? 'Perfumes & Extraits' : cat === 'Chocolate' ? 'Artisanal Chocolates' : cat === 'Candle' ? 'Candles & Incense' : 'Decor & Objects'}
+                {cat === 'All'
+                  ? 'All Components'
+                  : cat === 'Perfume'
+                    ? 'Perfumes & Extraits'
+                    : cat === 'Jewellery'
+                      ? 'Swarovski Jewellery'
+                      : cat === 'Lingerie'
+                        ? "Victoria's Secret Lingerie"
+                        : cat === 'Chocolate'
+                          ? 'Artisanal Chocolates'
+                          : cat === 'Candle'
+                            ? 'Candles & Incense'
+                            : 'Decor & Objects'}
               </button>
             ))}
           </div>
@@ -429,6 +464,7 @@ export default function GiftingEditPage() {
                     <div style={{ padding: '1.25rem' }}>
                       <span style={{ fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--muted)' }}>
                         {product.brand} — {product.hamperCategory || product.category}
+                        {product.volume ? ` · ${product.volume}` : ''}
                       </span>
                       <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 400, margin: '0.3rem 0' }}>
                         {product.name}

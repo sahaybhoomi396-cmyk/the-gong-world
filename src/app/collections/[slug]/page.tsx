@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import ProductCard from '@/components/ProductCard';
+import ProductCatalogGrid from '@/components/ProductCatalogGrid';
 import { fetchAllProducts } from '@/lib/db';
 import CollectionBrandSelect from './CollectionBrandSelect';
 
@@ -17,8 +17,17 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   const isUnisex = decodedSlug === 'unisex';
   const isCandles = decodedSlug === 'luxury-candles' || decodedSlug === 'candles';
   const isFragrances = decodedSlug === 'fragrances' || decodedSlug === 'perfumes';
+  const isSwarovski =
+    decodedSlug === 'swarovski-jewellery' ||
+    decodedSlug === 'swarovski' ||
+    decodedSlug === 'jewellery' ||
+    decodedSlug === 'jewelry';
+  const isLingerie =
+    decodedSlug === 'victorias-secret-lingerie' ||
+    decodedSlug === 'victorias-secret' ||
+    decodedSlug === 'lingerie';
 
-  // Filter by audience, fragrances, luxury candles, or matching brand/category
+  // Filter by audience, fragrances, luxury candles, jewellery, lingerie, or matching brand/category
   const filteredProducts = allProducts.filter((p) => {
     if (isMen) {
       const g = p.giftFor || 'Both';
@@ -36,6 +45,14 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
       const hCat = (p.hamperCategory || '').toLowerCase();
       const nm = p.name.toLowerCase();
       return cat.includes('candle') || hCat === 'candle' || nm.includes('candle') || cat === 'home & object';
+    }
+    if (isSwarovski) {
+      const cat = p.category.toLowerCase();
+      return cat.includes('swarovski') || p.brand.toLowerCase().includes('swarovski') || (p.hamperCategory || '').toLowerCase() === 'jewellery';
+    }
+    if (isLingerie) {
+      const cat = p.category.toLowerCase();
+      return cat.includes('lingerie') || p.brand.toLowerCase().includes('victoria') || (p.hamperCategory || '').toLowerCase() === 'lingerie';
     }
     if (isFragrances) {
       const cat = p.category.toLowerCase();
@@ -68,6 +85,13 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
     'niche-perfume': 'Niche Perfumes',
     'luxury-perfume': 'Luxury Perfumes',
     'middle-eastern-perfume': 'Middle Eastern Perfumes',
+    'swarovski-jewellery': 'Swarovski Jewellery',
+    swarovski: 'Swarovski Jewellery',
+    jewellery: 'Swarovski Jewellery',
+    jewelry: 'Swarovski Jewellery',
+    'victorias-secret-lingerie': "Victoria's Secret Lingerie",
+    'victorias-secret': "Victoria's Secret Lingerie",
+    lingerie: "Victoria's Secret Lingerie",
   };
 
   const collectionTitle =
@@ -79,12 +103,13 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   );
 
   const filterTabs = [
-    { label: 'All', href: '/collections/fragrances', key: 'fragrances' },
+    { label: 'Fragrances', href: '/collections/fragrances', key: 'fragrances' },
     { label: 'Women', href: '/collections/women', key: 'women' },
     { label: 'Men', href: '/collections/men', key: 'men' },
     { label: 'Unisex', href: '/collections/unisex', key: 'unisex' },
+    { label: 'Swarovski Jewellery', href: '/collections/swarovski-jewellery', key: 'swarovski-jewellery' },
+    { label: "Victoria's Secret Lingerie", href: '/collections/victorias-secret-lingerie', key: 'victorias-secret-lingerie' },
     { label: 'Luxury Candles', href: '/collections/luxury-candles', key: 'luxury-candles' },
-    { label: 'Apparel', href: '/collections/apparel', key: 'apparel' },
   ];
 
   return (
@@ -136,7 +161,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           alignItems: 'center',
           gap: '1.5rem',
           flexWrap: 'wrap',
-          marginBottom: '3.5rem',
+          marginBottom: '2.25rem',
           borderBottom: '1px solid var(--line)',
           paddingBottom: '1.25rem',
         }}
@@ -144,9 +169,9 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
         <div
           style={{
             display: 'flex',
-            gap: '2rem',
+            gap: '1.5rem',
             flexWrap: 'wrap',
-            fontSize: '0.74rem',
+            fontSize: '0.72rem',
             textTransform: 'uppercase',
             letterSpacing: '0.16em',
           }}
@@ -175,7 +200,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
         <CollectionBrandSelect brands={dynamicBrands} currentSlug={decodedSlug} />
       </div>
 
-      {/* Grid */}
+      {/* Grid with View Switcher */}
       {filteredProducts.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '6rem 0', color: 'var(--muted)' }}>
           <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', marginBottom: '0.75rem' }}>
@@ -186,11 +211,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           </Link>
         </div>
       ) : (
-        <div className="product-grid">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <ProductCatalogGrid products={filteredProducts} initialView={4} />
       )}
     </main>
   );

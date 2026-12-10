@@ -20,6 +20,8 @@ export type HamperCartItem = {
 type CartContextType = {
   cart: CartItem[];
   hampers: HamperCartItem[];
+  trunkItems: Product[];
+  selectedTrunkSlug: string;
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
@@ -28,6 +30,12 @@ type CartContextType = {
   updateQuantity: (productId: number, quantity: number) => void;
   addHamperToCart: (hamper: HamperCartItem) => void;
   removeHamperFromCart: (hamperId: string) => void;
+  addToTrunk: (product: Product) => void;
+  removeFromTrunk: (productId: number) => void;
+  toggleTrunkItem: (product: Product) => void;
+  isInTrunk: (productId: number) => boolean;
+  setSelectedTrunkSlug: (slug: string) => void;
+  clearTrunkDraft: () => void;
   clearCart: () => void;
   totalAmount: number;
   totalItems: number;
@@ -38,6 +46,8 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [hampers, setHampers] = useState<HamperCartItem[]>([]);
+  const [trunkItems, setTrunkItems] = useState<Product[]>([]);
+  const [selectedTrunkSlug, setSelectedTrunkSlug] = useState<string>('the-atelier-chest');
   const [isOpen, setIsOpen] = useState(false);
 
   // Hydrate from localStorage
@@ -45,8 +55,12 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       const savedCart = localStorage.getItem('gong_world_cart');
       const savedHampers = localStorage.getItem('gong_world_hampers');
+      const savedTrunkItems = localStorage.getItem('gong_world_trunk_draft');
+      const savedTrunkSlug = localStorage.getItem('gong_world_trunk_slug');
       if (savedCart) setCart(JSON.parse(savedCart));
       if (savedHampers) setHampers(JSON.parse(savedHampers));
+      if (savedTrunkItems) setTrunkItems(JSON.parse(savedTrunkItems));
+      if (savedTrunkSlug) setSelectedTrunkSlug(savedTrunkSlug);
     } catch {
       // fallback
     }
@@ -57,10 +71,12 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     try {
       localStorage.setItem('gong_world_cart', JSON.stringify(cart));
       localStorage.setItem('gong_world_hampers', JSON.stringify(hampers));
+      localStorage.setItem('gong_world_trunk_draft', JSON.stringify(trunkItems));
+      localStorage.setItem('gong_world_trunk_slug', selectedTrunkSlug);
     } catch {
       // fallback
     }
-  }, [cart, hampers]);
+  }, [cart, hampers, trunkItems, selectedTrunkSlug]);
 
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
@@ -105,6 +121,26 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     setHampers((prev) => prev.filter((h) => h.id !== hamperId));
   };
 
+  const addToTrunk = (product: Product) => {
+    setTrunkItems((prev) => (prev.some((p) => p.id === product.id) ? prev : [...prev, product]));
+  };
+
+  const removeFromTrunk = (productId: number) => {
+    setTrunkItems((prev) => prev.filter((p) => p.id !== productId));
+  };
+
+  const toggleTrunkItem = (product: Product) => {
+    setTrunkItems((prev) =>
+      prev.some((p) => p.id === product.id) ? prev.filter((p) => p.id !== product.id) : [...prev, product]
+    );
+  };
+
+  const isInTrunk = (productId: number) => trunkItems.some((p) => p.id === productId);
+
+  const clearTrunkDraft = () => {
+    setTrunkItems([]);
+  };
+
   const clearCart = () => {
     setCart([]);
     setHampers([]);
@@ -122,6 +158,8 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       value={{
         cart,
         hampers,
+        trunkItems,
+        selectedTrunkSlug,
         isOpen,
         openCart,
         closeCart,
@@ -130,6 +168,12 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
         updateQuantity,
         addHamperToCart,
         removeHamperFromCart,
+        addToTrunk,
+        removeFromTrunk,
+        toggleTrunkItem,
+        isInTrunk,
+        setSelectedTrunkSlug,
+        clearTrunkDraft,
         clearCart,
         totalAmount,
         totalItems,

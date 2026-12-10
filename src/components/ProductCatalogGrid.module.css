@@ -1,0 +1,273 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.countLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.viewSwitcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.viewBtn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.45rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.viewBtn:hover {
+  color: var(--ink);
+}
+
+.viewBtnActive {
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Amouage-inspired seamless architectural hairline grid */
+.grid {
+  display: grid;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background-color: #EFEAE2;
+}
+
+.view2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.view4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.view6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #F3EFE8;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.25s ease;
+}
+
+.cell:hover {
+  background-color: #EDE7DC;
+}
+
+.imageBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #EFEAE2;
+}
+
+.view6 .imageBox {
+  aspect-ratio: 3 / 4;
+}
+
+.img {
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cell:hover .img {
+  transform: scale(1.035);
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(23, 20, 18, 0.88);
+  color: #F7F4EF;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  padding: 3px 7px;
+  text-transform: uppercase;
+}
+
+.meta {
+  padding: 1.15rem 1rem 0.65rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.view6 .meta {
+  padding: 0.75rem 0.5rem 0.45rem 0.5rem;
+}
+
+.brandLine {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.view2 .title {
+  font-size: 0.9rem;
+}
+
+.view6 .title {
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+}
+
+.volume {
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.price {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.35rem 1rem 1.15rem 1rem;
+}
+
+.view6 .actions {
+  padding: 0.25rem 0.5rem 0.75rem 0.5rem;
+  justify-content: center;
+}
+
+.bagBtn,
+.trunkBtn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.4rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.bagBtn:hover {
+  background: #171412;
+  color: #F7F4EF;
+  border-color: #171412;
+}
+
+.trunkBtn:hover {
+  border-color: #171412;
+  background: rgba(23, 20, 18, 0.05);
+}
+
+.trunkBtnActive {
+  background: #171412;
+  color: #F7F4EF;
+  border-color: #171412;
+}
+
+.quickPlusBtn {
+  background: transparent;
+  border: none;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+
+.quickTrunkPill {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.45rem;
+  cursor: pointer;
+}
+
+.quickTrunkPillActive {
+  background: #171412;
+  color: #F7F4EF;
+  border-color: #171412;
+}
+
+@media (max-width: 1024px) {
+  .view4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .view6 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .view2 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .view4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .view6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .meta {
+    padding: 0.75rem 0.5rem 0.45rem 0.5rem;
+  }
+
+  .actions {
+    padding: 0.25rem 0.5rem 0.8rem 0.5rem;
+    flex-direction: column;
+  }
+
+  .title {
+    font-size: 0.7rem;
+  }
+}

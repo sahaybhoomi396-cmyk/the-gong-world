@@ -16,6 +16,8 @@ const QUICK_LINKS = [
   { label: 'Gifts for Her', href: '/collections/gifts-for-her' },
   { label: 'Gifts for Him', href: '/collections/gifts-for-him' },
   { label: 'Fragrances', href: '/collections/fragrances' },
+  { label: 'Swarovski Jewellery', href: '/collections/swarovski-jewellery' },
+  { label: "Victoria's Secret Lingerie", href: '/collections/victorias-secret-lingerie' },
   { label: 'Luxury Candles', href: '/collections/luxury-candles' },
   { label: 'Apparel', href: '/collections/apparel' },
   { label: 'The Gifting Edit', href: '/gifting-edit' },

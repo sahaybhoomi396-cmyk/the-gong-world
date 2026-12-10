@@ -94,6 +94,16 @@ export default function Header() {
       ],
     },
     {
+      id: 'jewellery',
+      label: 'SWAROVSKI JEWELLERY',
+      href: '/collections/swarovski-jewellery',
+    },
+    {
+      id: 'lingerie',
+      label: "VICTORIA'S SECRET LINGERIE",
+      href: '/collections/victorias-secret-lingerie',
+    },
+    {
       id: 'apparel',
       label: 'APPAREL',
       href: '/collections/apparel',

@@ -1,8 +1,17 @@
 import Link from 'next/link';
 import HeroGrid from '@/components/HeroGrid';
-import ProductCard from '@/components/ProductCard';
 import TornPaper from '@/components/TornPaper';
-import { NewChapterBanner, LimitedEditions, ProductSpotlight, MaisonPillars, isCandleProduct } from '@/components/HomeSections';
+import ProductCatalogGrid from '@/components/ProductCatalogGrid';
+import TrunkBuilderSection from '@/components/TrunkBuilderSection';
+import {
+  NewChapterBanner,
+  LimitedEditions,
+  ProductSpotlight,
+  SwarovskiShowcase,
+  VictoriasSecretShowcase,
+  MaisonPillars,
+  isCandleProduct,
+} from '@/components/HomeSections';
 import CorporateGifts from '@/components/CorporateGifts';
 import { fetchAllProducts } from '@/lib/db';
 
@@ -57,6 +66,15 @@ export default async function Home() {
       {/* The limited editions */}
       <LimitedEditions products={products} />
 
+      {/* Swarovski Jewellery Collection */}
+      <SwarovskiShowcase products={products} />
+
+      {/* Victoria's Secret Lingerie Collection */}
+      <VictoriasSecretShowcase products={products} />
+
+      {/* Bespoke Trunk Builder Section */}
+      <TrunkBuilderSection products={products} />
+
       {/* Large product spotlight */}
       <ProductSpotlight product={products.find((p) => p.category === 'Fragrances') || products[0]} />
 
@@ -71,20 +89,16 @@ export default async function Home() {
         <div className="section-header">
           <div>
             <h2 className="section-title">Featured Creations</h2>
-            <p className="section-subtitle">Limited extraits, garments &amp; botanical objects</p>
+            <p className="section-subtitle">Fine extraits with bottle volumes (ml), Swarovski crystal &amp; Victoria&apos;s Secret lingerie</p>
           </div>
           <span className="product-count">
             {homepageProducts.length} {homepageProducts.length === 1 ? 'piece' : 'pieces'}. Fully considered.
           </span>
         </div>
 
-        <div className="product-grid">
-          {homepageProducts.slice(0, 12).map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        <ProductCatalogGrid products={homepageProducts.slice(0, 24)} initialView={4} />
 
-        {homepageProducts.length > 12 && (
+        {homepageProducts.length > 24 && (
           <div style={{ textAlign: 'center', marginTop: '3.5rem' }}>
             <Link
               href="/collections/fragrances"
@@ -99,7 +113,7 @@ export default async function Home() {
                 padding: '1.05rem 2.75rem',
               }}
             >
-              Explore All {products.length} Creations
+              Explore All {homepageProducts.length} Creations
             </Link>
           </div>
         )}

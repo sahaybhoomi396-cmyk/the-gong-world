@@ -14,8 +14,9 @@ export type Product = {
   images: string[];
   stock: number;
   isNew: boolean;
+  volume?: string; // e.g., "100 ml", "50 ml", "90 ml"
   hamperEligible?: boolean;
-  hamperCategory?: string; // "Perfume" | "Chocolate" | "Candle" | "Home/Decor" | "Other"
+  hamperCategory?: string; // "Perfume" | "Chocolate" | "Candle" | "Home/Decor" | "Jewellery" | "Lingerie" | "Other"
   giftFor?: 'Him' | 'Her' | 'Both'; // audience for Gifts for Him / Gifts for Her collections
 };
 
@@ -85,7 +86,7 @@ async function saveCollection<T>(key: string, file: string, data: T[]): Promise<
 async function ensureProductsFile(): Promise<Product[]> {
   const products = await loadCollection<Product>('products', PRODUCTS_FILE, []);
   if (redis) {
-    const migrated = await redis.get<boolean>('products_csv_catalog_v4');
+    const migrated = await redis.get<boolean>('products_csv_catalog_v5');
     if (!migrated) {
       const fileSeed = readJsonFile<Product[]>(PRODUCTS_FILE) ?? [];
       const seedBySlug = new Map(fileSeed.map((p) => [p.slug, p]));
@@ -93,18 +94,22 @@ async function ensureProductsFile(): Promise<Product[]> {
       const newFromSeed = fileSeed.filter((p) => !existingSlugs.has(p.slug));
       const updatedExisting = products.map((p) => {
         const seedItem = seedBySlug.get(p.slug);
-        if (seedItem && seedItem.imageUrl && JSON.stringify(seedItem.images) !== JSON.stringify(p.images)) {
+        if (!seedItem) return p;
+        const imagesChanged =
+          Boolean(seedItem.imageUrl) && JSON.stringify(seedItem.images) !== JSON.stringify(p.images);
+        const volumeChanged = Boolean(seedItem.volume) && seedItem.volume !== p.volume;
+        if (imagesChanged || volumeChanged) {
           return {
             ...p,
-            imageUrl: seedItem.imageUrl,
-            images: seedItem.images,
+            ...(imagesChanged ? { imageUrl: seedItem.imageUrl, images: seedItem.images } : {}),
+            ...(volumeChanged ? { volume: seedItem.volume } : {}),
           };
         }
         return p;
       });
       const merged = [...updatedExisting, ...newFromSeed];
       await redis.set('products', merged);
-      await redis.set('products_csv_catalog_v4', true);
+      await redis.set('products_csv_catalog_v5', true);
       return merged;
     }
   }

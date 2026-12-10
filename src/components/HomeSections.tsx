@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Product } from '@/lib/db';
+import ProductCatalogGrid from './ProductCatalogGrid';
 
 const CHAPTER_IMAGE = '/new-chapter.jpg';
 
@@ -118,7 +119,8 @@ export function LimitedEditions({ products }: { products: Product[] }) {
             </div>
             <div style={{ marginTop: '1.25rem', fontSize: '0.9rem' }}>{p.name}</div>
             <div style={{ marginTop: '0.3rem', fontSize: '0.8rem', color: 'var(--muted)' }}>
-              Limited edition · {formatPrice(p.price)}
+              {p.volume ? `${p.volume} · ` : 'Limited edition · '}
+              {formatPrice(p.price)}
             </div>
           </Link>
         ))}
@@ -165,7 +167,7 @@ export function ProductSpotlight({ product }: { product?: Product }) {
       </div>
       <div style={{ textAlign: 'center', padding: '2rem 1.5rem' }}>
         <span style={{ fontSize: '0.75rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--muted)' }}>
-          {product.category}
+          {product.category}{product.volume ? ` · ${product.volume}` : ''}
         </span>
         <h2
           style={{
@@ -198,6 +200,109 @@ export function ProductSpotlight({ product }: { product?: Product }) {
         </Link>
       </div>
     </section>
+  );
+}
+
+function EditorialCategoryShowcase({
+  eyebrow,
+  title,
+  description,
+  ctaLabel,
+  ctaHref,
+  products,
+  background = '#F2EFEA',
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
+  products: Product[];
+  background?: string;
+}) {
+  if (products.length === 0) return null;
+
+  return (
+    <section style={{ margin: '5.5rem 0', padding: '4rem 2rem', backgroundColor: background, border: '1px solid var(--line)' }}>
+      <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 2.5rem auto' }}>
+        <span style={{ fontSize: '0.72rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--muted)' }}>
+          {eyebrow}
+        </span>
+        <h2
+          style={{
+            fontFamily: 'var(--font-display)',
+            fontWeight: 400,
+            fontSize: 'clamp(1.9rem, 4vw, 2.9rem)',
+            letterSpacing: '0.05em',
+            margin: '0.7rem 0 0.9rem',
+          }}
+        >
+          {title}
+        </h2>
+        <p style={{ color: 'var(--muted)', fontSize: '0.94rem', lineHeight: 1.75 }}>
+          {description}
+        </p>
+      </div>
+
+      <ProductCatalogGrid products={products.slice(0, 8)} initialView={4} showViewSwitcher={false} />
+
+      <div style={{ textAlign: 'center', marginTop: '2.75rem' }}>
+        <Link
+          href={ctaHref}
+          style={{
+            display: 'inline-block',
+            backgroundColor: '#171412',
+            color: '#F7F4EF',
+            textDecoration: 'none',
+            fontSize: '0.74rem',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+            padding: '1rem 2.5rem',
+          }}
+        >
+          {ctaLabel}
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export function SwarovskiShowcase({ products }: { products: Product[] }) {
+  const items = products.filter(
+    (p) =>
+      p.category.toLowerCase().includes('swarovski') ||
+      p.brand.toLowerCase().includes('swarovski') ||
+      (p.hamperCategory || '').toLowerCase() === 'jewellery'
+  );
+  return (
+    <EditorialCategoryShowcase
+      eyebrow="Crystal Haute Joaillerie"
+      title="Swarovski Jewellery"
+      description="Precision-faceted Solitaire pendants, Millenia tennis bracelets, and cascading crystal silhouettes crafted to pair with fine fragrance."
+      ctaLabel="Explore Swarovski Jewellery"
+      ctaHref="/collections/swarovski-jewellery"
+      products={items}
+    />
+  );
+}
+
+export function VictoriasSecretShowcase({ products }: { products: Product[] }) {
+  const items = products.filter(
+    (p) =>
+      p.category.toLowerCase().includes('lingerie') ||
+      p.brand.toLowerCase().includes('victoria') ||
+      (p.hamperCategory || '').toLowerCase() === 'lingerie'
+  );
+  return (
+    <EditorialCategoryShowcase
+      eyebrow="Silk & Chantilly Atelier"
+      title="Victoria's Secret Lingerie"
+      description="Sculpted Chantilly lace corsets, espresso silk-satin kimono robes, and bias-cut slips curated for intimate keepsakes and bespoke trunks."
+      ctaLabel="Explore Victoria's Secret Lingerie"
+      ctaHref="/collections/victorias-secret-lingerie"
+      products={items}
+      background="#F7F4EF"
+    />
   );
 }
 

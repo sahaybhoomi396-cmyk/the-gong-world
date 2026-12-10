@@ -87,6 +87,8 @@ export default function Footer() {
             <li><Link href="/collections/gifts-for-her" style={{ color: '#A8A29E' }}>Gifts for Her</Link></li>
             <li><Link href="/collections/gifts-for-him" style={{ color: '#A8A29E' }}>Gifts for Him</Link></li>
             <li><Link href="/collections/fragrances" style={{ color: '#A8A29E' }}>Fragrance Extraits</Link></li>
+            <li><Link href="/collections/swarovski-jewellery" style={{ color: '#A8A29E' }}>Swarovski Jewellery</Link></li>
+            <li><Link href="/collections/victorias-secret-lingerie" style={{ color: '#A8A29E' }}>Victoria&apos;s Secret Lingerie</Link></li>
             <li><Link href="/collections/luxury-candles" style={{ color: '#A8A29E' }}>Luxury Candles</Link></li>
             <li><Link href="/collections/apparel" style={{ color: '#A8A29E' }}>Couture Apparel</Link></li>
             <li><Link href="/gifting-edit" style={{ color: '#A8A29E' }}>The Gifting Edit</Link></li>
