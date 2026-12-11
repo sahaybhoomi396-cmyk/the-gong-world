@@ -1,32 +1,33 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import styles from './HeroGrid.module.css';
 
 export default function HeroGrid() {
   return (
     <section className={`${styles.heroGrid} fade-in`}>
-      {/* Left panel */}
-      <div className={styles.panel}>
+      {/* Left panel — Swarovski Jewellery */}
+      <Link href="/collections/swarovski-jewellery" className={styles.panel}>
         <div className={styles.imageContainer}>
           <Image
-            src="/hero/hero-left.png"
-            alt="Guerlain L'Heure Dorée — Organic Forms"
+            src="/hero/hero-swarovski.jpg"
+            alt="Swarovski Open The Wonder — Crystal Jewellery Collection"
             fill
             className={styles.heroImage}
-            style={{ objectPosition: 'center 42%' }}
+            style={{ objectPosition: 'center top' }}
             priority
             unoptimized
           />
         </div>
         <div className={styles.caption}>
-          <h2 className={styles.category}>Organic Forms</h2>
+          <h2 className={styles.category}>Swarovski Crystal</h2>
           <p className={styles.description}>
-            Botanical extraits poured into heavy hand-ground crystal. Delicate, nature-inspired luxury fragrances.
+            Precision-faceted Swarovski necklaces, Millenia bracelets &amp; drop earrings crafted to illuminate fine scents.
           </p>
         </div>
-      </div>
+      </Link>
 
-      {/* Right panel */}
-      <div className={styles.panel}>
+      {/* Right panel — Fragrances */}
+      <Link href="/collections/fragrances" className={styles.panel}>
         <div className={styles.imageContainer}>
           <Image
             src="/hero/hero-right.png"
@@ -44,7 +45,7 @@ export default function HeroGrid() {
             Sculptural perfume bottles &amp; couture silhouettes. Avant-garde artisan scents engineered to endure.
           </p>
         </div>
-      </div>
+      </Link>
     </section>
   );
 }
