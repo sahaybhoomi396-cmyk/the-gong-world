@@ -9,8 +9,8 @@ export default function HeroGrid() {
       <Link href="/collections/swarovski-jewellery" className={styles.panel}>
         <div className={styles.imageContainer}>
           <Image
-            src="/hero/hero-swarovski.jpg"
-            alt="Swarovski Open The Wonder — Crystal Jewellery Collection"
+            src="/hero/hero-swarovski-crystal.jpg"
+            alt="Swarovski Crystal Jewellery Collection"
             fill
             className={styles.heroImage}
             style={{ objectPosition: 'center top' }}
