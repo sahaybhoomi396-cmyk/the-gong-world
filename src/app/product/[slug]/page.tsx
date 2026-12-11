@@ -53,6 +53,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         <div>
           <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.18em', color: 'var(--muted)' }}>
             {product.brand} — {product.category}
+            {product.swarovskiCollection ? ` · ${product.swarovskiCollection}` : ''}
             {product.volume ? ` · ${product.volume}` : ''}
           </span>
 
@@ -69,18 +70,37 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             {product.name}
           </h1>
 
+          {product.isPreOrder && (
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.85rem', fontSize: '0.68rem', letterSpacing: '0.16em', textTransform: 'uppercase' }}>
+              <span style={{ backgroundColor: '#171412', color: '#F7F4EF', padding: '0.3rem 0.65rem' }}>Pre-Order Only</span>
+              {product.discountPercent && (
+                <span style={{ backgroundColor: '#B5432E', color: '#FFFFFF', padding: '0.3rem 0.65rem', fontWeight: 600 }}>
+                  {product.discountPercent}% Off Retail MRP
+                </span>
+              )}
+            </div>
+          )}
+
           <div
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: '1.6rem',
               fontWeight: 400,
-              color: 'var(--muted)', /* Quiet price anchoring */
+              color: 'var(--ink)',
               marginBottom: '2.5rem',
               borderBottom: '1px solid var(--line)',
               paddingBottom: '1.5rem',
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: '0.9rem',
             }}
           >
-            ₹{product.price.toLocaleString('en-IN')}
+            <span>₹{product.price.toLocaleString('en-IN')}</span>
+            {product.mrp && product.mrp > product.price && (
+              <span style={{ fontSize: '1.05rem', color: 'var(--muted)', textDecoration: 'line-through' }}>
+                MRP ₹{product.mrp.toLocaleString('en-IN')}
+              </span>
+            )}
           </div>
 
           <div style={{ marginBottom: '2.5rem', lineHeight: '1.8', color: 'var(--ink)', fontSize: '0.95rem' }}>

@@ -211,7 +211,12 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
           </Link>
         </div>
       ) : (
-        <ProductCatalogGrid products={filteredProducts} initialView={4} />
+        <ProductCatalogGrid
+          products={filteredProducts}
+          initialView={4}
+          enableCollectionFilter={isSwarovski || decodedSlug === 'swarovski'}
+          showPreOrderNotice={isSwarovski || decodedSlug === 'swarovski'}
+        />
       )}
     </main>
   );

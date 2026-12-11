@@ -49,7 +49,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           transition: 'background 0.2s ease',
         }}
       >
-        Add to Bag — ₹{(product.price * quantity).toLocaleString('en-IN')}
+        {product.isPreOrder ? 'Pre-Order Now' : 'Add to Bag'} — ₹{(product.price * quantity).toLocaleString('en-IN')}
       </button>
 
       <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>

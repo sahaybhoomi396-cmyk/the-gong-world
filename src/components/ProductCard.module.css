@@ -16,8 +16,8 @@
 .imageWrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  background-color: #F9F8F6;
+  aspect-ratio: 4 / 5;
+  background-color: #F3EFE8;
   overflow: hidden;
 }
 

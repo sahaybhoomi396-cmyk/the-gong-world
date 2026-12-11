@@ -113,7 +113,7 @@ export function LimitedEditions({ products }: { products: Product[] }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
         {picks.map((p) => (
           <Link key={p.id} href={`/product/${p.slug}`} style={{ textDecoration: 'none', color: 'var(--ink)' }}>
-            <div style={{ aspectRatio: '3 / 4', backgroundColor: '#EFECE6', overflow: 'hidden' }}>
+            <div style={{ aspectRatio: '4 / 5', backgroundColor: '#EFEAE2', overflow: 'hidden' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.imageUrl} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
@@ -161,7 +161,7 @@ export function ProductSpotlight({ product }: { product?: Product }) {
         backgroundColor: '#F2EFEA',
       }}
     >
-      <div style={{ aspectRatio: '1 / 1', overflow: 'hidden' }}>
+      <div style={{ aspectRatio: '4 / 5', overflow: 'hidden', backgroundColor: '#EFEAE2' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={product.imageUrl} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </div>
@@ -211,6 +211,10 @@ function EditorialCategoryShowcase({
   ctaHref,
   products,
   background = '#F2EFEA',
+  enableCollectionFilter = false,
+  showViewSwitcher = false,
+  showPreOrderNotice = false,
+  maxItemsInAllCollection = 8,
 }: {
   eyebrow: string;
   title: string;
@@ -219,12 +223,16 @@ function EditorialCategoryShowcase({
   ctaHref: string;
   products: Product[];
   background?: string;
+  enableCollectionFilter?: boolean;
+  showViewSwitcher?: boolean;
+  showPreOrderNotice?: boolean;
+  maxItemsInAllCollection?: number;
 }) {
   if (products.length === 0) return null;
 
   return (
     <section style={{ margin: '5.5rem 0', padding: '4rem 2rem', backgroundColor: background, border: '1px solid var(--line)' }}>
-      <div style={{ textAlign: 'center', maxWidth: '640px', margin: '0 auto 2.5rem auto' }}>
+      <div style={{ textAlign: 'center', maxWidth: '680px', margin: '0 auto 2.5rem auto' }}>
         <span style={{ fontSize: '0.72rem', letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--muted)' }}>
           {eyebrow}
         </span>
@@ -244,7 +252,14 @@ function EditorialCategoryShowcase({
         </p>
       </div>
 
-      <ProductCatalogGrid products={products.slice(0, 8)} initialView={4} showViewSwitcher={false} />
+      <ProductCatalogGrid
+        products={products}
+        initialView={4}
+        showViewSwitcher={showViewSwitcher}
+        enableCollectionFilter={enableCollectionFilter}
+        showPreOrderNotice={showPreOrderNotice}
+        maxItemsInAllCollection={maxItemsInAllCollection}
+      />
 
       <div style={{ textAlign: 'center', marginTop: '2.75rem' }}>
         <Link
@@ -276,12 +291,16 @@ export function SwarovskiShowcase({ products }: { products: Product[] }) {
   );
   return (
     <EditorialCategoryShowcase
-      eyebrow="Crystal Haute Joaillerie"
+      eyebrow="Crystal Haute Joaillerie · Pre-Order Only"
       title="Swarovski Jewellery"
-      description="Precision-faceted Solitaire pendants, Millenia tennis bracelets, and cascading crystal silhouettes crafted to pair with fine fragrance."
-      ctaLabel="Explore Swarovski Jewellery"
+      description="Explore iconic Swarovski collections — from Ariana Grande x Swarovski & Millenia to Gema, Constella, Matrix & Swan — exclusively by Pre-Order at 20% to 30% below official MRP."
+      ctaLabel={`Explore All ${items.length} Swarovski Pre-Order Pieces`}
       ctaHref="/collections/swarovski-jewellery"
       products={items}
+      enableCollectionFilter={true}
+      showViewSwitcher={true}
+      showPreOrderNotice={true}
+      maxItemsInAllCollection={8}
     />
   );
 }

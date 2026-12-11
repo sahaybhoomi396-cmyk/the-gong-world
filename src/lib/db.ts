@@ -15,6 +15,10 @@ export type Product = {
   stock: number;
   isNew: boolean;
   volume?: string; // e.g., "100 ml", "50 ml", "90 ml"
+  swarovskiCollection?: string; // e.g., "Ariana Grande", "Millenia", "Gema"
+  mrp?: number; // Official retail MRP before Pre-Order discount
+  discountPercent?: number; // 20 | 25 | 30
+  isPreOrder?: boolean; // True for Pre-Order Only pieces
   hamperEligible?: boolean;
   hamperCategory?: string; // "Perfume" | "Chocolate" | "Candle" | "Home/Decor" | "Jewellery" | "Lingerie" | "Other"
   giftFor?: 'Him' | 'Her' | 'Both'; // audience for Gifts for Him / Gifts for Her collections
@@ -86,7 +90,7 @@ async function saveCollection<T>(key: string, file: string, data: T[]): Promise<
 async function ensureProductsFile(): Promise<Product[]> {
   const products = await loadCollection<Product>('products', PRODUCTS_FILE, []);
   if (redis) {
-    const migrated = await redis.get<boolean>('products_csv_catalog_v5');
+    const migrated = await redis.get<boolean>('products_csv_catalog_v6');
     if (!migrated) {
       const fileSeed = readJsonFile<Product[]>(PRODUCTS_FILE) ?? [];
       const seedBySlug = new Map(fileSeed.map((p) => [p.slug, p]));
@@ -95,21 +99,20 @@ async function ensureProductsFile(): Promise<Product[]> {
       const updatedExisting = products.map((p) => {
         const seedItem = seedBySlug.get(p.slug);
         if (!seedItem) return p;
-        const imagesChanged =
-          Boolean(seedItem.imageUrl) && JSON.stringify(seedItem.images) !== JSON.stringify(p.images);
-        const volumeChanged = Boolean(seedItem.volume) && seedItem.volume !== p.volume;
-        if (imagesChanged || volumeChanged) {
-          return {
-            ...p,
-            ...(imagesChanged ? { imageUrl: seedItem.imageUrl, images: seedItem.images } : {}),
-            ...(volumeChanged ? { volume: seedItem.volume } : {}),
-          };
-        }
-        return p;
+        return {
+          ...p,
+          ...(seedItem.imageUrl ? { imageUrl: seedItem.imageUrl, images: seedItem.images } : {}),
+          ...(seedItem.volume ? { volume: seedItem.volume } : {}),
+          ...(seedItem.swarovskiCollection ? { swarovskiCollection: seedItem.swarovskiCollection } : {}),
+          ...(seedItem.mrp !== undefined ? { mrp: seedItem.mrp } : {}),
+          ...(seedItem.discountPercent !== undefined ? { discountPercent: seedItem.discountPercent } : {}),
+          ...(seedItem.isPreOrder !== undefined ? { isPreOrder: seedItem.isPreOrder } : {}),
+          ...(seedItem.isPreOrder ? { price: seedItem.price, name: seedItem.name, description: seedItem.description } : {}),
+        };
       });
       const merged = [...updatedExisting, ...newFromSeed];
       await redis.set('products', merged);
-      await redis.set('products_csv_catalog_v5', true);
+      await redis.set('products_csv_catalog_v6', true);
       return merged;
     }
   }

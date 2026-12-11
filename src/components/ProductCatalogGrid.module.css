@@ -7,6 +7,52 @@
   margin-bottom: 1.5rem;
 }
 
+.preOrderBanner {
+  background-color: #171412;
+  color: #F7F4EF;
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.collectionBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.collectionChip {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.collectionChip:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.collectionChipActive {
+  background: #171412;
+  border-color: #171412;
+  color: #F7F4EF;
+}
+
 .countLabel {
   font-size: 0.72rem;
   letter-spacing: 0.16em;
@@ -54,7 +100,7 @@
   display: grid;
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
-  background-color: #EFEAE2;
+  background-color: #F3EFE8;
 }
 
 .view2 {
@@ -88,15 +134,12 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background-color: #EFEAE2;
-}
-
-.view6 .imageBox {
-  aspect-ratio: 3 / 4;
+  background-color: #F3EFE8;
 }
 
 .img {
   object-fit: cover;
+  object-position: center;
   transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -112,6 +155,19 @@
   color: #F7F4EF;
   font-size: 0.58rem;
   letter-spacing: 0.14em;
+  padding: 3px 7px;
+  text-transform: uppercase;
+}
+
+.discountBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #B5432E;
+  color: #FFFFFF;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   padding: 3px 7px;
   text-transform: uppercase;
 }
@@ -134,31 +190,58 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
+  min-height: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .title {
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
-  line-height: 1.35;
+  line-height: 1.38;
+  min-height: 2.1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .view2 .title {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  min-height: 2.45rem;
 }
 
 .view6 .title {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.05em;
+  min-height: 1.85rem;
 }
 
 .volume {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   color: var(--muted);
   letter-spacing: 0.1em;
+}
+
+.priceRow {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+
+.mrpStrike {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-decoration: line-through;
 }
 
 .price {
@@ -166,7 +249,6 @@
   font-size: 0.82rem;
   font-weight: 500;
   color: var(--ink);
-  margin-top: 0.15rem;
 }
 
 .actions {

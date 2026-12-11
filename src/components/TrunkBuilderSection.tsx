@@ -336,13 +336,32 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
                 <div style={{ padding: '0.85rem 0.75rem 0.45rem 0.75rem', textAlign: 'center' }}>
                   <div style={{ fontSize: '0.6rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--muted)' }}>
                     {item.brand}
+                    {item.swarovskiCollection ? ` · ${item.swarovskiCollection}` : ''}
                     {item.volume ? ` · ${item.volume}` : ''}
                   </div>
-                  <div style={{ fontSize: '0.76rem', fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', marginTop: '0.2rem' }}>
+                  <div
+                    style={{
+                      fontSize: '0.74rem',
+                      fontWeight: 500,
+                      letterSpacing: '0.06em',
+                      textTransform: 'uppercase',
+                      marginTop: '0.2rem',
+                      minHeight: '2.1rem',
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
+                  >
                     {item.name}
                   </div>
-                  <div style={{ fontSize: '0.78rem', marginTop: '0.2rem' }}>
-                    ₹{item.price.toLocaleString('en-IN')}
+                  <div style={{ fontSize: '0.78rem', marginTop: '0.2rem', display: 'flex', justifyContent: 'center', gap: '0.4rem', alignItems: 'baseline' }}>
+                    {item.mrp && item.mrp > item.price && (
+                      <span style={{ textDecoration: 'line-through', color: 'var(--muted)', fontSize: '0.7rem' }}>
+                        ₹{item.mrp.toLocaleString('en-IN')}
+                      </span>
+                    )}
+                    <span>₹{item.price.toLocaleString('en-IN')}</span>
                   </div>
                 </div>
               </Link>

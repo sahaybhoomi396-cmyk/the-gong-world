@@ -28,7 +28,13 @@ export default function ProductCard({ product }: { product: Product }) {
             onError={() => setImgSrc(FALLBACK_IMAGE)}
             unoptimized
           />
-          {product.isNew && <span className={styles.newBadge}>ATELIER EXCLUSIVE</span>}
+          {product.isPreOrder ? (
+            <span className={styles.newBadge}>
+              PRE-ORDER ONLY{product.discountPercent ? ` · ${product.discountPercent}% OFF` : ''}
+            </span>
+          ) : (
+            product.isNew && <span className={styles.newBadge}>ATELIER EXCLUSIVE</span>
+          )}
           {isLowStock && (
             <span className={styles.scarcityBadge}>Only {product.stock} remaining in atelier</span>
           )}
@@ -36,12 +42,19 @@ export default function ProductCard({ product }: { product: Product }) {
 
         <div className={styles.info}>
           <span className={styles.brandCategory}>
-            {product.brand} — {product.category}
+            {product.brand} — {product.swarovskiCollection || product.category}
             {product.volume ? ` · ${product.volume}` : ''}
           </span>
           <div className={styles.namePrice}>
             <span className={styles.name}>{product.name}</span>
-            <span className={styles.price}>₹{product.price.toLocaleString('en-IN')}</span>
+            <span className={styles.price}>
+              {product.mrp && product.mrp > product.price && (
+                <span style={{ textDecoration: 'line-through', opacity: 0.55, marginRight: '0.4rem', fontSize: '0.88em' }}>
+                  ₹{product.mrp.toLocaleString('en-IN')}
+                </span>
+              )}
+              ₹{product.price.toLocaleString('en-IN')}
+            </span>
           </div>
         </div>
       </Link>
@@ -52,7 +65,7 @@ export default function ProductCard({ product }: { product: Product }) {
           style={{ flex: 2 }}
           onClick={() => addToCart(product)}
         >
-          Acquire Creation
+          {product.isPreOrder ? 'Pre-Order' : 'Acquire Creation'}
         </button>
         <button
           type="button"

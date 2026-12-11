@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/lib/db';
@@ -15,16 +15,41 @@ export default function ProductCatalogGrid({
   products,
   initialView = 4,
   showViewSwitcher = true,
+  enableCollectionFilter = false,
+  maxItemsInAllCollection,
+  showPreOrderNotice = false,
   emptyMessage = 'No creations currently available in this selection.',
 }: {
   products: Product[];
   initialView?: GridViewDensity;
   showViewSwitcher?: boolean;
+  enableCollectionFilter?: boolean;
+  maxItemsInAllCollection?: number;
+  showPreOrderNotice?: boolean;
   emptyMessage?: string;
 }) {
   const { addToCart, toggleTrunkItem, isInTrunk } = useCart();
   const [view, setView] = useState<GridViewDensity>(initialView);
+  const [selectedCollection, setSelectedCollection] = useState<string>('All');
   const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
+
+  const collections = useMemo(() => {
+    const names = Array.from(
+      new Set(products.map((p) => p.swarovskiCollection).filter(Boolean) as string[])
+    );
+    return names.length > 0 ? ['All', ...names] : [];
+  }, [products]);
+
+  const displayedProducts = useMemo(() => {
+    const byCollection =
+      selectedCollection === 'All'
+        ? products
+        : products.filter((p) => p.swarovskiCollection === selectedCollection);
+    if (selectedCollection === 'All' && maxItemsInAllCollection && byCollection.length > maxItemsInAllCollection) {
+      return byCollection.slice(0, maxItemsInAllCollection);
+    }
+    return byCollection;
+  }, [products, selectedCollection, maxItemsInAllCollection]);
 
   if (products.length === 0) {
     return (
@@ -41,10 +66,39 @@ export default function ProductCatalogGrid({
 
   return (
     <div>
+      {showPreOrderNotice && (
+        <div className={styles.preOrderBanner}>
+          <span>Swarovski Concierge · Pre-Order Only (Ships Insured in Original Boutique Box)</span>
+          <span>20% – 30% Off Official Retail MRP</span>
+        </div>
+      )}
+
+      {enableCollectionFilter && collections.length > 1 && (
+        <div className={styles.collectionBar} role="group" aria-label="Filter by Swarovski Collection">
+          {collections.map((col) => {
+            const active = selectedCollection === col;
+            return (
+              <button
+                key={col}
+                type="button"
+                onClick={() => setSelectedCollection(col)}
+                className={`${styles.collectionChip} ${active ? styles.collectionChipActive : ''}`}
+              >
+                {col === 'All' ? `All Collections (${products.length})` : col}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {showViewSwitcher && (
         <div className={styles.toolbar}>
           <span className={styles.countLabel}>
-            {products.length} {products.length === 1 ? 'creation' : 'creations'}
+            Showing {displayedProducts.length}
+            {selectedCollection === 'All' && maxItemsInAllCollection && products.length > displayedProducts.length
+              ? ` of ${products.length}`
+              : ''}{' '}
+            {displayedProducts.length === 1 ? 'creation' : 'creations'}
           </span>
 
           <div className={styles.viewSwitcher} role="group" aria-label="Grid view options">
@@ -72,7 +126,7 @@ export default function ProductCatalogGrid({
       )}
 
       <div className={`${styles.grid} ${viewClass}`}>
-        {products.map((product) => {
+        {displayedProducts.map((product) => {
           const inTrunk = isInTrunk(product.id);
           const imgSrc = failedImages[product.id] ? FALLBACK_IMAGE : product.imageUrl || FALLBACK_IMAGE;
 
@@ -88,8 +142,15 @@ export default function ProductCatalogGrid({
                     onError={() => setFailedImages((prev) => ({ ...prev, [product.id]: true }))}
                     unoptimized
                   />
-                  {product.volume && view !== 6 && (
-                    <span className={styles.badge}>{product.volume}</span>
+                  {product.isPreOrder && view !== 6 ? (
+                    <span className={styles.badge}>Pre-Order Only</span>
+                  ) : (
+                    product.volume && view !== 6 && (
+                      <span className={styles.badge}>{product.volume}</span>
+                    )
+                  )}
+                  {product.discountPercent && view !== 6 && (
+                    <span className={styles.discountBadge}>{product.discountPercent}% OFF</span>
                   )}
                 </div>
 
@@ -97,14 +158,22 @@ export default function ProductCatalogGrid({
                   {view !== 6 && (
                     <span className={styles.brandLine}>
                       {product.brand}
+                      {product.swarovskiCollection ? ` · ${product.swarovskiCollection}` : ''}
                       {product.volume ? ` · ${product.volume}` : ''}
                     </span>
                   )}
                   <h3 className={styles.title}>{product.name}</h3>
-                  {view === 6 && product.volume && (
-                    <span className={styles.volume}>{product.volume}</span>
+                  {view === 6 && (product.volume || product.discountPercent) && (
+                    <span className={styles.volume}>
+                      {product.volume ? product.volume : `${product.discountPercent}% OFF MRP`}
+                    </span>
                   )}
-                  <div className={styles.price}>₹{product.price.toLocaleString('en-IN')}</div>
+                  <div className={styles.priceRow}>
+                    {product.mrp && product.mrp > product.price && (
+                      <span className={styles.mrpStrike}>₹{product.mrp.toLocaleString('en-IN')}</span>
+                    )}
+                    <span className={styles.price}>₹{product.price.toLocaleString('en-IN')}</span>
+                  </div>
                 </div>
               </Link>
 
@@ -114,8 +183,8 @@ export default function ProductCatalogGrid({
                     type="button"
                     className={styles.quickPlusBtn}
                     onClick={() => addToCart(product)}
-                    title="Add to Bag"
-                    aria-label={`Add ${product.name} to bag`}
+                    title={product.isPreOrder ? 'Pre-Order' : 'Add to Bag'}
+                    aria-label={`${product.isPreOrder ? 'Pre-Order' : 'Add'} ${product.name}`}
                   >
                     +
                   </button>
@@ -135,7 +204,7 @@ export default function ProductCatalogGrid({
                     className={styles.bagBtn}
                     onClick={() => addToCart(product)}
                   >
-                    Add to Bag
+                    {product.isPreOrder ? 'Pre-Order' : 'Add to Bag'}
                   </button>
                   <button
                     type="button"
