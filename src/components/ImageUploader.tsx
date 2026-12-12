@@ -14,7 +14,6 @@ const PRESET_IMAGES = [
   { label: 'Obsidian Perfume Flacon', url: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1000&auto=format&fit=crop' },
   { label: 'Silk Kimono Coat Flatlay', url: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop' },
   { label: 'Sculpted Linen Trousers', url: 'https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?q=80&w=1000&auto=format&fit=crop' },
-  { label: 'Bronze Gong Candle', url: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?q=80&w=1000&auto=format&fit=crop' },
 ];
 
 export default function ImageUploader({ imageUrl, onImageChange }: ImageUploaderProps) {

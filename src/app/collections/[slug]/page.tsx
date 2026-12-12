@@ -109,7 +109,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
     { label: 'Unisex', href: '/collections/unisex', key: 'unisex' },
     { label: 'Swarovski Jewellery', href: '/collections/swarovski-jewellery', key: 'swarovski-jewellery' },
     { label: "Victoria's Secret Lingerie", href: '/collections/victorias-secret-lingerie', key: 'victorias-secret-lingerie' },
-    { label: 'Luxury Candles', href: '/collections/luxury-candles', key: 'luxury-candles' },
+    { label: 'Apparel', href: '/collections/apparel', key: 'apparel' },
   ];
 
   return (

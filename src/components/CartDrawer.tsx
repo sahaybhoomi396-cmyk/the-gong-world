@@ -37,7 +37,7 @@ export default function CartDrawer() {
           width: '100%',
           maxWidth: '480px',
           height: '100%',
-          backgroundColor: '#F7F4EF',
+          backgroundColor: 'var(--bg)',
           borderLeft: '1px solid var(--line)',
           display: 'flex',
           flexDirection: 'column',
@@ -115,7 +115,7 @@ export default function CartDrawer() {
                           position: 'relative',
                           width: '80px',
                           height: '100px',
-                          backgroundColor: '#FFFFFF',
+                          backgroundColor: 'var(--photo-frame)',
                           border: '1px solid var(--line)',
                           flexShrink: 0,
                         }}
@@ -180,7 +180,7 @@ export default function CartDrawer() {
 
                     {/* Expandable Breakdown Accordion */}
                     {isExpanded && (
-                      <div style={{ marginTop: '1rem', backgroundColor: '#FFFFFF', border: '1px solid var(--line)', padding: '1rem', fontSize: '0.8rem' }}>
+                      <div style={{ marginTop: '1rem', backgroundColor: 'var(--surface)', border: '1px solid var(--line)', padding: '1rem', fontSize: '0.8rem' }}>
                         <div style={{ fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: '0.5rem' }}>
                           Selected Trunk Contents:
                         </div>
@@ -221,7 +221,7 @@ export default function CartDrawer() {
                       position: 'relative',
                       width: '80px',
                       height: '100px',
-                      backgroundColor: '#FFFFFF',
+                      backgroundColor: 'var(--photo-frame)',
                       border: '1px solid var(--line)',
                       flexShrink: 0,
                     }}
@@ -230,7 +230,11 @@ export default function CartDrawer() {
                       src={product.imageUrl}
                       alt={product.name}
                       fill
-                      style={{ objectFit: 'cover' }}
+                      style={{
+                        objectFit: product.imageUrl.includes('asset.swarovski.com') ? 'contain' : 'cover',
+                        padding: product.imageUrl.includes('asset.swarovski.com') ? '0.35rem' : undefined,
+                      }}
+                      referrerPolicy="no-referrer"
                       unoptimized
                     />
                   </div>
@@ -258,17 +262,17 @@ export default function CartDrawer() {
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
                       {/* Quantity Controls */}
-                      <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--line)', backgroundColor: '#FFFFFF' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--line)', backgroundColor: 'var(--surface)' }}>
                         <button
                           onClick={() => updateQuantity(product.id, quantity - 1)}
-                          style={{ border: 'none', background: 'none', padding: '0.2rem 0.6rem', cursor: 'pointer', fontSize: '0.9rem' }}
+                          style={{ border: 'none', background: 'none', padding: '0.2rem 0.6rem', cursor: 'pointer', fontSize: '0.9rem', color: 'var(--ink)' }}
                         >
                           -
                         </button>
-                        <span style={{ padding: '0 0.5rem', fontSize: '0.8rem', fontFamily: 'monospace' }}>{quantity}</span>
+                        <span style={{ padding: '0 0.5rem', fontSize: '0.8rem', fontFamily: 'monospace', color: 'var(--ink)' }}>{quantity}</span>
                         <button
                           onClick={() => updateQuantity(product.id, quantity + 1)}
-                          style={{ border: 'none', background: 'none', padding: '0.2rem 0.6rem', cursor: 'pointer', fontSize: '0.9rem' }}
+                          style={{ border: 'none', background: 'none', padding: '0.2rem 0.6rem', cursor: 'pointer', fontSize: '0.9rem', color: 'var(--ink)' }}
                         >
                           +
                         </button>
@@ -342,8 +346,8 @@ export default function CartDrawer() {
                   display: 'block',
                   width: '100%',
                   padding: '0.9rem 0',
-                  backgroundColor: '#171412',
-                  color: '#F7F4EF',
+                  backgroundColor: 'var(--btn-bg)',
+                  color: 'var(--btn-ink)',
                   textAlign: 'center',
                   fontSize: '0.75rem',
                   fontWeight: 600,

@@ -48,7 +48,7 @@ export default async function Home() {
             { label: 'Unisex · Shared Extraits', href: '/collections/unisex', img: '/collections/unisex.png' },
           ].map((tile) => (
             <Link key={tile.href} href={tile.href} style={{ textDecoration: 'none', color: 'var(--ink)', textAlign: 'center' }}>
-              <div style={{ position: 'relative', aspectRatio: '4 / 5', backgroundColor: '#E9E4DB', overflow: 'hidden' }}>
+              <div style={{ position: 'relative', aspectRatio: '4 / 5', backgroundColor: 'var(--tile-bg)', overflow: 'hidden' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={tile.img} alt={tile.label} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
@@ -104,8 +104,8 @@ export default async function Home() {
               href="/collections/fragrances"
               style={{
                 display: 'inline-block',
-                backgroundColor: '#171412',
-                color: '#F7F4EF',
+                backgroundColor: 'var(--btn-bg)',
+                color: 'var(--btn-ink)',
                 textDecoration: 'none',
                 fontSize: '0.75rem',
                 letterSpacing: '0.2em',

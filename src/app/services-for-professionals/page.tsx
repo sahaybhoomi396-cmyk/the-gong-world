@@ -43,7 +43,7 @@ const SPACES = [
     eyebrow: 'Outdoors & Courtyards',
     title: 'Effortless Open-Air Diffusion',
     body: 'Multi-wick statement vessels and concentrated botanical blends carry the olfactory presence required for garden terraces, heritage courtyards, and private sunset gatherings.',
-    image: '/new-chapter.jpg',
+    image: '/professionals/courtyard-candles.jpg',
     alt: 'Candlelit terrace courtyard floral arch',
   },
   {
@@ -201,7 +201,7 @@ export default function ServicesForProfessionalsPage() {
           style={{
             marginTop: '6.5rem',
             padding: '4.5rem 2.5rem',
-            backgroundColor: '#FFFFFF',
+            backgroundColor: 'var(--surface)',
             border: '1px solid var(--line)',
             textAlign: 'center',
           }}
@@ -231,8 +231,8 @@ export default function ServicesForProfessionalsPage() {
               rel="noopener noreferrer"
               style={{
                 display: 'inline-block',
-                backgroundColor: '#171412',
-                color: '#F7F4EF',
+                backgroundColor: 'var(--btn-bg)',
+                color: 'var(--btn-ink)',
                 textDecoration: 'none',
                 fontSize: '0.75rem',
                 letterSpacing: '0.2em',

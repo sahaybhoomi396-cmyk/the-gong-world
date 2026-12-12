@@ -43,7 +43,7 @@ export default function CorporateGifts() {
         </h2>
         <p style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: 1.8, marginTop: '1.5rem' }}>
           Thank your clients, teams and partners with gifts from The Gong World, crafted from our
-          fragrances, candles and bespoke gift trunks. An exclusive service with a range of delivery
+          fragrances, crystal jewellery and bespoke gift trunks. An exclusive service with a range of delivery
           and personalisation options.
         </p>
         <p style={{ color: 'var(--ink)', fontSize: '0.95rem', marginTop: '1.5rem' }}>

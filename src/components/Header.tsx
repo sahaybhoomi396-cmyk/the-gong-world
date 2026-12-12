@@ -29,6 +29,27 @@ export default function Header() {
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
   const [brands, setBrands] = useState<string[]>(DEFAULT_BRANDS);
   const [showBanner, setShowBanner] = useState(true);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+
+  useEffect(() => {
+    const current = document.documentElement.getAttribute('data-theme');
+    if (current === 'dark') setTheme('dark');
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    if (next === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try {
+      localStorage.setItem('gong_world_theme', next);
+    } catch {
+      // ignore storage failure
+    }
+  };
 
   useEffect(() => {
     if (!menuOpen) {
@@ -68,16 +89,6 @@ export default function Header() {
         label: b,
         href: `/collections/${b.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
       })),
-    },
-    {
-      id: 'candles',
-      label: 'LUXURY CANDLES',
-      children: [
-        { label: 'All Luxury Candles', href: '/collections/luxury-candles' },
-        { label: 'Rose Gold Crest Candle', href: '/product/rose-gold-crest-scented-candle' },
-        { label: 'Amber Palm Candle', href: '/product/amber-palm-scented-candle' },
-        { label: 'Velvet Oud Candle', href: '/product/velvet-oud-scented-candle' },
-      ],
     },
     {
       id: 'perfumes',
@@ -202,13 +213,14 @@ export default function Header() {
         <header
           className="trudon-header"
           style={{
-            backgroundColor: '#FFFFFF',
+            backgroundColor: 'var(--surface)',
             borderBottom: '1px solid var(--line)',
             padding: '1.25rem 2.5rem',
             display: 'grid',
             gridTemplateColumns: '1fr auto 1fr',
             alignItems: 'center',
             gap: '1rem',
+            transition: 'background-color 0.25s ease',
           }}
         >
           {/* Left: Minimal Menu Trigger */}
@@ -280,8 +292,47 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* Right: Quiet Utility Icons + Locale */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '1.35rem' }}>
+          {/* Right: Quiet Utility Icons + Dark Mode Toggle + Locale */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '1.15rem' }}>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              style={{
+                background: 'none',
+                border: '1px solid var(--line)',
+                cursor: 'pointer',
+                padding: '0.28rem 0.55rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                color: 'var(--ink)',
+                fontSize: '0.62rem',
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+              }}
+            >
+              {theme === 'dark' ? (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.5">
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                  <line x1="1" y1="12" x2="3" y2="12" />
+                  <line x1="21" y1="12" x2="23" y2="12" />
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" strokeWidth="1.5">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              )}
+              <span className="header-menu-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -343,8 +394,8 @@ export default function Header() {
                   right: '-8px',
                   fontSize: '0.6rem',
                   fontWeight: 600,
-                  backgroundColor: 'var(--ink)',
-                  color: '#FFFFFF',
+                  backgroundColor: 'var(--btn-bg)',
+                  color: 'var(--btn-ink)',
                   minWidth: '16px',
                   height: '16px',
                   display: 'flex',
@@ -382,7 +433,7 @@ export default function Header() {
             position: 'fixed',
             inset: 0,
             zIndex: 130,
-            backgroundColor: 'rgba(23, 20, 18, 0.35)',
+            backgroundColor: 'rgba(10, 9, 8, 0.55)',
             backdropFilter: 'blur(3px)',
             display: 'flex',
           }}
@@ -393,7 +444,7 @@ export default function Header() {
               width: '100%',
               maxWidth: '370px',
               height: '100%',
-              backgroundColor: '#FFFFFF',
+              backgroundColor: 'var(--surface)',
               borderRight: '1px solid var(--line)',
               padding: '2.25rem 2.5rem',
               overflowY: 'auto',
@@ -414,7 +465,7 @@ export default function Header() {
                     width: '32px',
                     height: '32px',
                     border: '1px solid var(--line)',
-                    backgroundColor: '#FFFFFF',
+                    backgroundColor: 'var(--surface)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',

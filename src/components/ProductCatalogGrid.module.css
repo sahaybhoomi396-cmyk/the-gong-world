@@ -8,8 +8,8 @@
 }
 
 .preOrderBanner {
-  background-color: #171412;
-  color: #F7F4EF;
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
   padding: 0.75rem 1.25rem;
   margin-bottom: 1.25rem;
   display: flex;
@@ -31,7 +31,7 @@
 }
 
 .collectionChip {
-  background: #FFFFFF;
+  background: var(--surface);
   border: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.68rem;
@@ -48,9 +48,9 @@
 }
 
 .collectionChipActive {
-  background: #171412;
-  border-color: #171412;
-  color: #F7F4EF;
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-ink);
 }
 
 .countLabel {
@@ -100,7 +100,7 @@
   display: grid;
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
-  background-color: #F3EFE8;
+  background-color: var(--cell-bg);
 }
 
 .view2 {
@@ -119,14 +119,14 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: #F3EFE8;
+  background-color: var(--cell-bg);
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   transition: background-color 0.25s ease;
 }
 
 .cell:hover {
-  background-color: #EDE7DC;
+  background-color: var(--cell-hover);
 }
 
 .imageBox {
@@ -134,7 +134,7 @@
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background-color: #F3EFE8;
+  background-color: var(--photo-frame);
 }
 
 .img {
@@ -277,20 +277,20 @@
 }
 
 .bagBtn:hover {
-  background: #171412;
-  color: #F7F4EF;
-  border-color: #171412;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: var(--btn-bg);
 }
 
 .trunkBtn:hover {
-  border-color: #171412;
-  background: rgba(23, 20, 18, 0.05);
+  border-color: var(--ink);
+  background: rgba(167, 138, 88, 0.12);
 }
 
 .trunkBtnActive {
-  background: #171412;
-  color: #F7F4EF;
-  border-color: #171412;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: var(--btn-bg);
 }
 
 .quickPlusBtn {
@@ -315,9 +315,9 @@
 }
 
 .quickTrunkPillActive {
-  background: #171412;
-  color: #F7F4EF;
-  border-color: #171412;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  border-color: var(--btn-bg);
 }
 
 @media (max-width: 1024px) {

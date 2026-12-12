@@ -16,17 +16,17 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         <span style={{ fontSize: '0.75rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--muted)' }}>
           Quantity
         </span>
-        <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--line)', backgroundColor: '#FFFFFF' }}>
+        <div style={{ display: 'flex', alignItems: 'center', border: '1px solid var(--line)', backgroundColor: 'var(--surface)' }}>
           <button
             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-            style={{ border: 'none', background: 'none', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '1rem' }}
+            style={{ border: 'none', background: 'none', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '1rem', color: 'var(--ink)' }}
           >
             -
           </button>
-          <span style={{ padding: '0 0.75rem', fontFamily: 'monospace', fontSize: '0.95rem' }}>{quantity}</span>
+          <span style={{ padding: '0 0.75rem', fontFamily: 'monospace', fontSize: '0.95rem', color: 'var(--ink)' }}>{quantity}</span>
           <button
             onClick={() => setQuantity((q) => q + 1)}
-            style={{ border: 'none', background: 'none', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '1rem' }}
+            style={{ border: 'none', background: 'none', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '1rem', color: 'var(--ink)' }}
           >
             +
           </button>
@@ -38,8 +38,8 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         style={{
           width: '100%',
           padding: '1.1rem',
-          backgroundColor: '#171412',
-          color: '#F7F4EF',
+          backgroundColor: 'var(--btn-bg)',
+          color: 'var(--btn-ink)',
           border: 'none',
           fontSize: '0.8rem',
           fontWeight: 600,
@@ -59,8 +59,8 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           style={{
             flex: 1,
             padding: '1rem',
-            backgroundColor: inTrunk ? '#171412' : '#FFFFFF',
-            color: inTrunk ? '#F7F4EF' : 'var(--ink)',
+            backgroundColor: inTrunk ? 'var(--btn-bg)' : 'var(--surface)',
+            color: inTrunk ? 'var(--btn-ink)' : 'var(--ink)',
             border: '1px solid var(--ink)',
             fontSize: '0.75rem',
             fontWeight: 600,

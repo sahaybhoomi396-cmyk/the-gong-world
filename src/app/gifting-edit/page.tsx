@@ -48,8 +48,7 @@ export default function GiftingEditPage() {
               p.category === 'Fragrances' ||
               p.category === 'Swarovski Jewellery' ||
               p.category === "Victoria's Secret Lingerie" ||
-              p.category === 'Home & Object' ||
-              p.category === 'Luxury Candles'
+              p.category === 'Home & Object'
           )
         );
       } catch {
@@ -85,8 +84,6 @@ export default function GiftingEditPage() {
     if (activeCategory === 'Lingerie')
       return p.hamperCategory === 'Lingerie' || p.category.toLowerCase().includes('lingerie') || p.brand.toLowerCase().includes('victoria');
     if (activeCategory === 'Chocolate') return p.hamperCategory === 'Chocolate' || p.category === 'Hampers';
-    if (activeCategory === 'Candle')
-      return p.hamperCategory === 'Candle' || p.category === 'Home & Object' || p.category === 'Luxury Candles';
     if (activeCategory === 'Home/Decor') return p.hamperCategory === 'Home/Decor';
     return true;
   });
@@ -163,7 +160,7 @@ export default function GiftingEditPage() {
           THE GIFTING EDIT
         </h1>
         <p style={{ color: 'var(--muted)', fontSize: '0.95rem', lineHeight: '1.7' }}>
-          Curate a bespoke wedding trunk or celebratory gift box. Select an artisanal keepsake trunk, fill it with extraits, chocolates &amp; candles, and personalize a wax-sealed card.
+          Curate a bespoke wedding trunk or celebratory gift box. Select an artisanal keepsake trunk, fill it with extraits, crystal jewellery, silk pieces &amp; artisanal chocolates, and personalize a wax-sealed card.
         </p>
 
         {/* Aetherlynx x Aditya Birla Capital Partnership Banner */}
@@ -413,7 +410,7 @@ export default function GiftingEditPage() {
 
           {/* Category Tabs */}
           <div style={{ display: 'flex', gap: '1.75rem', flexWrap: 'wrap', marginBottom: '3rem', borderBottom: '1px solid var(--line)', paddingBottom: '1rem', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
-            {['All', 'Perfume', 'Jewellery', 'Lingerie', 'Chocolate', 'Candle', 'Home/Decor'].map((cat) => (
+            {['All', 'Perfume', 'Jewellery', 'Lingerie', 'Chocolate', 'Home/Decor'].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
@@ -438,9 +435,7 @@ export default function GiftingEditPage() {
                         ? "Victoria's Secret Lingerie"
                         : cat === 'Chocolate'
                           ? 'Artisanal Chocolates'
-                          : cat === 'Candle'
-                            ? 'Candles & Incense'
-                            : 'Decor & Objects'}
+                          : 'Decor & Objects'}
               </button>
             ))}
           </div>
@@ -450,10 +445,20 @@ export default function GiftingEditPage() {
             {filteredProducts.map((product) => {
               const isAdded = selectedItems.some((item) => item.id === product.id);
               return (
-                <div key={product.id} style={{ border: '1px solid var(--line)', backgroundColor: '#FFFFFF', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <div key={product.id} style={{ border: '1px solid var(--line)', backgroundColor: 'var(--surface)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
-                    <div style={{ position: 'relative', width: '100%', aspectRatio: '3 / 4', backgroundColor: '#F9F8F6' }}>
-                      <Image src={product.imageUrl} alt={product.name} fill style={{ objectFit: 'cover' }} unoptimized />
+                    <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', backgroundColor: 'var(--photo-frame)' }}>
+                      <Image
+                        src={product.imageUrl}
+                        alt={product.name}
+                        fill
+                        style={{
+                          objectFit: product.imageUrl.includes('asset.swarovski.com') ? 'contain' : 'cover',
+                          padding: product.imageUrl.includes('asset.swarovski.com') ? '0.75rem' : undefined,
+                        }}
+                        referrerPolicy="no-referrer"
+                        unoptimized
+                      />
                       {isAdded && (
                         <span style={{ position: 'absolute', top: '12px', right: '12px', backgroundColor: '#B5432E', color: '#FFFFFF', fontSize: '0.6rem', padding: '4px 8px', fontWeight: 600, letterSpacing: '0.1em' }}>
                           ADDED TO TRUNK

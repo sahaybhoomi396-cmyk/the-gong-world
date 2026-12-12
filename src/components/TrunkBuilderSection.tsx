@@ -73,7 +73,7 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
       style={{
         margin: '5.5rem 0',
         padding: '3.5rem 2rem',
-        backgroundColor: '#EFEAE2',
+        backgroundColor: 'var(--surface-alt)',
         border: '1px solid var(--line)',
       }}
     >
@@ -116,8 +116,8 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
               type="button"
               onClick={() => setSelectedTrunkSlug(option.slug)}
               style={{
-                backgroundColor: active ? '#171412' : '#F7F4EF',
-                color: active ? '#F7F4EF' : 'var(--ink)',
+                backgroundColor: active ? 'var(--btn-bg)' : 'var(--bg)',
+                color: active ? 'var(--btn-ink)' : 'var(--ink)',
                 border: 'none',
                 padding: '1.5rem 1.25rem',
                 textAlign: 'left',
@@ -152,7 +152,7 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
       {/* Live Trunk Tray */}
       <div
         style={{
-          backgroundColor: '#FFFFFF',
+          backgroundColor: 'var(--surface)',
           border: '1px solid var(--line)',
           padding: '1.5rem',
           marginBottom: '2.5rem',
@@ -202,8 +202,8 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
               href="/gifting-edit"
               style={{
                 display: 'inline-block',
-                backgroundColor: '#171412',
-                color: '#F7F4EF',
+                backgroundColor: 'var(--btn-bg)',
+                color: 'var(--btn-ink)',
                 textDecoration: 'none',
                 fontSize: '0.72rem',
                 letterSpacing: '0.18em',
@@ -230,12 +230,19 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
                   alignItems: 'center',
                   gap: '0.65rem',
                   border: '1px solid var(--line)',
-                  backgroundColor: '#F7F4EF',
+                  backgroundColor: 'var(--bg)',
                   padding: '0.45rem 0.65rem 0.45rem 0.45rem',
                 }}
               >
-                <div style={{ position: 'relative', width: '36px', height: '44px', flexShrink: 0, backgroundColor: '#EFEAE2' }}>
-                  <Image src={item.imageUrl} alt={item.name} fill style={{ objectFit: 'cover' }} unoptimized />
+                <div style={{ position: 'relative', width: '36px', height: '44px', flexShrink: 0, backgroundColor: 'var(--photo-frame)' }}>
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.name}
+                    fill
+                    style={{ objectFit: item.imageUrl.includes('asset.swarovski.com') ? 'contain' : 'cover' }}
+                    referrerPolicy="no-referrer"
+                    unoptimized
+                  />
                 </div>
                 <div>
                   <div style={{ fontSize: '0.74rem', fontWeight: 500, color: 'var(--ink)' }}>
@@ -321,7 +328,7 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
             <div
               key={item.id}
               style={{
-                backgroundColor: '#F7F4EF',
+                backgroundColor: 'var(--cell-bg)',
                 borderRight: '1px solid var(--line)',
                 borderBottom: '1px solid var(--line)',
                 display: 'flex',
@@ -330,7 +337,7 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
               }}
             >
               <Link href={`/product/${item.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', backgroundColor: '#F3EFE8' }}>
+                <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', backgroundColor: 'var(--photo-frame)' }}>
                   <Image
                     src={item.imageUrl}
                     alt={item.name}
@@ -383,8 +390,8 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
                     width: '100%',
                     padding: '0.55rem',
                     border: '1px solid var(--ink)',
-                    backgroundColor: added ? '#171412' : 'transparent',
-                    color: added ? '#F7F4EF' : 'var(--ink)',
+                    backgroundColor: added ? 'var(--btn-bg)' : 'transparent',
+                    color: added ? 'var(--btn-ink)' : 'var(--ink)',
                     fontSize: '0.64rem',
                     letterSpacing: '0.14em',
                     textTransform: 'uppercase',

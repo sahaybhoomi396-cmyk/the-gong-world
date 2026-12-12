@@ -78,8 +78,8 @@ export default function ProductCard({ product }: { product: Product }) {
           className={styles.addBtn}
           style={{
             flex: 1,
-            backgroundColor: inTrunk ? '#171412' : 'transparent',
-            color: inTrunk ? '#F7F4EF' : 'var(--ink)',
+            backgroundColor: inTrunk ? 'var(--btn-bg)' : 'transparent',
+            color: inTrunk ? 'var(--btn-ink)' : 'var(--ink)',
             border: '1px solid var(--ink)',
           }}
           onClick={() => toggleTrunkItem(product)}

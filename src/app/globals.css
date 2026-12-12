@@ -1,11 +1,37 @@
 :root {
   --bg: #F7F4EF;
+  --surface: #FFFFFF;
+  --surface-alt: #F2EFEA;
+  --cell-bg: #F3EFE8;
+  --cell-hover: #EDE7DC;
+  --photo-frame: #F3EFE8;
+  --tile-bg: #E9E4DB;
   --ink: #171412;
+  --btn-bg: #171412;
+  --btn-ink: #F7F4EF;
   --muted: #8A8279;
   --line: rgba(23,20,18,0.12);
   --accent: #B5432E;
+  --gold: #A78A58;
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-theme="dark"] {
+  --bg: #0E0D0C;
+  --surface: #161412;
+  --surface-alt: #1D1A17;
+  --cell-bg: #181513;
+  --cell-hover: #221E1A;
+  --photo-frame: #F3EFE8;
+  --tile-bg: #1D1A17;
+  --ink: #F3EEE6;
+  --btn-bg: #F3EEE6;
+  --btn-ink: #110F0E;
+  --muted: #A99F92;
+  --line: rgba(243,238,230,0.14);
+  --accent: #D6674F;
+  --gold: #C4A46D;
 }
 
 /* Reset */
@@ -25,6 +51,7 @@ html, body {
   line-height: 1.6;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -134,8 +161,8 @@ a {
 /* Editorial Banner */
 .editorial-banner {
   margin-top: 6rem;
-  background: #171412;
-  color: #F7F4EF;
+  background: var(--surface-alt);
+  color: var(--ink);
   padding: 4.5rem 3.5rem;
   display: flex;
   justify-content: space-between;
@@ -146,7 +173,7 @@ a {
 }
 
 .editorial-tag {
-  color: #D97706;
+  color: var(--gold);
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -160,7 +187,7 @@ a {
 }
 
 .editorial-desc {
-  color: #A8A29E;
+  color: var(--muted);
   font-size: 0.95rem;
   margin-top: 1rem;
   max-width: 580px;
@@ -169,8 +196,8 @@ a {
 
 .editorial-btn {
   padding: 1.1rem 2.25rem;
-  background: #F7F4EF;
-  color: #171412;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
   border: none;
   font-size: 0.75rem;
   font-weight: 600;
@@ -183,6 +210,27 @@ a {
 .editorial-btn:hover {
   background: #D97706;
   color: #ffffff;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+html[data-theme="dark"] main [style*="background-color: #FFFFFF"],
+html[data-theme="dark"] main [style*="background-color: rgb(255, 255, 255)"],
+html[data-theme="dark"] main [style*="backgroundColor: '#FFFFFF'"] {
+  background-color: var(--surface) !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme="dark"] main [style*="background-color: #F7F4EF"],
+html[data-theme="dark"] main [style*="background-color: rgb(247, 244, 239)"] {
+  background-color: var(--surface-alt) !important;
+  color: var(--ink) !important;
 }
 
 /* Mobile Responsiveness */

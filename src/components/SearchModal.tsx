@@ -18,7 +18,6 @@ const QUICK_LINKS = [
   { label: 'Fragrances', href: '/collections/fragrances' },
   { label: 'Swarovski Jewellery', href: '/collections/swarovski-jewellery' },
   { label: "Victoria's Secret Lingerie", href: '/collections/victorias-secret-lingerie' },
-  { label: 'Luxury Candles', href: '/collections/luxury-candles' },
   { label: 'Apparel', href: '/collections/apparel' },
   { label: 'The Gifting Edit', href: '/gifting-edit' },
 ];
@@ -86,7 +85,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
-          backgroundColor: '#F7F4EF',
+          backgroundColor: 'var(--bg)',
           borderBottom: '1px solid var(--line)',
           padding: '2.5rem 1.5rem 3rem 1.5rem',
           maxHeight: '85vh',
@@ -114,7 +113,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search fragrances, apparel, men, women, unisex, brands..."
+              placeholder="Search fragrances, Swarovski jewellery, Victoria's Secret lingerie..."
               aria-label="Search creations"
               style={{
                 flex: 1,
@@ -185,7 +184,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     style={{
                       padding: '0.6rem 1.1rem',
                       border: '1px solid var(--line)',
-                      backgroundColor: '#FFFFFF',
+                      backgroundColor: 'var(--surface)',
                       color: 'var(--ink)',
                       textDecoration: 'none',
                       fontSize: '0.72rem',
@@ -219,7 +218,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
               {!loading && matches.length === 0 ? (
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: 'var(--muted)', margin: '2rem 0' }}>
-                  No creations match &ldquo;{query}&rdquo;. Try searching for a brand, fragrance, men, women, or unisex.
+                  No creations match &ldquo;{query}&rdquo;. Try searching for a brand, fragrance, Swarovski, or lingerie.
                 </p>
               ) : (
                 <div
@@ -237,23 +236,30 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       style={{
                         textDecoration: 'none',
                         color: 'var(--ink)',
-                        backgroundColor: '#FFFFFF',
+                        backgroundColor: 'var(--surface)',
                         border: '1px solid var(--line)',
                         display: 'flex',
                         flexDirection: 'column',
                       }}
                     >
-                      <div style={{ aspectRatio: '4 / 5', backgroundColor: '#EFECE6', overflow: 'hidden' }}>
+                      <div style={{ aspectRatio: '4 / 5', backgroundColor: 'var(--photo-frame)', overflow: 'hidden' }}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={product.imageUrl}
                           alt={product.name}
-                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                          referrerPolicy="no-referrer"
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: product.imageUrl.includes('asset.swarovski.com') ? 'contain' : 'cover',
+                            padding: product.imageUrl.includes('asset.swarovski.com') ? '0.65rem' : undefined,
+                          }}
                         />
                       </div>
                       <div style={{ padding: '0.85rem' }}>
                         <div style={{ fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)' }}>
                           {product.brand}
+                          {product.volume ? ` · ${product.volume}` : ''}
                         </div>
                         <div style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', marginTop: '0.25rem' }}>
                           {product.name}

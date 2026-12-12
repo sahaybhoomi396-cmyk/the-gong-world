@@ -1,59 +1,5 @@
 [
   {
-    "id": 9,
-    "slug": "rose-gold-crest-scented-candle",
-    "name": "Rose Gold Crest Scented Candle",
-    "category": "Luxury Candles",
-    "price": 3450,
-    "brand": "The Gong World",
-    "description": "Signature hand-poured botanical soy wax in a blush-rose glass vessel lined with hammered gold leaf and finished with our embossed palm-and-leopard brass crest. Notes of damask rose, warm amber, and white cedar.",
-    "imageUrl": "/candles/rose-gold-crest.jpg",
-    "images": [
-      "/candles/rose-gold-crest.jpg"
-    ],
-    "stock": 14,
-    "isNew": true,
-    "hamperEligible": true,
-    "hamperCategory": "Candle",
-    "giftFor": "Both"
-  },
-  {
-    "id": 10,
-    "slug": "amber-palm-scented-candle",
-    "name": "Amber Palm Scented Candle",
-    "category": "Luxury Candles",
-    "price": 3450,
-    "brand": "The Gong World",
-    "description": "Warm golden amber, smoked fig leaf, and spiced cardamom hand-poured into a heavy collector glass vessel. Presented in our signature cream-and-gold gift box.",
-    "imageUrl": "/candles/amber-palm-crest.jpg",
-    "images": [
-      "/candles/amber-palm-crest.jpg"
-    ],
-    "stock": 12,
-    "isNew": true,
-    "hamperEligible": true,
-    "hamperCategory": "Candle",
-    "giftFor": "Both"
-  },
-  {
-    "id": 11,
-    "slug": "velvet-oud-scented-candle",
-    "name": "Velvet Oud Scented Candle",
-    "category": "Luxury Candles",
-    "price": 3450,
-    "brand": "The Gong World",
-    "description": "Resonant dark oud wood softened with vanilla bean, roasted tonka, and incense smoke. Long-burning artisanal wax crafted for intimate evening ambiance.",
-    "imageUrl": "/candles/velvet-oud-crest.jpg",
-    "images": [
-      "/candles/velvet-oud-crest.jpg"
-    ],
-    "stock": 10,
-    "isNew": true,
-    "hamperEligible": true,
-    "hamperCategory": "Candle",
-    "giftFor": "Him"
-  },
-  {
     "id": 1,
     "slug": "santal-imperial-extrait",
     "name": "Santal Impérial Extrait",
@@ -163,24 +109,6 @@
     "isNew": true,
     "hamperEligible": true,
     "hamperCategory": "Chocolate",
-    "giftFor": "Both"
-  },
-  {
-    "id": 7,
-    "slug": "artisan-bronze-gong-candle",
-    "name": "Artisan Bronze Gong Candle",
-    "category": "Home & Object",
-    "price": 9500,
-    "brand": "The Gong World",
-    "description": "Hand-poured botanical soy wax in a hand-hammered bronze vessel with cedarwood and incense scent notes.",
-    "imageUrl": "/candles/velvet-oud-crest.jpg",
-    "images": [
-      "/candles/velvet-oud-crest.jpg"
-    ],
-    "stock": 15,
-    "isNew": true,
-    "hamperEligible": true,
-    "hamperCategory": "Candle",
     "giftFor": "Both"
   },
   {

@@ -17,7 +17,7 @@ export function NewChapterBanner() {
         minHeight: '420px',
         margin: '5rem 0 5rem calc(50% - 50vw)',
         overflow: 'hidden',
-        backgroundColor: '#E9E4DB',
+        backgroundColor: 'var(--tile-bg)',
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -113,7 +113,7 @@ export function LimitedEditions({ products }: { products: Product[] }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
         {picks.map((p) => (
           <Link key={p.id} href={`/product/${p.slug}`} style={{ textDecoration: 'none', color: 'var(--ink)' }}>
-            <div style={{ aspectRatio: '4 / 5', backgroundColor: '#EFEAE2', overflow: 'hidden' }}>
+            <div style={{ aspectRatio: '4 / 5', backgroundColor: 'var(--photo-frame)', overflow: 'hidden' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.imageUrl} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
@@ -158,10 +158,11 @@ export function ProductSpotlight({ product }: { product?: Product }) {
         alignItems: 'center',
         gap: '3rem',
         margin: '6rem 0',
-        backgroundColor: '#F2EFEA',
+        backgroundColor: 'var(--surface-alt)',
+        border: '1px solid var(--line)',
       }}
     >
-      <div style={{ aspectRatio: '4 / 5', overflow: 'hidden', backgroundColor: '#EFEAE2' }}>
+      <div style={{ aspectRatio: '4 / 5', overflow: 'hidden', backgroundColor: 'var(--photo-frame)' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={product.imageUrl} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
       </div>
@@ -187,8 +188,8 @@ export function ProductSpotlight({ product }: { product?: Product }) {
           href={`/product/${product.slug}`}
           style={{
             display: 'inline-block',
-            backgroundColor: '#171412',
-            color: '#F7F4EF',
+            backgroundColor: 'var(--btn-bg)',
+            color: 'var(--btn-ink)',
             textDecoration: 'none',
             fontSize: '0.75rem',
             letterSpacing: '0.2em',
@@ -210,7 +211,7 @@ function EditorialCategoryShowcase({
   ctaLabel,
   ctaHref,
   products,
-  background = '#F2EFEA',
+  background = 'var(--surface-alt)',
   enableCollectionFilter = false,
   showViewSwitcher = false,
   showPreOrderNotice = false,
@@ -266,8 +267,8 @@ function EditorialCategoryShowcase({
           href={ctaHref}
           style={{
             display: 'inline-block',
-            backgroundColor: '#171412',
-            color: '#F7F4EF',
+            backgroundColor: 'var(--btn-bg)',
+            color: 'var(--btn-ink)',
             textDecoration: 'none',
             fontSize: '0.74rem',
             letterSpacing: '0.2em',
@@ -320,7 +321,7 @@ export function VictoriasSecretShowcase({ products }: { products: Product[] }) {
       ctaLabel="Explore Victoria's Secret Lingerie"
       ctaHref="/collections/victorias-secret-lingerie"
       products={items}
-      background="#F7F4EF"
+      background="var(--bg)"
     />
   );
 }
@@ -371,9 +372,9 @@ export function MaisonPillars() {
               href={item.href}
               style={{
                 width: '100%',
-                aspectRatio: '1 / 1',
+                aspectRatio: '4 / 5',
                 overflow: 'hidden',
-                backgroundColor: '#EFECE6',
+                backgroundColor: 'var(--tile-bg)',
                 display: 'block',
               }}
             >
