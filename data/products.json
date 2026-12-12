@@ -1,81 +1,5 @@
 [
   {
-    "id": 1,
-    "slug": "santal-imperial-extrait",
-    "name": "Santal Impérial Extrait",
-    "category": "Fragrances",
-    "price": 24500,
-    "brand": "The Gong World",
-    "description": "Artisanal Mysore sandalwood combined with smoked cardamom and rare iris butter. Hand-poured in heavy faceted crystal.",
-    "imageUrl": "https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1000&auto=format&fit=crop",
-    "images": [
-      "https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1000&auto=format&fit=crop"
-    ],
-    "stock": 3,
-    "isNew": true,
-    "hamperEligible": true,
-    "hamperCategory": "Perfume",
-    "giftFor": "Him",
-    "volume": "100 ml"
-  },
-  {
-    "id": 2,
-    "slug": "velvet-amber-extrait",
-    "name": "Velvet Amber Extrait",
-    "category": "Fragrances",
-    "price": 18500,
-    "brand": "The Gong World",
-    "description": "A deep, resonant scent featuring smoked amber, iris root, and warm sandalwood. Hand-poured in small batches.",
-    "imageUrl": "https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=1000&auto=format&fit=crop",
-    "images": [
-      "https://images.unsplash.com/photo-1547887537-6158d64c35b3?q=80&w=1000&auto=format&fit=crop"
-    ],
-    "stock": 12,
-    "isNew": true,
-    "hamperEligible": true,
-    "hamperCategory": "Perfume",
-    "giftFor": "Her",
-    "volume": "100 ml"
-  },
-  {
-    "id": 3,
-    "slug": "solstice-botanique",
-    "name": "Solstice Botanique",
-    "category": "Fragrances",
-    "price": 14200,
-    "brand": "Diptyque",
-    "description": "Crisp bergamot layered over wild fig leaf and vetiver essence. Minimalist glass silhouette with engraved brass cap.",
-    "imageUrl": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1000&auto=format&fit=crop",
-    "images": [
-      "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?q=80&w=1000&auto=format&fit=crop"
-    ],
-    "stock": 4,
-    "isNew": true,
-    "hamperEligible": true,
-    "hamperCategory": "Perfume",
-    "giftFor": "Her",
-    "volume": "100 ml"
-  },
-  {
-    "id": 4,
-    "slug": "obsidian-noir-parfum",
-    "name": "Obsidian Noir Parfum",
-    "category": "Fragrances",
-    "price": 22000,
-    "brand": "Chanel",
-    "description": "Bold dark oud accented with pink pepper and subtle tonka bean notes.",
-    "imageUrl": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1000&auto=format&fit=crop",
-    "images": [
-      "https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1000&auto=format&fit=crop"
-    ],
-    "stock": 2,
-    "isNew": false,
-    "hamperEligible": true,
-    "hamperCategory": "Perfume",
-    "giftFor": "Him",
-    "volume": "100 ml"
-  },
-  {
     "id": 5,
     "slug": "artisan-dark-truffles",
     "name": "Artisan Dark Cacao Truffles",
@@ -199,8 +123,9 @@
     "price": 16750,
     "brand": "Chanel",
     "description": "An iconic aldehydic floral bouquet with rose, jasmine and warm vanilla.",
-    "imageUrl": "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1920/n-5-eau-de-parfum-spray-3-4fl-oz--packshot-default-125530-9564912943134.jpg",
+    "imageUrl": "/perfumes/chanel-no5.jpg",
     "images": [
+      "/perfumes/chanel-no5.jpg",
       "https://www.chanel.com/images/w_0.51%2Ch_0.51%2Cc_crop/q_auto%3Agood%2Cf_auto%2Cfl_lossy%2Cdpr_1.1/w_1920/n-5-eau-de-parfum-spray-3-4fl-oz--packshot-default-125530-9564912943134.jpg",
       "https://fimgs.net/himg/o.97897.jpg",
       "https://i.ebayimg.com/images/g/vVkAAeSwWENpxE81/s-l1600.png"
@@ -1069,13 +994,14 @@
     "price": 52000,
     "brand": "Amouage",
     "description": "An intense, concentrated interpretation with opulent florals, woods and amber.",
-    "imageUrl": "https://amouage.com/cdn/shop/files/Amouage_CS_Photo_Bottle_Guidance46.jpg?v=1770722238",
+    "imageUrl": "/perfumes/amouage-guidance46.jpg",
     "images": [
+      "/perfumes/amouage-guidance46.jpg",
       "https://amouage.com/cdn/shop/files/Amouage_CS_Photo_Bottle_Guidance46.jpg?v=1770722238",
       "https://cdn.shopify.com/s/files/1/0318/9922/2149/files/8_c529acfe-66fa-4346-b6af-114275284e02.png?v=1787238174&format=webp"
     ],
     "stock": 5,
-    "isNew": false,
+    "isNew": true,
     "hamperEligible": true,
     "hamperCategory": "Perfume",
     "giftFor": "Both",
@@ -4549,12 +4475,13 @@
     "price": 34900,
     "brand": "Louis Vuitton",
     "description": "Citrus, black tea and amber create a bright sophisticated aromatic scent.",
-    "imageUrl": "https://boutiquederoyal.com/cdn/shop/files/1_54ef82e8-aa27-413c-a014-d5cc303c0efa_1400x.jpg?v=1752325086",
+    "imageUrl": "/perfumes/lv-imagination.jpg",
     "images": [
+      "/perfumes/lv-imagination.jpg",
       "https://boutiquederoyal.com/cdn/shop/files/1_54ef82e8-aa27-413c-a014-d5cc303c0efa_1400x.jpg?v=1752325086"
     ],
     "stock": 5,
-    "isNew": false,
+    "isNew": true,
     "hamperEligible": true,
     "hamperCategory": "Perfume",
     "giftFor": "Him",

@@ -76,7 +76,14 @@ export default async function Home() {
       <TrunkBuilderSection products={products} />
 
       {/* Large product spotlight */}
-      <ProductSpotlight product={products.find((p) => p.category === 'Fragrances') || products[0]} />
+      <ProductSpotlight
+        product={
+          products.find((p) => p.slug === 'amouage-reflection-man-eau-de-parfum') ||
+          products.find((p) => p.slug === 'chanel-coco-mademoiselle-eau-de-parfum') ||
+          homepageProducts.find((p) => p.category.toLowerCase().includes('perfume')) ||
+          homepageProducts[0]
+        }
+      />
 
       {/* Trudon-inspired 3-Column Maison Pillars */}
       <MaisonPillars />

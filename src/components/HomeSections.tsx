@@ -84,10 +84,26 @@ export function isCandleProduct(p: Product): boolean {
   return cat.includes('candle') || hCat === 'candle' || nm.includes('candle') || cat === 'home & object';
 }
 
-/** "The limited editions" – three large tiles */
+/** "The limited editions" – three large tiles from Louis Vuitton, Chanel, and Amouage */
 export function LimitedEditions({ products }: { products: Product[] }) {
   const nonCandleProducts = products.filter((p) => !isCandleProduct(p));
-  const picks = [...nonCandleProducts.filter((p) => p.isNew), ...nonCandleProducts.filter((p) => !p.isNew)].slice(0, 3);
+  const findBrandPick = (preferredSlug: string, brandMatcher: RegExp) =>
+    nonCandleProducts.find((p) => p.slug === preferredSlug) ||
+    nonCandleProducts.find((p) => brandMatcher.test(p.brand || '') && !p.imageUrl.includes('unsplash'));
+
+  const curatedPicks = [
+    findBrandPick('louis-vuitton-imagination-eau-de-parfum', /louis vuitton/i),
+    findBrandPick('chanel-n-5-eau-de-parfum', /^chanel$/i),
+    findBrandPick('amouage-guidance-46-extrait', /^amouage$/i),
+  ].filter((p): p is Product => Boolean(p));
+
+  const picks = curatedPicks.length >= 3
+    ? curatedPicks.slice(0, 3)
+    : [
+        ...curatedPicks,
+        ...nonCandleProducts.filter((p) => !curatedPicks.some((c) => c.id === p.id)),
+      ].slice(0, 3);
+
   if (picks.length === 0) return null;
 
   return (
@@ -107,7 +123,7 @@ export function LimitedEditions({ products }: { products: Product[] }) {
         Exceptional gifts
       </h2>
       <p style={{ color: 'var(--muted)', fontSize: '0.95rem', maxWidth: '520px', margin: '0 auto 3.5rem', lineHeight: 1.7 }}>
-        Discover the exceptional creations made exclusively for an extraordinary season.
+        Signature extraits and icons from Louis Vuitton, Chanel, and Amouage.
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
@@ -115,9 +131,25 @@ export function LimitedEditions({ products }: { products: Product[] }) {
           <Link key={p.id} href={`/product/${p.slug}`} style={{ textDecoration: 'none', color: 'var(--ink)' }}>
             <div style={{ aspectRatio: '4 / 5', backgroundColor: 'var(--photo-frame)', overflow: 'hidden' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.imageUrl} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img
+                src={p.imageUrl}
+                alt={`${p.brand} ${p.name}`}
+                referrerPolicy="no-referrer"
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
             </div>
-            <div style={{ marginTop: '1.25rem', fontSize: '0.9rem' }}>{p.name}</div>
+            <div
+              style={{
+                marginTop: '1.15rem',
+                fontSize: '0.68rem',
+                letterSpacing: '0.18em',
+                textTransform: 'uppercase',
+                color: 'var(--muted)',
+              }}
+            >
+              {p.brand}
+            </div>
+            <div style={{ marginTop: '0.3rem', fontSize: '0.92rem' }}>{p.name}</div>
             <div style={{ marginTop: '0.3rem', fontSize: '0.8rem', color: 'var(--muted)' }}>
               {p.volume ? `${p.volume} · ` : 'Limited edition · '}
               {formatPrice(p.price)}
@@ -164,7 +196,12 @@ export function ProductSpotlight({ product }: { product?: Product }) {
     >
       <div style={{ aspectRatio: '4 / 5', overflow: 'hidden', backgroundColor: 'var(--photo-frame)' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={product.imageUrl} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <img
+          src={product.imageUrl}
+          alt={product.name}
+          referrerPolicy="no-referrer"
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
       </div>
       <div style={{ textAlign: 'center', padding: '2rem 1.5rem' }}>
         <span style={{ fontSize: '0.75rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--muted)' }}>
