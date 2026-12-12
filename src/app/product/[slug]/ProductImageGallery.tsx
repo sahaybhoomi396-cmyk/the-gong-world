@@ -41,8 +41,8 @@ export default function ProductImageGallery({
         style={{
           position: 'relative',
           width: '100%',
-          aspectRatio: '3 / 4',
-          backgroundColor: '#FFFFFF',
+          aspectRatio: '4 / 5',
+          backgroundColor: '#F3EFE8',
           border: '1px solid var(--line)',
           overflow: 'hidden',
         }}
@@ -51,7 +51,11 @@ export default function ProductImageGallery({
           src={currentSrc}
           alt={`${name} — view ${activeIndex + 1}`}
           fill
-          style={{ objectFit: 'cover' }}
+          style={{
+            objectFit: currentSrc.includes('asset.swarovski.com') ? 'contain' : 'cover',
+            padding: currentSrc.includes('asset.swarovski.com') ? '1.25rem' : undefined,
+          }}
+          referrerPolicy="no-referrer"
           priority
           unoptimized
         />

@@ -25,6 +25,12 @@ export default function ProductCard({ product }: { product: Product }) {
             alt={product.name}
             fill
             className={styles.productImage}
+            style={
+              imgSrc.includes('asset.swarovski.com')
+                ? { objectFit: 'contain', padding: '0.75rem' }
+                : undefined
+            }
+            referrerPolicy="no-referrer"
             onError={() => setImgSrc(FALLBACK_IMAGE)}
             unoptimized
           />

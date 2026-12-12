@@ -330,8 +330,18 @@ export default function TrunkBuilderSection({ products }: { products: Product[] 
               }}
             >
               <Link href={`/product/${item.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', backgroundColor: '#EFEAE2' }}>
-                  <Image src={item.imageUrl} alt={item.name} fill style={{ objectFit: 'cover' }} unoptimized />
+                <div style={{ position: 'relative', width: '100%', aspectRatio: '4 / 5', backgroundColor: '#F3EFE8' }}>
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.name}
+                    fill
+                    style={{
+                      objectFit: item.imageUrl.includes('asset.swarovski.com') ? 'contain' : 'cover',
+                      padding: item.imageUrl.includes('asset.swarovski.com') ? '0.65rem' : undefined,
+                    }}
+                    referrerPolicy="no-referrer"
+                    unoptimized
+                  />
                 </div>
                 <div style={{ padding: '0.85rem 0.75rem 0.45rem 0.75rem', textAlign: 'center' }}>
                   <div style={{ fontSize: '0.6rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--muted)' }}>

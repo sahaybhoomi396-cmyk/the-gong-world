@@ -139,6 +139,12 @@ export default function ProductCatalogGrid({
                     alt={product.name}
                     fill
                     className={styles.img}
+                    style={
+                      imgSrc.includes('asset.swarovski.com')
+                        ? { objectFit: 'contain', padding: '0.75rem' }
+                        : undefined
+                    }
+                    referrerPolicy="no-referrer"
                     onError={() => setFailedImages((prev) => ({ ...prev, [product.id]: true }))}
                     unoptimized
                   />
